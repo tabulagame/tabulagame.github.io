@@ -1,0 +1,609 @@
+'use strict';
+
+/* ============ CONFIG ============ */
+const LAUNCH = new Date(2026, 11, 9); // Day No. 1
+const SAVE_KEY = 'tabula.v1';
+const SEAT_ORDER = ['left', 'back', 'right'];
+
+/* ============ DATE + SAVE ============ */
+const today = new Date();
+const todayKey = dateKey(today);
+const dayNo = Math.max(1, Math.round((startOfDay(today) - LAUNCH) / 864e5) + 1);
+const day = DAYS[(dayNo - 1) % DAYS.length];
+const panel = SEAT_ORDER.map((s) => day.panel.find((p) => p.seat === s)).filter(Boolean);
+
+function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+function loadSave() {
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.days) return s; } catch (e) { /* ignore */ }
+  return { days: {} };
+}
+function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
+let save = loadSave();
+
+function streak() {
+  let n = 0;
+  const d = startOfDay(new Date());
+  if (!save.days[dateKey(d)]) d.setDate(d.getDate() - 1);
+  while (save.days[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+// How often your own answer matched each thinker's, across every table you've sat at.
+function twinStats() {
+  const agg = {};
+  Object.values(save.days).forEach((rec) => rec.rounds.forEach((r) => {
+    Object.entries(r.rulings).forEach(([id, ans]) => {
+      agg[id] = agg[id] || { agree: 0, total: 0 };
+      agg[id].total++;
+      if (ans === r.you) agg[id].agree++;
+    });
+  }));
+  const list = Object.entries(agg).map(([id, v]) => ({ id, pct: Math.round((v.agree / v.total) * 100), agree: v.agree, total: v.total }));
+  list.sort((a, b) => b.pct - a.pct || b.total - a.total);
+  return list;
+}
+
+/* ============ STATE ============ */
+const S = {
+  phase: 'home', // home | walkin | intro | answer | predict | reveal | summary | results
+  q: 0,
+  you: null,
+  preds: {},
+  revealIdx: 0,
+  rounds: [],
+};
+
+/* ============ DOM ============ */
+const $ = (sel) => document.querySelector(sel);
+const stage = $('#stage');
+const dialog = $('#dialog');
+const modal = $('#modal');
+const tagsEl = $('#tags');
+const homeEl = $('#home');
+const skipHint = $('#skip-hint');
+const canvas = $('#scene');
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const T = (id) => THINKERS[id];
+const portrait = (id, cls = '') => `<img class="pix portrait ${cls}" src="${portraitURL(id, T(id).color)}" alt="${esc(T(id).name)}">`;
+const arrow = '<i class="arr"></i>';
+
+/* ============ LAYOUT ============ */
+// The room always fills the whole window. It scales by whole numbers so pixels stay square;
+// on screens wider or taller than 16:9 the walls and floor simply continue.
+let scale = 4;
+function layout() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const tall = vw / vh < 1.15; // phones and tall windows: room sits near the top, dialog below it
+  document.body.classList.toggle('stack', tall);
+  let s = tall ? vw / 200 : Math.min(vw / W, vh / H);
+  if (s >= 2) s = Math.floor(s);
+  scale = s;
+  stage.style.width = `${vw}px`;
+  stage.style.height = `${vh}px`;
+  Scene.resize(vw, vh, s, tall);
+  document.documentElement.style.setProperty('--u', `${s}px`);
+  positionTags();
+}
+window.addEventListener('resize', layout);
+
+/* ============ TYPEWRITER ============ */
+/*
+  typeIn(root, opts): types out every [data-type] element inside root, one character at a time,
+  with robot voice blips. Untyped text stays in place but invisible, so nothing jumps around.
+  Elements with class "pre" pop in one by one once typing finishes. Click to skip.
+*/
+let typing = null;
+function stopTyping() { if (typing && !typing.done) { typing.done = true; cancelAnimationFrame(typing.raf); } typing = null; }
+function typeIn(root, { voice = 'narrator', speaker = null, cps = 52 } = {}) {
+  stopTyping();
+  const jobs = [];
+  root.querySelectorAll('[data-type]').forEach((el) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const full = n.data;
+      if (!full.trim()) return;
+      const ghost = document.createElement('span');
+      ghost.className = 'ghost';
+      ghost.textContent = full;
+      n.data = '';
+      n.parentNode.insertBefore(ghost, n.nextSibling);
+      jobs.push({ n, ghost, full, i: 0 });
+    });
+  });
+  const pres = [...root.querySelectorAll('.pre')];
+  const state = { done: false, raf: 0, typing: true };
+  let ji = 0, acc = 0, last = performance.now(), count = 0;
+
+  const popIn = () => {
+    state.typing = false;
+    pres.forEach((el, i) => setTimeout(() => {
+      if (!el.isConnected) return;
+      el.classList.remove('pre'); el.classList.add('in');
+      Sound.play('appear', i % 4);
+    }, 70 + i * 85));
+  };
+  state.finish = () => {
+    if (state.done) return;
+    jobs.forEach((j) => { j.n.data = j.full; j.ghost.remove(); });
+    state.done = true;
+    cancelAnimationFrame(state.raf);
+    popIn();
+  };
+  const tick = (now) => {
+    if (state.done) return;
+    acc += ((now - last) / 1000) * cps;
+    last = now;
+    let n = Math.floor(acc);
+    acc -= n;
+    while (n-- > 0 && ji < jobs.length) {
+      const j = jobs[ji];
+      const ch = j.full[j.i];
+      j.i++;
+      j.n.data = j.full.slice(0, j.i);
+      j.ghost.textContent = j.full.slice(j.i);
+      if (/[A-Za-z0-9]/.test(ch) && count++ % 2 === 0) {
+        Sound.voice(voice, ch);
+        if (speaker) talk(speaker, 0.22);
+      }
+      if ('.!?'.includes(ch)) acc -= 6;
+      else if (',;:'.includes(ch)) acc -= 3;
+      if (j.i >= j.full.length) { j.ghost.remove(); ji++; }
+    }
+    if (ji >= jobs.length) { state.done = true; popIn(); return; }
+    state.raf = requestAnimationFrame(tick);
+  };
+  typing = state;
+  if (!jobs.length) { state.done = true; popIn(); return state; }
+  state.raf = requestAnimationFrame(tick);
+  return state;
+}
+function isTyping() { return typing && !typing.done; }
+
+/* ============ TAGS (names + speech bubbles over the thinkers) ============ */
+function renderTags() {
+  const show = !['home', 'walkin'].includes(S.phase);
+  tagsEl.innerHTML = !show ? '' : panel.map((p) => {
+    const t = T(p.id);
+    let extra = '';
+    const dil = day.dilemmas[S.q];
+    if (S.phase === 'predict' && S.preds[p.id]) extra = `<span class="tag-guess">${S.preds[p.id]}?</span>`;
+    let bubble = '';
+    if ((S.phase === 'reveal' || S.phase === 'summary') && dil) {
+      const idx = panel.findIndex((x) => x.id === p.id);
+      if (S.phase === 'summary' || idx <= S.revealIdx) {
+        const ans = dil.rulings[p.id].answer;
+        const ok = S.preds[p.id] === ans;
+        bubble = `<div class="bubble ${ok ? 'ok' : 'no'} ${idx === S.revealIdx && S.phase === 'reveal' ? 'pop' : ''}">${ans}<span class="bubble-mark">${ok ? '✓' : '✗'}</span></div>`;
+      }
+    }
+    return `<div class="tag" data-seat="${p.seat}">${bubble}<span class="tag-name" style="--c:${t.color}">${esc(t.short)}${extra}</span></div>`;
+  }).join('');
+  positionTags();
+}
+function positionTags() {
+  tagsEl.querySelectorAll('.tag').forEach((el) => {
+    const s = SEATS[el.dataset.seat];
+    const p = Scene.toScreen(s.tag.x, s.tag.y);
+    el.style.left = `${p.x}px`;
+    el.style.top = `${p.y}px`;
+  });
+}
+
+/* ============ HOME ============ */
+function renderHome() {
+  $('#home-no').textContent = dayNo;
+  $('#home-date').textContent = today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#home-panel').innerHTML = panel.map((p) => `
+    <button class="card-thinker" data-about="${p.id}" title="About ${esc(T(p.id).name)}">
+      ${portrait(p.id)}
+      <span class="ct-name">${esc(T(p.id).short)}</span>
+      <span class="ct-title">${esc(T(p.id).title)}</span>
+    </button>`).join('');
+
+  const played = Object.keys(save.days).length;
+  const twin = twinStats()[0];
+  $('#home-stats').innerHTML = `
+    <div class="stat px-panel"><b>${streak()}</b><span>Streak</span></div>
+    <div class="stat px-panel"><b>${played}</b><span>Tables</span></div>
+    <div class="stat px-panel stat-twin">${twin ? `${portrait(twin.id, 'mini')}<div><b>${esc(T(twin.id).short)}</b><span>Your twin · ${twin.pct}%</span></div>` : `<div><b>?</b><span>Your twin</span></div>`}</div>`;
+
+  $('#begin-btn').textContent = save.days[todayKey] ? 'Return to the table' : 'Begin';
+  const tagline = $('#tagline');
+  tagline.setAttribute('data-type', '');
+  setTimeout(() => typeIn($('.home-logo'), { cps: 40 }), 500);
+}
+
+function begin() {
+  if (S.phase !== 'home') return;
+  stopTyping();
+  S.phase = 'walkin';
+  Sound.unlock();
+  Sound.play('begin');
+  Sound.enterRoom();
+  homeEl.classList.add('leaving');
+  setTimeout(() => Sound.play('whoosh'), 120);
+  setTimeout(() => { Scene.lightTarget = 1; Sound.play('ignite'); }, 450);
+  setTimeout(() => { homeEl.classList.add('gone'); }, 1100);
+  setTimeout(() => {
+    skipHint.classList.remove('hidden');
+    Scene.walkIn(() => {
+      skipHint.classList.add('hidden');
+      if (save.days[todayKey]) { S.rounds = save.days[todayKey].rounds; S.phase = 'results'; renderTags(); showResults(); }
+      else { S.phase = 'intro'; renderTags(); renderDialog(); }
+    });
+  }, 650);
+}
+
+/* ============ DIALOG ============ */
+function kicker(text) { return `<div class="d-kicker">${text}</div>`; }
+function dots() {
+  return `<div class="q-dots">${day.dilemmas.map((_, i) => `<span class="${i < S.q ? 'done' : i === S.q ? 'now' : ''}"></span>`).join('')}</div>`;
+}
+
+function renderDialog() {
+  const dil = day.dilemmas[S.q];
+  let html = '';
+  let voice = 'narrator', speaker = null;
+
+  if (S.phase === 'intro') {
+    const names = panel.map((p) => `<b style="color:${T(p.id).color}">${esc(T(p.id).short)}</b>`);
+    html = `
+      ${kicker('The table is set')}
+      <p class="d-lead" data-type>Tonight ${names[0]}, ${names[1]} and ${names[2]} sit with you.</p>
+      <p data-type>Each of them sees the world differently. <b>Click anyone at the table</b> to read how they think.</p>
+      <p data-type>For each dilemma, you answer first. Then predict how each thinker would rule.</p>
+      <div class="d-foot pre"><span></span><button class="btn" data-act="start">Take your seat ${arrow}</button></div>`;
+  }
+
+  if (S.phase === 'answer') {
+    html = `
+      <div class="d-head">${kicker(`Dilemma ${S.q + 1} of ${day.dilemmas.length} · ${esc(dil.title)}`)}${dots()}</div>
+      <p class="d-prompt" data-type>${esc(dil.prompt)}</p>
+      <div class="opts">${dil.options.map((o) => `
+        <button class="opt pre" data-act="pick" data-k="${o.k}">
+          <span class="opt-k">${o.k}</span><span class="opt-t">${esc(o.text)}</span>
+        </button>`).join('')}</div>
+      <div class="d-foot pre"><span class="hint">Your view comes first. Only the thinkers can be "right" tonight.</span>
+        <button class="btn" data-act="lock" disabled>Lock it in ${arrow}</button></div>`;
+  }
+
+  if (S.phase === 'predict') {
+    html = `
+      <div class="d-head">${kicker(`Dilemma ${S.q + 1} · ${esc(dil.title)} · How would they rule?`)}${dots()}</div>
+      <div class="predict">
+        <div class="legend">${dil.options.map((o) => `<div class="lg ${S.you === o.k ? 'yours' : ''}"><span class="opt-k sm">${o.k}</span><span>${esc(o.text)}${S.you === o.k ? ' <em>(you)</em>' : ''}</span></div>`).join('')}</div>
+        <div class="preds">${panel.map((p) => `
+          <div class="pred pre" style="--c:${T(p.id).color}">
+            <button class="pred-who" data-act="about" data-id="${p.id}" title="About ${esc(T(p.id).name)}">${portrait(p.id)}<span>${esc(T(p.id).short)}</span><i>?</i></button>
+            <div class="pred-btns">${dil.options.map((o) => `<button class="chip" data-act="pred" data-id="${p.id}" data-k="${o.k}">${o.k}</button>`).join('')}</div>
+          </div>`).join('')}</div>
+      </div>
+      <div class="d-foot"><span class="hint">Not sure? Click a thinker to read about them.</span>
+        <button class="btn" data-act="reveal" disabled>Reveal ${arrow}</button></div>`;
+  }
+
+  if (S.phase === 'reveal') {
+    const p = panel[S.revealIdx];
+    const r = dil.rulings[p.id];
+    const opt = dil.options.find((o) => o.k === r.answer);
+    const ok = S.preds[p.id] === r.answer;
+    const last = S.revealIdx === panel.length - 1;
+    voice = p.id; speaker = p.id;
+    html = `
+      <div class="d-head">${kicker(`Dilemma ${S.q + 1} · ${esc(dil.title)} · The table rules`)}${dots()}</div>
+      <div class="rv" style="--c:${T(p.id).color}">
+        ${portrait(p.id, 'big')}
+        <div class="rv-body">
+          <div class="rv-top"><span class="rv-name">${esc(T(p.id).short)}</span> rules <span class="opt-k">${r.answer}</span>
+            <span class="verdict ${ok ? 'ok' : 'no'}">${ok ? '✓ You called it' : `✗ You guessed ${S.preds[p.id]}`}</span></div>
+          <div class="rv-opt" data-type>"${esc(opt.text)}"</div>
+          <p class="rv-why" data-type>${esc(r.why)}</p>
+          <p class="src pre">Source: ${esc(r.source)}</p>
+        </div>
+      </div>
+      <div class="d-foot"><span class="hint">${S.revealIdx + 1} of ${panel.length}</span>
+        <button class="btn" data-act="next-reveal">${last ? 'See the verdict' : 'Next'} ${arrow}</button></div>`;
+  }
+
+  if (S.phase === 'summary') {
+    const correct = panel.filter((p) => S.preds[p.id] === dil.rulings[p.id].answer).length;
+    const allies = panel.filter((p) => dil.rulings[p.id].answer === S.you).map((p) => T(p.id).short);
+    const last = S.q === day.dilemmas.length - 1;
+    html = `
+      <div class="d-head">${kicker(`Dilemma ${S.q + 1} · ${esc(dil.title)} · Verdict`)}${dots()}</div>
+      <div class="sum">
+        <div class="sum-score pre"><b>${correct}/${panel.length}</b><span>predicted</span></div>
+        <div class="sum-rows">${panel.map((p) => {
+          const a = dil.rulings[p.id].answer, g = S.preds[p.id];
+          return `<div class="sum-row pre">${portrait(p.id, 'mini')}<span class="sr-name">${esc(T(p.id).short)}</span>
+            <span class="sr-cell">ruled <b>${a}</b></span><span class="sr-cell ${g === a ? 'ok' : 'no'}">you guessed ${g} ${g === a ? '✓' : '✗'}</span></div>`;
+        }).join('')}</div>
+      </div>
+      <p class="sum-you" data-type>You chose <b>${S.you}</b>. ${allies.length ? `You sided with <b>${allies.join(' and ')}</b>.` : 'Nobody at the table sided with you tonight.'}</p>
+      <div class="d-foot pre"><span></span><button class="btn" data-act="next-q">${last ? 'Final verdict' : 'Next dilemma'} ${arrow}</button></div>`;
+  }
+
+  dialog.innerHTML = html;
+  dialog.classList.toggle('hidden', !html);
+  dialog.scrollTop = 0;
+  renderTags();
+  if (html) typeIn(dialog, { voice, speaker });
+}
+
+function talk(id, secs = 1.6) {
+  const a = Scene.actor(id);
+  if (a) a.talkUntil = Math.max(a.talkUntil, Scene.t + secs);
+}
+
+function setDisabled(sel, off) { const b = dialog.querySelector(sel); if (b) b.disabled = off; }
+
+dialog.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) { if (isTyping()) typing.finish(); return; }
+  if (b.disabled) return;
+  const act = b.dataset.act;
+  const dil = day.dilemmas[S.q];
+
+  if (act === 'start') { Sound.play('confirm'); S.phase = 'answer'; S.you = null; S.preds = {}; renderDialog(); }
+  if (act === 'pick') {
+    S.you = b.dataset.k;
+    Sound.play('select');
+    dialog.querySelectorAll('.opt').forEach((o) => o.classList.toggle('sel', o.dataset.k === S.you));
+    setDisabled('[data-act="lock"]', false);
+  }
+  if (act === 'lock') { Sound.play('confirm'); S.phase = 'predict'; renderDialog(); }
+  if (act === 'pred') {
+    const id = b.dataset.id;
+    S.preds[id] = b.dataset.k;
+    Sound.play('click');
+    Scene.selected = id;
+    const a = Scene.actor(id); if (a) a.hop = 0.35;
+    dialog.querySelectorAll(`.chip[data-id="${id}"]`).forEach((c) => c.classList.toggle('sel', c.dataset.k === S.preds[id]));
+    setDisabled('[data-act="reveal"]', !panel.every((p) => S.preds[p.id]));
+    renderTags();
+  }
+  if (act === 'about') openAbout(b.dataset.id);
+  if (act === 'reveal') {
+    S.phase = 'reveal'; S.revealIdx = 0;
+    revealOne();
+  }
+  if (act === 'next-reveal') {
+    if (S.revealIdx < panel.length - 1) {
+      S.revealIdx++;
+      revealOne();
+    } else {
+      S.phase = 'summary'; Scene.selected = null;
+      const rulings = {}; panel.forEach((p) => { rulings[p.id] = dil.rulings[p.id].answer; });
+      S.rounds[S.q] = { you: S.you, preds: { ...S.preds }, rulings };
+      const allies = panel.filter((p) => rulings[p.id] === S.you);
+      allies.forEach((p) => { const a = Scene.actor(p.id); if (a) a.hop = 0.35; });
+      Sound.play(allies.length ? 'agree' : 'click');
+      renderDialog();
+    }
+  }
+  if (act === 'next-q') {
+    Sound.play('confirm');
+    if (S.q < day.dilemmas.length - 1) {
+      S.q++; S.phase = 'answer'; S.you = null; S.preds = {};
+      renderDialog();
+    } else {
+      save.days[todayKey] = { no: dayNo, rounds: S.rounds };
+      writeSave();
+      S.phase = 'results';
+      stopTyping();
+      dialog.classList.add('hidden');
+      renderTags();
+      showResults();
+    }
+  }
+});
+
+function revealOne() {
+  const p = panel[S.revealIdx];
+  const dil = day.dilemmas[S.q];
+  Scene.selected = p.id;
+  Sound.play('pop');
+  const ok = S.preds[p.id] === dil.rulings[p.id].answer;
+  setTimeout(() => Sound.play(ok ? 'correct' : 'wrong'), 160);
+  renderDialog();
+}
+
+/* ============ MODALS ============ */
+let showcase = null;
+function openModal(html, cls = '') {
+  modal.innerHTML = `<div class="modal-card px-panel ${cls}">${html}</div>`;
+  modal.classList.remove('hidden');
+  Sound.play('paper');
+}
+function closeModal() {
+  if (modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden'); modal.innerHTML = '';
+  showcase = null;
+  Sound.play('close');
+  // the dialog's own typing was finished when the modal opened; nothing to resume
+}
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) { if (S.phase !== 'results') closeModal(); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b) { if (isTyping()) typing.finish(); return; }
+  const act = b.dataset.act;
+  if (act === 'close') closeModal();
+  if (act === 'share') share(b);
+  if (act === 'home') location.reload();
+  if (act === 'replay') { delete save.days[todayKey]; writeSave(); location.reload(); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.classList.contains('hidden') && S.phase !== 'results') closeModal();
+});
+
+function openAbout(id) {
+  if (isTyping()) typing.finish();
+  const t = T(id);
+  const ps = Math.max(4, Math.round(scale * 1.6));
+  openModal(`
+    <button class="x" data-act="close" aria-label="Close">✕</button>
+    <div class="about" style="--c:${t.color}">
+      <div class="about-figure">
+        <canvas class="pix showcase" width="30" height="42" style="width:${30 * ps}px;height:${42 * ps}px"></canvas>
+        <div class="about-plate">${esc(t.short)}</div>
+      </div>
+      <div class="about-text">
+        <div class="about-title">${esc(t.title)}</div>
+        <h2>${esc(t.name)}</h2>
+        <div class="about-meta">${esc(t.place)} · ${esc(t.years)}</div>
+        <div class="about-tags">${t.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+        <p class="about-idea" data-type>${esc(t.idea)}</p>
+        <div class="about-asks pre"><span>Always asks</span>"${esc(t.asks)}"</div>
+        <div class="about-work pre">Key work: <b>${esc(t.work)}</b></div>
+      </div>
+    </div>`, 'about-card');
+  const cv = modal.querySelector('.showcase');
+  const g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const typer = typeIn(modal, { voice: id, cps: 60 });
+  if (Scene.actor(id) && S.phase !== 'home') talk(id, 1.2);
+  const start = performance.now();
+  showcase = cv;
+  const frame = () => {
+    if (showcase !== cv) return;
+    drawShowcase(g, id, (performance.now() - start) / 1000, typer && typer.typing && !typer.done);
+    requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+function openHowTo() {
+  openModal(`
+    <button class="x" data-act="close" aria-label="Close">✕</button>
+    <h2 class="howto-h">How to play</h2>
+    <ol class="howto">
+      <li class="pre"><b>Every day, three thinkers take their seats.</b> Click any of them to read how they see the world.</li>
+      <li class="pre"><b>Answer the dilemma yourself.</b> These are real problems leaders face today. There's no wrong answer for you.</li>
+      <li class="pre"><b>Predict each thinker.</b> How would Hobbes rule? What about Confucius?</li>
+      <li class="pre"><b>Hear the table.</b> Each thinker explains their ruling, with the source it comes from.</li>
+    </ol>
+    <p class="howto-p" data-type>Three dilemmas a night. Over time, Tabula finds your philosophical twin: the thinker you agree with most.</p>
+    <div class="d-foot"><span></span><button class="btn" data-act="close">Got it</button></div>`);
+  typeIn(modal);
+}
+
+function shareText() {
+  const lines = [`🏛️ TABULA No. ${dayNo}`];
+  panel.forEach((p) => {
+    const row = S.rounds.map((r) => (r.preds[p.id] === r.rulings[p.id] ? '🟩' : '🟥')).join('');
+    lines.push(`${row} ${T(p.id).short}`);
+  });
+  const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
+  const twin = twinStats()[0];
+  lines.push(`${score}/${S.rounds.length * panel.length}${twin ? ` · My twin: ${T(twin.id).short}` : ''}`);
+  return lines.join('\n');
+}
+
+function share(btn) {
+  const text = shareText();
+  Sound.play('confirm');
+  const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Share'; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+  ta.remove();
+}
+
+function showResults() {
+  const total = S.rounds.length * panel.length;
+  const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
+  const rank = score === total ? 'Mind reader' : score >= total * 0.7 ? 'Sharp student' : score >= total * 0.4 ? 'Keen listener' : 'Fresh mind';
+  const twins = twinStats();
+  const tonight = panel.map((p) => ({ id: p.id, n: S.rounds.filter((r) => r.rulings[p.id] === r.you).length }));
+  openModal(`
+    <div class="res">
+      <div class="d-kicker">Tabula No. ${dayNo} · Tonight's verdict</div>
+      <div class="res-score pre"><b>${score}</b><span>/ ${total}</span></div>
+      <div class="res-rank" data-type>${rank}</div>
+      <div class="res-grid">
+        ${panel.map((p) => `<div class="rg-row pre">${portrait(p.id, 'mini')}<span class="rg-name">${esc(T(p.id).short)}</span>
+          ${S.rounds.map((r) => `<span class="sq ${r.preds[p.id] === r.rulings[p.id] ? 'ok' : 'no'}"></span>`).join('')}
+          <span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${S.rounds.length}</span></div>`).join('')}
+      </div>
+      ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
+      <div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>
+      <div class="res-actions pre">
+        <button class="btn" data-act="share">Share</button>
+        <button class="btn btn-ghost" data-act="home">Home</button>
+      </div>
+      <button class="link-btn" data-act="replay">Replay today (prototype only)</button>
+    </div>`, 'res-card');
+  Sound.play('fanfare');
+  typeIn(modal);
+  tickCountdown();
+}
+
+function tickCountdown() {
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  const now = new Date();
+  const next = startOfDay(now); next.setDate(next.getDate() + 1);
+  let s = Math.max(0, Math.floor((next - now) / 1000));
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  el.textContent = [h, m, s].map((x) => String(x).padStart(2, '0')).join(':');
+  setTimeout(tickCountdown, 1000);
+}
+
+/* ============ SOUND CONTROLS ============ */
+function renderHud() {
+  $('#music-btn').classList.toggle('off', !Sound.musicOn);
+  $('#sfx-btn').classList.toggle('off', !Sound.sfxOn);
+  $('#music-btn').setAttribute('aria-pressed', String(Sound.musicOn));
+  $('#sfx-btn').setAttribute('aria-pressed', String(Sound.sfxOn));
+}
+$('#music-btn').addEventListener('click', () => { Sound.unlock(); Sound.setMusic(!Sound.musicOn); renderHud(); Sound.play('click'); });
+$('#sfx-btn').addEventListener('click', () => { Sound.unlock(); Sound.setSfx(!Sound.sfxOn); renderHud(); Sound.play('click'); });
+$('#full-btn').addEventListener('click', () => {
+  Sound.play('click');
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+});
+// Audio can only start after the first click or key press.
+['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, () => Sound.unlock(), { once: false, passive: true }));
+
+/* ============ CANVAS INPUT ============ */
+stage.addEventListener('mousemove', (e) => {
+  if (S.phase === 'home' || S.phase === 'walkin') { Scene.hovered = null; return; }
+  if (e.target !== canvas) { Scene.hovered = null; canvas.style.cursor = ''; return; }
+  const a = Scene.hitActor(e.clientX, e.clientY);
+  const id = a ? a.id : null;
+  if (id && id !== Scene.hovered) Sound.play('hover');
+  Scene.hovered = id;
+  canvas.style.cursor = a ? 'pointer' : '';
+});
+stage.addEventListener('mouseleave', () => { Scene.hovered = null; });
+canvas.addEventListener('click', (e) => {
+  if (S.phase === 'walkin') { Scene.skipWalkIn(); return; }
+  if (S.phase === 'home') return;
+  const a = Scene.hitActor(e.clientX, e.clientY);
+  if (a) openAbout(a.id);
+  else if (isTyping()) typing.finish();
+});
+skipHint.addEventListener('click', () => Scene.skipWalkIn());
+
+/* ============ BOOT ============ */
+$('#begin-btn').addEventListener('click', begin);
+$('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
+$('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });
+
+Scene.sound = (name, arg) => Sound.play(name, arg);
+Scene.init(canvas);
+Scene.setPanel(panel);
+layout();
+renderHome();
+renderHud();

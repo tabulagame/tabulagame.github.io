@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabula: a daily seat at the table of great minds</title>
+  <meta name="description" content="A daily game. Three great thinkers, three hard questions, one empty seat. Give your answer, then predict how each thinker would rule.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="scene" width="256" height="144" aria-label="A candlelit room with a round table"></canvas>
+      <div id="tags" aria-hidden="true"></div>
+
+      <section id="home" class="home">
+        <div class="home-shade"></div>
+
+        <header class="home-logo">
+          <div class="logo-rule"><span></span>No. <b id="home-no">1</b><span></span></div>
+          <h1 class="logo">TABULA</h1>
+          <p class="tagline" id="tagline">Three great minds. Three hard questions. One empty seat.</p>
+        </header>
+
+        <div class="home-card px-panel">
+          <div class="card-date" id="home-date">Wednesday, December 9</div>
+          <div class="card-label">Tonight at the table</div>
+          <div class="card-panel" id="home-panel"></div>
+          <div class="card-meta">3 dilemmas · about 4 minutes</div>
+        </div>
+
+        <div class="home-stats" id="home-stats"></div>
+
+        <div class="home-actions">
+          <button class="btn btn-big" id="begin-btn">Begin</button>
+          <button class="btn btn-ghost" id="howto-btn">How to play</button>
+        </div>
+      </section>
+
+      <div class="hud" aria-label="Sound and screen">
+        <button class="hud-btn" id="music-btn" title="Music" aria-label="Music">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M3 1h5v1H3zM3 2h1v4H3zM7 2h1v4H7zM1 6h3v2H1zM5 6h3v2H5z"/><path class="slash" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+        </button>
+        <button class="hud-btn" id="sfx-btn" title="Sound effects" aria-label="Sound effects">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM6 2h1v1H6zM7 3h1v3H7zM6 6h1v1H6zM5 4h1v1H5z"/><path class="slash" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+        </button>
+        <button class="hud-btn" id="full-btn" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg>
+        </button>
+      </div>
+
+      <div id="skip-hint" class="skip-hint hidden">Click to skip</div>
+      <section id="dialog" class="dialog px-panel hidden" aria-live="polite"></section>
+      <div id="modal" class="modal hidden"></div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="scene.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
