@@ -23,13 +23,25 @@ There's nothing to build. Fonts load from Google Fonts.
 - `sprites.js`: character pixel art as text grids, plus the sprite builder
 - `sprites-hd.js`: second-generation (HD) character art. A thinker listed here is drawn from it instead of `sprites.js`
 - `lab.html`: dev page showing each HD thinker beside their old sprite, animated (not linked from the game)
-- `tools/`: `render_hd.py` draws every HD pose to a zoomed PNG for review; `hdtool.py` reads and tidies the HD data
+- `tools/`: `render_hd.py` draws every HD pose to a zoomed PNG for review; `hdtool.py` reads and tidies the HD data;
+  `check_content.js` checks every day in `content.js` (run `node tools/check_content.js` after editing)
 - `audio.js`: the soundtrack, sound effects and robot voices, all synthesised with the Web Audio API (no sound files)
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
 - `game.js`: daily logic, question flow, saving, results and share text
 
-Progress is saved in the browser's localStorage. The day number counts from 9 December 2026
-(No. 1). Days cycle through `DAYS`, so add entries there to add more tables.
+Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (7 so far).
+
+**Before launch** (`DAILY = false` at the top of game.js) every player gets table No. 1 and it does not
+change by date. To start daily tables, set `DAILY = true` and `LAUNCH` to the date of No. 1; tables then
+cycle through `DAYS` one per day.
+
+**Dev mode:** the Dev button on the home screen asks for a code (stored only as a SHA-256 hash in game.js).
+Once unlocked in a browser, it opens a picker for every table (`?table=N`). Dev plays are never saved.
+It is a convenience lock, not security: the tables are in content.js for anyone who reads the code.
+
+Content rules: every dilemma must split the panel three ways (each thinker picks a different option),
+vary which letter each thinker picks, base each ruling on the thinker's own writing and cite it,
+and avoid partisan hot-button issues.
 
 ## Pixel rules
 
@@ -41,7 +53,8 @@ Progress is saved in the browser's localStorage. The day number counts from 9 De
 - Classic characters are 16×35 px, built from text grids in `sprites.js` (heads 14 px wide).
 - HD characters (`sprites-hd.js`) are 24×38 px with 20 px heads and 3–4 tone colour ramps, lit from the upper left.
   They add breathing while seated and a speaking gesture. Each pose sets a `foot` point that lands on the floor or seat,
-  so sprites of different sizes line up. All three Day 1 thinkers are HD. Hobbes and Mill share the `_coat` base
+  so sprites of different sizes line up. Confucius, Hobbes and Mill have finished HD art. Everyone else gets a
+  stand-in (the shared robe or coat body plus a generic head, coloured from `THINKERS[id].sprite`) until drawn. Hobbes and Mill share the `_coat` base
   (coat, trousers, poses) and add their own head and collar; a new thinker can do the same with `"base": "_coat"`.
 
 ## Sound

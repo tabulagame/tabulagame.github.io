@@ -1,14 +1,32 @@
 'use strict';
 
 /* ============ CONFIG ============ */
-const LAUNCH = new Date(2026, 11, 9); // Day No. 1
+// DAILY: false until launch. Everyone gets table No. 1 and it does not change by date.
+// Set it to true (and LAUNCH to the first day) to start a new table every day.
+const DAILY = false;
+const LAUNCH = new Date(2026, 11, 9); // Day No. 1 once DAILY is on
 const SAVE_KEY = 'tabula.v1';
 const SEAT_ORDER = ['left', 'back', 'right'];
 
+/* ============ DEV MODE ============ */
+// Unlocked from the Dev button on the home screen. Lets you play any table with ?table=N.
+// Dev plays are never saved, so they don't touch your real streak or twin.
+// This is a convenience lock, not security: anyone can read the game's code.
+const DEV_FLAG = 'tabula.dev';
+const DEV_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841'; // SHA-256 of the code
+const devUnlocked = (() => { try { return localStorage.getItem(DEV_FLAG) === '1'; } catch (e) { return false; } })();
+const devTable = (() => {
+  if (!devUnlocked) return 0;
+  const n = parseInt(new URLSearchParams(location.search).get('table'), 10);
+  return n >= 1 && n <= DAYS.length ? n : 0;
+})();
+
 /* ============ DATE + SAVE ============ */
 const today = new Date();
-const todayKey = dateKey(today);
-const dayNo = Math.max(1, Math.round((startOfDay(today) - LAUNCH) / 864e5) + 1);
+const liveNo = DAILY ? Math.max(1, Math.round((startOfDay(today) - LAUNCH) / 864e5) + 1) : 1;
+const dayNo = devTable || liveNo;
+// Before launch a table is saved under its number, so No. 1 is played once, not once a day.
+const todayKey = devTable ? `dev-${devTable}` : DAILY ? dateKey(today) : `table-${dayNo}`;
 const day = DAYS[(dayNo - 1) % DAYS.length];
 const panel = SEAT_ORDER.map((s) => day.panel.find((p) => p.seat === s)).filter(Boolean);
 
@@ -19,14 +37,24 @@ function loadSave() {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.days) return s; } catch (e) { /* ignore */ }
   return { days: {} };
 }
-function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
-let save = loadSave();
+function writeSave() { if (devTable) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
+let save = devTable ? { days: {} } : loadSave();
+// Early saves were keyed by date and were all table No. 1. Re-key them so they still count.
+if (!DAILY && !devTable) {
+  Object.keys(save.days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k)).forEach((k) => {
+    const rec = save.days[k];
+    delete save.days[k];
+    if (!save.days[`table-${rec.no || 1}`]) save.days[`table-${rec.no || 1}`] = Object.assign({ date: k }, rec);
+  });
+}
 
 function streak() {
   let n = 0;
   const d = startOfDay(new Date());
-  if (!save.days[dateKey(d)]) d.setDate(d.getDate() - 1);
-  while (save.days[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  // A day counts if any table was finished on it (records carry the date they were played).
+  const days = new Set(Object.entries(save.days).map(([k, r]) => r.date || k));
+  if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dateKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 
@@ -200,6 +228,7 @@ function positionTags() {
 /* ============ HOME ============ */
 function renderHome() {
   $('#home-no').textContent = dayNo;
+  $('#dev-badge').classList.toggle('hidden', !devTable);
   $('#home-date').textContent = today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#home-panel').innerHTML = panel.map((p) => `
     <button class="card-thinker" data-about="${p.id}" title="About ${esc(T(p.id).name)}">
@@ -395,7 +424,7 @@ dialog.addEventListener('click', (e) => {
       S.q++; S.phase = 'answer'; S.you = null; S.preds = {};
       renderDialog();
     } else {
-      save.days[todayKey] = { no: dayNo, rounds: S.rounds };
+      save.days[todayKey] = { no: dayNo, date: dateKey(today), rounds: S.rounds };
       writeSave();
       S.phase = 'results';
       stopTyping();
@@ -439,7 +468,60 @@ modal.addEventListener('click', (e) => {
   if (act === 'share') share(b);
   if (act === 'home') location.reload();
   if (act === 'replay') { delete save.days[todayKey]; writeSave(); location.reload(); }
+  if (act === 'dev-unlock') devTryCode();
+  if (act === 'dev-table') location.search = `?table=${b.dataset.n}`;
+  if (act === 'dev-live') location.search = '';
+  if (act === 'dev-lock') { try { localStorage.removeItem(DEV_FLAG); } catch (err) { /* ignore */ } location.search = ''; }
 });
+
+/* ============ DEV PANEL ============ */
+function openDev() {
+  if (!devUnlocked) {
+    openModal(`
+      <button class="x" data-act="close" aria-label="Close">✕</button>
+      <h2 class="howto-h">Dev</h2>
+      <p class="howto-p">Enter the code to unlock future tables.</p>
+      <form class="dev-form" id="dev-form" autocomplete="off">
+        <input class="dev-input" id="dev-code" type="password" aria-label="Code" spellcheck="false">
+        <button class="btn" type="submit" data-act="dev-unlock">Unlock</button>
+      </form>
+      <p class="dev-msg" id="dev-msg" role="alert"></p>`, 'dev-card');
+    const input = $('#dev-code');
+    $('#dev-form').addEventListener('submit', (e) => { e.preventDefault(); devTryCode(); });
+    setTimeout(() => input.focus(), 50);
+    return;
+  }
+  openModal(`
+    <button class="x" data-act="close" aria-label="Close">✕</button>
+    <h2 class="howto-h">Dev · choose a table</h2>
+    <p class="howto-p">Plays here are not saved.${DAILY ? '' : ' Players see table No. 1 until daily tables are switched on (DAILY in game.js).'}</p>
+    <div class="dev-tables">${DAYS.map((d, i) => `
+      <button class="dev-table ${i + 1 === dayNo ? 'on' : ''}" data-act="dev-table" data-n="${i + 1}">
+        <b>No. ${i + 1}</b><span>${d.panel.map((p) => esc(T(p.id).short)).join(' · ')}</span>
+      </button>`).join('')}
+    </div>
+    <div class="d-foot"><button class="link-btn" data-act="dev-lock">Lock dev mode</button><button class="btn btn-ghost" data-act="dev-live">Back to the live table</button></div>`, 'dev-card');
+}
+
+async function devTryCode() {
+  const input = $('#dev-code'), msg = $('#dev-msg');
+  if (!input) return;
+  let hex = '';
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value.trim().toLowerCase()));
+    hex = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { /* crypto.subtle needs https or localhost */ }
+  if (hex === DEV_HASH) {
+    try { localStorage.setItem(DEV_FLAG, '1'); } catch (e) { /* ignore */ }
+    Sound.play('fanfare');
+    location.reload();
+  } else {
+    Sound.play('close');
+    msg.textContent = 'Wrong code.';
+    input.value = '';
+    input.focus();
+  }
+}
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modal.classList.contains('hidden') && S.phase !== 'results') closeModal();
 });
@@ -538,12 +620,12 @@ function showResults() {
           <span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${S.rounds.length}</span></div>`).join('')}
       </div>
       ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
-      <div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>
+      ${DAILY && !devTable ? '<div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>' : `<div class="res-next pre">${devTable ? 'Dev mode: this result is not saved' : 'More tables are coming soon'}</div>`}
       <div class="res-actions pre">
         <button class="btn" data-act="share">Share</button>
         <button class="btn btn-ghost" data-act="home">Home</button>
       </div>
-      <button class="link-btn" data-act="replay">Replay today (prototype only)</button>
+      <button class="link-btn" data-act="replay">${devTable ? 'Play this table again' : 'Replay today (prototype only)'}</button>
     </div>`, 'res-card');
   Sound.play('fanfare');
   typeIn(modal);
@@ -602,6 +684,7 @@ skipHint.addEventListener('click', () => Scene.skipWalkIn());
 /* ============ BOOT ============ */
 $('#begin-btn').addEventListener('click', begin);
 $('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
+$('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
 $('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });
 
 Scene.sound = (name, arg) => Sound.play(name, arg);

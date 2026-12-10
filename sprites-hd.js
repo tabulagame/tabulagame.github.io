@@ -17,69 +17,8 @@
 */
 
 const HD_LOOKS = /*JSON*/{
-  "confucius": {
-    "colors": {
-      "o": "#1a1420", "S": "#dca77a", "G": "#f0c89e", "s": "#b47e58", "d": "#8a5a40", "p": "#d98a70",
-      "E": "#2a1a18", "M": "#7a3a30", "m": "#cfc8bc", "C": "#2a2428", "k": "#4a4048", "x": "#141014",
-      "g": "#e8c060", "y": "#a07830", "H": "#5e5854", "h": "#8a847c", "B": "#cfc8bc", "b": "#9e968a",
-      "l": "#f2eee6", "n": "#746d66", "R": "#7a3530", "r": "#5a2424", "q": "#9a4a3e", "v": "#3e1818",
-      "T": "#efe3c2", "t": "#cdbb92", "W": "#e4dac4", "w": "#b8ac94", "Z": "#d4a24c", "z": "#9a7030",
-      "J": "#6cb898", "j": "#3c7a62", "F": "#2a2024", "f": "#4a3a40"
-    },
-    "talk": {"M": "#2a1418", "m": "#5a2a26"},
-    "blink": {"E": "#8a5a40"},
+  "_robe": {
     "parts": {
-      "headFront": { "rows": [
-        ".....|..ooo|ooo..|.....",
-        "..ooo|ookkC|CCxoo|ooo..",
-        ".oggg|ggggg|gggyy|yyyo.",
-        "..ooo|ookCC|CCxoo|ooo..",
-        "..okk|kCCCC|CCCCx|xxo..",
-        ".okkC|CCCCC|CCCCC|xxxo.",
-        ".oxxx|xxxxx|xxxxx|xxxo.",
-        ".oHhS|SGGGS|SSSSS|shHo.",
-        "ooHll|llSSS|SSSll|llHoo",
-        "osSSl|EESSS|SSSEE|lSsso",
-        "osSGS|ssSSS|sSSss|SSsso",
-        "osSpp|SSSSS|sSSSS|ppsso",
-        ".oSSs|bBBll|llBBb|sSSo.",
-        ".oBSb|BlBMM|MMBlB|bSBo.",
-        "..oBl|BBlBm|mBBbB|bBo..",
-        "...oB|lBBlB|BBbBB|bo...",
-        "....o|lBBlB|BBbBb|o....",
-        "....o|BlBlB|BBbBb|o....",
-        ".....|oBBlB|BBbbo|.....",
-        ".....|oBlBB|Bbbbo|.....",
-        ".....|.oBlB|Bbbo.|.....",
-        ".....|..olB|bbo..|.....",
-        ".....|...oB|bo...|.....",
-        ".....|....o|o....|....."
-      ] },
-      "headSide": { "rows": [
-        ".....|..ooo|ooo..|.....",
-        "..ooo|ookkC|CCxoo|ooo..",
-        ".oggg|ggggg|gggyy|yyyo.",
-        "..ooo|ookCC|CCxoo|ooo..",
-        "..okk|kCCCC|CCCCx|xxo..",
-        ".okkC|CCCCC|CCCCC|xxxo.",
-        ".oxxx|xxxxx|xxxxx|xxxo.",
-        "..oHH|HhSSS|SSGGS|SSo..",
-        "..oHH|HhSSS|SSSSS|llSo.",
-        "..oHH|hsdsS|SSSSS|lEso.",
-        "..oHH|hsddS|SSSSS|sSSSo",
-        "..oHh|hssSS|SSSpp|SSSso",
-        "...oh|BBsSS|SSSSB|BBBo.",
-        "...ob|BBBBb|SBBBB|BMlo.",
-        "....o|bBBBB|BBBBB|Bmlo.",
-        "....o|bBBlB|BBBBB|lBo..",
-        ".....|obBlB|BBBBl|Bo...",
-        ".....|obBBl|BBBlB|o....",
-        ".....|.obBl|BBlBo|.....",
-        ".....|..obB|lBBo.|.....",
-        ".....|...ob|Blo..|.....",
-        ".....|....o|Bo...|.....",
-        ".....|.....|o....|....."
-      ] },
       "frontUpper": { "rows": [
         "......|...oTT|TTo...|......",
         "......|ooTTWW|WWTToo|......",
@@ -422,6 +361,114 @@ const HD_LOOKS = /*JSON*/{
       ] }
     }
   },
+  "_standin": {
+    "parts": {
+      "headFront": { "rows": [
+        ".....|.oooo|oooo.|.....",
+        "....o|okkHH|HHHHh|o....",
+        "...ok|kHHHH|HHHHH|ho...",
+        "..okH|HHHHH|HHHHH|hho..",
+        "..oHH|HHHHH|HHHHh|hho..",
+        ".okHH|SSGGS|SSSSH|hhho.",
+        ".oHHS|SSSSS|SSSSS|Shho.",
+        ".oHSh|hhSSS|SSShh|hSho.",
+        "ooHSS|eESSS|SSSEe|SSHoo",
+        "osSSS|ssSSS|sSSss|SSsso",
+        "osSpS|SSSSS|sSSSS|Spsso",
+        ".oSBS|SSSSS|SSSSS|SBSo.",
+        ".oBBS|SSSMM|MMSSS|SBBo.",
+        "..oBB|SSSmm|mmSSS|BBo..",
+        "...oB|BSSSS|SSSSB|bo...",
+        "....o|bBBBB|BBBBb|o....",
+        ".....|ooooo|ooooo|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|.oooo|oooo.|.....",
+        "....o|kkHHH|HHHHo|.....",
+        "...ok|kHHHH|HHHHH|o....",
+        "..okH|HHHHH|HHHHH|Ho...",
+        "..oHH|HHHHH|HHHHH|hHo..",
+        ".okHH|HHHHH|HSSSS|Hho..",
+        ".oHHH|HHHHh|SSSSS|SSo..",
+        ".oHHH|HHHhs|SSSSh|hSo..",
+        ".oHHH|Hhsds|SSSSS|eESo.",
+        ".oHHH|hsdds|SSSSS|sSSSo",
+        ".ohHH|hssSS|SSSpS|SSsso",
+        "..ohH|hSSSS|SSSSS|BSo..",
+        "..ohB|BSSSS|SSSSS|MSo..",
+        "...oB|BBSSS|SSSSB|mBo..",
+        "....o|bBBBS|SSSBB|Bo...",
+        ".....|obBBB|BBBBb|o....",
+        ".....|.oooo|ooooo|....."
+      ] }
+    }
+  },
+  "confucius": {
+    "colors": {
+      "o": "#1a1420", "S": "#dca77a", "G": "#f0c89e", "s": "#b47e58", "d": "#8a5a40", "p": "#d98a70",
+      "E": "#2a1a18", "M": "#7a3a30", "m": "#cfc8bc", "C": "#2a2428", "k": "#4a4048", "x": "#141014",
+      "g": "#e8c060", "y": "#a07830", "H": "#5e5854", "h": "#8a847c", "B": "#cfc8bc", "b": "#9e968a",
+      "l": "#f2eee6", "n": "#746d66", "R": "#7a3530", "r": "#5a2424", "q": "#9a4a3e", "v": "#3e1818",
+      "T": "#efe3c2", "t": "#cdbb92", "W": "#e4dac4", "w": "#b8ac94", "Z": "#d4a24c", "z": "#9a7030",
+      "J": "#6cb898", "j": "#3c7a62", "F": "#2a2024", "f": "#4a3a40"
+    },
+    "talk": {"M": "#2a1418", "m": "#5a2a26"},
+    "blink": {"E": "#8a5a40"},
+    "base": "_robe",
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "..ooo|ookkC|CCxoo|ooo..",
+        ".oggg|ggggg|gggyy|yyyo.",
+        "..ooo|ookCC|CCxoo|ooo..",
+        "..okk|kCCCC|CCCCx|xxo..",
+        ".okkC|CCCCC|CCCCC|xxxo.",
+        ".oxxx|xxxxx|xxxxx|xxxo.",
+        ".oHhS|SGGGS|SSSSS|shHo.",
+        "ooHll|llSSS|SSSll|llHoo",
+        "osSSl|EESSS|SSSEE|lSsso",
+        "osSGS|ssSSS|sSSss|SSsso",
+        "osSpp|SSSSS|sSSSS|ppsso",
+        ".oSSs|bBBll|llBBb|sSSo.",
+        ".oBSb|BlBMM|MMBlB|bSBo.",
+        "..oBl|BBlBm|mBBbB|bBo..",
+        "...oB|lBBlB|BBbBB|bo...",
+        "....o|lBBlB|BBbBb|o....",
+        "....o|BlBlB|BBbBb|o....",
+        ".....|oBBlB|BBbbo|.....",
+        ".....|oBlBB|Bbbbo|.....",
+        ".....|.oBlB|Bbbo.|.....",
+        ".....|..olB|bbo..|.....",
+        ".....|...oB|bo...|.....",
+        ".....|....o|o....|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "..ooo|ookkC|CCxoo|ooo..",
+        ".oggg|ggggg|gggyy|yyyo.",
+        "..ooo|ookCC|CCxoo|ooo..",
+        "..okk|kCCCC|CCCCx|xxo..",
+        ".okkC|CCCCC|CCCCC|xxxo.",
+        ".oxxx|xxxxx|xxxxx|xxxo.",
+        "..oHH|HhSSS|SSGGS|SSo..",
+        "..oHH|HhSSS|SSSSS|llSo.",
+        "..oHH|hsdsS|SSSSS|lEso.",
+        "..oHH|hsddS|SSSSS|sSSSo",
+        "..oHh|hssSS|SSSpp|SSSso",
+        "...oh|BBsSS|SSSSB|BBBo.",
+        "...ob|BBBBb|SBBBB|BMlo.",
+        "....o|bBBBB|BBBBB|Bmlo.",
+        "....o|bBBlB|BBBBB|lBo..",
+        ".....|obBlB|BBBBl|Bo...",
+        ".....|obBBl|BBBlB|o....",
+        ".....|.obBl|BBlBo|.....",
+        ".....|..obB|lBBo.|.....",
+        ".....|...ob|Blo..|.....",
+        ".....|....o|Bo...|.....",
+        ".....|.....|o....|....."
+      ] }
+    }
+  },
   "hobbes": {
     "colors": {
       "o": "#1a1420", "S": "#e2b08c", "G": "#efc8a4", "s": "#c08a6a", "d": "#9a6a50", "p": "#d8907a",
@@ -558,16 +605,64 @@ const HD_LOOKS = /*JSON*/{
 
 // ---- runtime ----
 // Resolved looks: shared bases ('_' ids) merged in, rulers stripped from every row.
-const HD = (() => {
+function resolveHD(look) {
   const strip = (part) => Object.assign({}, part, { rows: part.rows.map((r) => r.replace(/\|/g, '')) });
+  const base = HD_LOOKS[look.base] || {};
+  const parts = {};
+  Object.entries(Object.assign({}, base.parts, look.parts)).forEach(([n, p]) => { parts[n] = strip(p); });
+  return Object.assign({}, look, { parts, poses: Object.assign({}, base.poses, look.poses) });
+}
+
+// Lighten (t > 0) or darken (t < 0) a #rrggbb colour.
+function shadeHex(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (v) => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t));
+  const r = ch(n >> 16), g = ch((n >> 8) & 255), b = ch(n & 255);
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
+
+/*
+  Stand-in look for a thinker who has a profile in content.js but no finished art:
+  the shared robe or coat body with a generic head, in the colours from THINKERS[id].sprite.
+*/
+function standInLook(spec) {
+  const S = spec.skin || '#e0ae86', H = spec.hair || '#4a3a30', R = spec.coat || '#4a4058';
+  const beard = !!spec.beard;
+  const colors = {
+    o: '#1a1420', S, G: shadeHex(S, 0.3), s: shadeHex(S, -0.18), d: shadeHex(S, -0.35), p: '#d98a70',
+    E: '#2a1e1c', e: '#efe7d8', M: '#8a4a3e', m: S,
+    H, h: shadeHex(H, -0.3), k: shadeHex(H, 0.3),
+    B: beard ? shadeHex(H, 0.08) : S, b: beard ? shadeHex(H, -0.22) : shadeHex(S, -0.18),
+    R, q: shadeHex(R, 0.2), r: shadeHex(R, -0.28), v: shadeHex(R, -0.5),
+  };
+  if (spec.dress === 'robe') {
+    Object.assign(colors, {
+      T: '#efe3c2', t: '#cdbb92', W: '#e4dac4', w: '#b8ac94', Z: '#d4a24c', z: '#9a7030',
+      J: '#6cb898', j: '#3c7a62', y: '#a07830', F: '#2a2024', f: '#4a3a40',
+    });
+  } else {
+    Object.assign(colors, {
+      T: shadeHex(R, -0.15), t: shadeHex(R, -0.3), W: '#f2efe6', K: '#1a1418', U: shadeHex(R, 0.3),
+      L: '#2a2a34', N: '#1c1c24', F: '#1e1618', f: '#3a2e30',
+    });
+  }
+  return {
+    base: spec.dress === 'robe' ? '_robe' : '_coat',
+    colors,
+    talk: { M: '#3a1a18', m: '#5a2a26' },
+    blink: { E: colors.s, e: colors.s },
+    parts: HD_LOOKS._standin.parts,
+  };
+}
+
+const HD = (() => {
   const out = {};
-  Object.entries(HD_LOOKS).forEach(([id, look]) => {
-    if (id[0] === '_') return;
-    const base = HD_LOOKS[look.base] || {};
-    const parts = {};
-    Object.entries(Object.assign({}, base.parts, look.parts)).forEach(([n, p]) => { parts[n] = strip(p); });
-    out[id] = Object.assign({}, look, { parts, poses: Object.assign({}, base.poses, look.poses) });
-  });
+  Object.entries(HD_LOOKS).forEach(([id, look]) => { if (id[0] !== '_') out[id] = resolveHD(look); });
+  if (typeof THINKERS !== 'undefined') {
+    Object.entries(THINKERS).forEach(([id, t]) => {
+      if (!out[id] && t.sprite) out[id] = Object.assign(resolveHD(standInLook(t.sprite)), { standIn: true });
+    });
+  }
   return out;
 })();
 
