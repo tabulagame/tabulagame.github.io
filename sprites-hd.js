@@ -1829,9 +1829,11 @@ const HD_LOOKS = /*JSON*/{
       "E": "#1e1614", "e": "#efe8dc", "M": "#7a4038", "m": "#d8a882", "b": "#1e1a1c", "H": "#2e2426",
       "h": "#181416", "k": "#564844", "B": "#4a3830", "n": "#2e221e", "R": "#2a2830", "q": "#3c3a46",
       "r": "#1c1a22", "v": "#121118", "T": "#33303d", "t": "#27252f", "W": "#ece8de", "K": "#141216",
-      "U": "#3c3a46", "L": "#2a2830", "N": "#1c1a22", "F": "#1a1214", "f": "#2e2428"
+      "U": "#3c3a46", "L": "#2a2830", "N": "#1c1a22", "F": "#1a1214", "f": "#2e2428",
+      "X": "#24202a", "x": "#3c3644", "Y": "#121016", "a": "#3a2e2c", "A": "#54443e"
     },
     "base": "_coat",
+    "hatLift": 4,
     "talk": {"M": "#3a1a18", "m": "#5a2a26"},
     "blink": {"E": "#b4845e", "e": "#b4845e"},
     "parts": {
@@ -1875,6 +1877,89 @@ const HD_LOOKS = /*JSON*/{
         "....o|BBBBB|BBBBB|Bo...",
         ".....|onBBB|nBBBo|.....",
         ".....|.oooo|oooo.|....."
+      ] },
+      "headHatFront": { "rows": [
+        "....|oooo|oooo|oooo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oXxX|XXXX|XXYo|....",
+        "....|oaAa|aaaa|aaao|....",
+        "....|oaAa|aaaa|aaao|....",
+        ".oXx|XXXX|XXXX|XXXX|Yo..",
+        ".ooo|oooo|oooo|oooo|oo.."
+      ] },
+      "headHatSide": { "rows": [
+        "...o|oooo|oooo|ooo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|XxXX|XXXX|XYo.|....",
+        "...o|aAaa|aaaa|aao.|....",
+        "...o|aAaa|aaaa|aao.|....",
+        ".oXx|XXXX|XXXX|XXXX|XYo.",
+        ".ooo|oooo|oooo|oooo|ooo."
+      ] }
+    },
+    "poses": {
+      "frontStand": { "size": [24, 44], "foot": [12, 43], "layers": [
+        {"part": "coatFront", "at": [0, 19]},
+        {"part": "legsStand", "at": [0, 35]},
+        {"part": "collarFront", "at": [0, 6]},
+        {"part": "headFront", "at": [2, 6]},
+        {"part": "headHatFront", "at": [2, 0]}
+      ] },
+      "frontWalkA": { "size": [24, 44], "foot": [12, 43], "layers": [
+        {"part": "coatFront", "at": [0, 19]},
+        {"part": "legsWalk", "at": [0, 35]},
+        {"part": "collarFront", "at": [0, 6]},
+        {"part": "headFront", "at": [2, 6]},
+        {"part": "headHatFront", "at": [2, 0]}
+      ] },
+      "frontWalkB": { "size": [24, 44], "foot": [12, 43], "layers": [
+        {"part": "coatFront", "at": [0, 19]},
+        {"part": "legsWalk", "at": [0, 35], "mirror": true},
+        {"part": "collarFront", "at": [0, 6]},
+        {"part": "headFront", "at": [2, 6]},
+        {"part": "headHatFront", "at": [2, 0]}
+      ] },
+      "sideStand": { "size": [24, 44], "foot": [12, 43], "layers": [
+        {"part": "sideCoat", "at": [0, 19]},
+        {"part": "sideLegsStand", "at": [0, 35]},
+        {"part": "collarSide", "at": [0, 6]},
+        {"part": "headSide", "at": [2, 6]},
+        {"part": "headHatSide", "at": [2, 0]}
+      ] },
+      "sideWalk": { "size": [24, 44], "foot": [12, 43], "layers": [
+        {"part": "sideCoat", "at": [0, 19]},
+        {"part": "sideLegsWalk", "at": [0, 35]},
+        {"part": "collarSide", "at": [0, 6]},
+        {"part": "headSide", "at": [2, 6]},
+        {"part": "headHatSide", "at": [2, 0]}
+      ] },
+      "sitFront": { "size": [24, 36], "foot": [12, 36], "layers": [
+        {"part": "coatFront", "at": [0, 19]},
+        {"part": "collarFront", "at": [0, 6]},
+        {"part": "headFront", "at": [2, 6]},
+        {"part": "headHatFront", "at": [2, 0]}
+      ] },
+      "sitFrontTalk": { "size": [24, 36], "foot": [12, 36], "layers": [
+        {"part": "coatFrontGesture", "at": [0, 19]},
+        {"part": "collarFront", "at": [0, 6]},
+        {"part": "headFront", "at": [2, 6]},
+        {"part": "armRaise", "at": [0, 17]},
+        {"part": "headHatFront", "at": [2, 0]}
+      ] },
+      "sitSide": { "size": [24, 42], "foot": [9, 40], "layers": [
+        {"part": "sideCoat", "at": [0, 19], "rows": 12},
+        {"part": "sitSideLower", "at": [0, 31]},
+        {"part": "collarSide", "at": [0, 6]},
+        {"part": "headSide", "at": [2, 6]},
+        {"part": "headHatSide", "at": [2, 0]}
       ] }
     }
   },

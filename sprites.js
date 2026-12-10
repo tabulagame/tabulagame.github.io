@@ -361,7 +361,9 @@ function portraitURL(id, bg) {
   const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, n, n);
   g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, n - 5, n, 5);
-  g.drawImage(s, Math.round((n - s.width) / 2), 2);
+  // A tall hat (Lincoln's stovepipe) would push the face down, so the crown is cropped instead.
+  const lift = (typeof HD !== 'undefined' && HD[id] && HD[id].hatLift) || 0;
+  g.drawImage(s, Math.round((n - s.width) / 2), 2 - lift);
   const url = c.toDataURL();
   portraitCache.set(k, url);
   return url;
