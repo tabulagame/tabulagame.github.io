@@ -228,7 +228,6 @@ function positionTags() {
 /* ============ HOME ============ */
 function renderHome() {
   $('#home-no').textContent = dayNo;
-  $('#dev-badge').classList.toggle('hidden', !devTable);
   $('#home-date').textContent = today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#home-panel').innerHTML = panel.map((p) => `
     <button class="card-thinker" data-about="${p.id}" title="About ${esc(T(p.id).name)}">
@@ -684,6 +683,8 @@ skipHint.addEventListener('click', () => Scene.skipWalkIn());
 /* ============ BOOT ============ */
 $('#begin-btn').addEventListener('click', begin);
 $('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
+// Dev button in the top-left corner: shows which table a dev session is playing.
+if (devTable) { $('#dev-btn').textContent = `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
 $('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });
 

@@ -35,7 +35,7 @@ Progress is saved in the browser's localStorage. Tables live in `DAYS` in conten
 change by date. To start daily tables, set `DAILY = true` and `LAUNCH` to the date of No. 1; tables then
 cycle through `DAYS` one per day.
 
-**Dev mode:** the Dev button on the home screen asks for a code (stored only as a SHA-256 hash in game.js).
+**Dev mode:** the Dev button in the top-left corner asks for a code (stored only as a SHA-256 hash in game.js).
 Once unlocked in a browser, it opens a picker for every table (`?table=N`). Dev plays are never saved.
 It is a convenience lock, not security: the tables are in content.js for anyone who reads the code.
 

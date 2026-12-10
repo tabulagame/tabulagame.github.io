@@ -396,9 +396,13 @@ body.stack .modal-card { width: 94%; }
 body.stack .about { flex-direction: column; }
 
 /* ---- dev mode ---- */
-.btn-dev { font-size: max(10px, calc(var(--u) * 2.4)); padding: 0.6em 1em 0.7em; opacity: 0.75; }
-.btn-dev:hover { opacity: 1; }
-.dev-badge { font-style: normal; font-size: 0.8em; color: var(--ink); background: #e8c060; padding: 0 0.4em; margin-left: 0.5em; }
+.dev-corner {
+  position: absolute; top: calc(var(--u) * 3); left: calc(var(--u) * 3); z-index: 20;
+  width: auto; padding: 0 0.9em; font: inherit; font-size: max(10px, calc(var(--u) * 2.2));
+  color: #8a809e; white-space: nowrap;
+}
+.dev-corner:hover { color: var(--gold); }
+.dev-corner.on { color: var(--ink); background: #e8c060; }
 .dev-card { max-width: 560px; }
 .dev-form { display: flex; gap: 12px; margin: 14px 0 6px; }
 .dev-input {
