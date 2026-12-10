@@ -495,6 +495,54 @@ const THINKERS = {
     tags: ['Stoicism', 'Duty', 'Self-control'],
     sprite: { dress: 'robe', coat: '#6a2a4a', hair: '#8a7058', beard: true },
   },
+  kennedy: {
+    name: 'John F. Kennedy',
+    short: 'Kennedy',
+    years: '1917–1963',
+    place: 'United States',
+    title: 'The New Frontiersman',
+    color: '#6a9ad8',
+    idea:
+      'Kennedy was a Navy hero of the Second World War and, at 43, the youngest person ever elected president. "Ask not what your country can do for you," he said at his inauguration, "ask what you can do for your country." ' +
+      'He steered the world through the Cuban Missile Crisis, started the race to the Moon and founded the Peace Corps. ' +
+      'His presidency also saw the failed Bay of Pigs invasion of Cuba, and it ended when he was assassinated in Dallas in 1963.',
+    asks: 'Does this call on us to rise to the challenge?',
+    work: 'Inaugural Address (1961) and his speeches',
+    tags: ['New Frontier', 'Cold War', 'Public service'],
+    sprite: { dress: 'coat', coat: '#3a4258', hair: '#7a5034', beard: false },
+  },
+  trump: {
+    name: 'Donald J. Trump',
+    short: 'Trump',
+    years: 'born 1946',
+    place: 'United States',
+    title: 'The Dealmaker',
+    color: '#e0a848',
+    idea:
+      'Trump made his name as a New York property developer and television host, then won the presidency in 2016 with no experience in government or the military. ' +
+      'His motto is "America First": tariffs to protect American industry, tougher bargains with allies and rivals alike, and face-to-face talks with enemies. ' +
+      'He was impeached twice and acquitted both times, refused to accept his 2020 defeat, and was convicted of falsifying business records in 2024, months before winning a second term.',
+    asks: 'Is this a good deal for my country?',
+    work: 'The Art of the Deal (1987) and his speeches',
+    tags: ['America First', 'Deals', 'Strength'],
+    sprite: { dress: 'coat', coat: '#1e2a48', hair: '#e8c070', beard: false },
+  },
+  kim: {
+    name: 'Kim Jong Un',
+    short: 'Kim',
+    years: 'born c. 1984',
+    place: 'North Korea',
+    title: 'The Supreme Leader',
+    color: '#c05050',
+    idea:
+      'Kim Jong Un took power in North Korea in 2011, the third of his family to rule the country. ' +
+      'He built nuclear weapons and missiles that can reach across the Pacific, calling them the only guarantee of his state\'s survival, and met President Trump three times. ' +
+      'His government allows no opposition and no free press. A UN inquiry found its abuses of its own people amount to crimes against humanity, and in 2013 he had his own uncle executed.',
+    asks: 'Does this keep the state safe and independent?',
+    work: 'His speeches and New Year addresses',
+    tags: ['Nuclear deterrent', 'Self-reliance', 'Dynasty'],
+    sprite: { dress: 'coat', coat: '#2a2e2e', hair: '#1a161a', beard: false },
+  },
 };
 
 const DAYS = [
@@ -1262,16 +1310,16 @@ const DAYS = [
     panel: [
       { id: 'kant', seat: 'left' },
       { id: 'lincoln', seat: 'back' },
-      { id: 'machiavelli', seat: 'right' },
+      { id: 'kim', seat: 'right' },
     ],
     dilemmas: [
       {
         title: 'The Emergency',
         prompt:
           'Armed rebellion has broken out in part of your country. Rebel sympathizers are sabotaging railways, and local courts keep setting them free. ' +
-          'Your generals want the power to hold suspects without trial. The legislature is not in session. What should the president do?',
+          'Your generals want the power to hold suspects without trial. The legislature is not in session. What should the government do?',
         options: [
-          { k: 'A', text: 'Use only an emergency power the constitution already provides, for a fixed time' },
+          { k: 'A', text: 'Hold anyone suspected without trial, for as long as it takes, and punish their families too' },
           { k: 'B', text: 'Grant the power now, and ask the legislature to approve it when it meets' },
           { k: 'C', text: 'Refuse. No one may be jailed without trial, whatever the danger' },
         ],
@@ -1290,12 +1338,12 @@ const DAYS = [
               '"All politics must bend its knee before right," he wrote. A government that drops rights whenever it feels threatened has no rights left to protect.',
             source: 'Perpetual Peace (1795), Appendix I; Doctrine of Right, Introduction',
           },
-          machiavelli: {
+          kim: {
             answer: 'A',
             why:
-              'Machiavelli praised Rome\'s dictatorship: emergency powers written into the constitution, granted for a limited term. ' +
-              'A republic without such a power will be ruined in a crisis, he said, but one that breaks its laws even for a good reason sets an example that bad men will later use.',
-            source: 'Discourses on Livy, Book I, ch. 34',
+              'North Korea holds tens of thousands of people in political prison camps without any trial, often together with their relatives, under a rule of guilt by association that can reach across three generations. ' +
+              'A United Nations inquiry found that these camps involve crimes against humanity.',
+            source: 'UN Commission of Inquiry on Human Rights in North Korea, report of Feb. 2014',
           },
         },
       },
@@ -1305,7 +1353,7 @@ const DAYS = [
           'War with a powerful neighbor now looks certain, and your treasury is nearly empty. How should the country prepare to pay for it?',
         options: [
           { k: 'A', text: 'Borrow heavily, print new paper money and add an income tax. Whatever it takes to win' },
-          { k: 'B', text: 'Spend less on gold and more on training your own citizen-soldiers' },
+          { k: 'B', text: 'Spend whatever weapons cost, even if people go hungry, and raise money abroad by any means' },
           { k: 'C', text: 'Pay only from taxes raised now. Never borrow for war, so citizens feel what it costs' },
         ],
         rulings: {
@@ -1323,45 +1371,45 @@ const DAYS = [
               'Borrowing makes war easy to start, because those who decide on it don\'t have to pay for it now.',
             source: 'Perpetual Peace (1795), First Section, Article 4',
           },
-          machiavelli: {
+          kim: {
             answer: 'B',
             why:
-              'Machiavelli devoted a chapter to the idea that money is not the sinew of war, "as is commonly believed." ' +
-              '"Gold alone will not procure good soldiers," he wrote, "but good soldiers will always procure gold." A state that rents its army will lose it.',
-            source: 'Discourses on Livy, Book II, ch. 10',
+              'North Korea spends a larger share of its income on its military than almost any other country, even through years of food shortages. ' +
+              'UN investigators found that its hackers have stolen billions of dollars in cryptocurrency, money they say helps pay for its missiles.',
+            source: 'UN Panel of Experts on North Korea, reports 2019–2024',
           },
         },
       },
       {
-        title: 'The Frontier',
+        title: 'The Agitator',
         prompt:
-          'Your government controls huge stretches of thinly settled land on its frontier. Herding peoples have moved across it for centuries, though they hold no written titles. What should be done with it?',
+          'In the middle of a war, a popular politician tours the country calling the war unjust and telling soldiers they should desert. What should the government do?',
         options: [
-          { k: 'A', text: 'Plant settlements of loyal citizens at key points, to secure the frontier cheaply' },
-          { k: 'B', text: 'Settle it only where the herding peoples agree, by a fair deal they fully understand' },
-          { k: 'C', text: 'Give it away in free family farms to anyone who will settle and work it' },
+          { k: 'A', text: 'Jail him and anyone who spreads his words. Only the state may speak about the war' },
+          { k: 'B', text: 'Let him speak and publish freely. Soldiers must still obey orders while on duty' },
+          { k: 'C', text: 'Arrest him for undermining the army, but spare him prison' },
         ],
         rulings: {
           lincoln: {
             answer: 'C',
             why:
-              '"I am in favor of cutting up the wild lands into parcels, so that every poor man may have a home," Lincoln said in 1861. ' +
-              'The next year he signed the Homestead Act: 160 acres free to any family that farmed them for five years. It also pushed Native nations off land they had lived on for generations.',
-            source: 'Speech at Cincinnati, Feb. 12, 1861; Homestead Act (1862)',
+              '"Must I shoot a simple-minded soldier boy who deserts," Lincoln asked, "while I must not touch a hair of a wily agitator who induces him to desert?" ' +
+              'He defended the army\'s arrest of the anti-war congressman Clement Vallandigham in 1863, but spared him prison and had him sent behind Confederate lines instead.',
+            source: 'Letter to Erastus Corning and others, June 12, 1863',
           },
           kant: {
             answer: 'B',
             why:
-              'Kant wrote that land used by herders or hunters cannot be taken by force. Settlement may happen "only by contract," and only by a contract ' +
-              '"that does not take advantage of the ignorance of those inhabitants." He condemned the conquest of other peoples\' lands dressed up as civilizing them.',
-            source: 'Doctrine of Right (1797), §15 and §62',
+              '"Argue as much as you want and about whatever you want, but obey!" Kant summed up a free state this way: a soldier must follow orders on duty, but every citizen may publish criticism to the public. ' +
+              'Freedom of the pen, he wrote, is the only safeguard of the people\'s rights.',
+            source: 'What Is Enlightenment? (1784); On the Common Saying (1793)',
           },
-          machiavelli: {
+          kim: {
             answer: 'A',
             why:
-              'Machiavelli advised rulers to send colonies "to one or two places, which may be as keys to that state." ' +
-              'Colonies cost little, stay loyal, and hold the territory better than an army, he said. He was blunt that the few people they displace are left too poor and scattered to fight back.',
-            source: 'The Prince, ch. 3',
+              'In North Korea every newspaper, radio station and TV channel belongs to the state, and the UN inquiry found that criticizing the leadership can send a person and their family to a prison camp. ' +
+              'A 2020 law made watching or sharing foreign films and news punishable by years of hard labor, and spreading them by death.',
+            source: 'Reactionary Ideology and Culture Rejection Act (2020); UN Commission of Inquiry (2014)',
           },
         },
       },
@@ -1371,84 +1419,83 @@ const DAYS = [
   // ---- No. 9 ----
   {
     panel: [
-      { id: 'hobbes', seat: 'left' },
+      { id: 'kennedy', seat: 'left' },
       { id: 'churchill', seat: 'back' },
       { id: 'gandhi', seat: 'right' },
     ],
     dilemmas: [
       {
-        title: 'The Invader',
+        title: 'The Missiles',
         prompt:
-          'A brutal regime has conquered most of your continent. Its leader offers your country peace, if you accept his control of everything else. ' +
-          'Your army is badly outnumbered and has just been driven back across the sea. What should your country do?',
+          'A hostile power is placing nuclear missiles within range of your cities, and the world fears war. What should you do?',
         options: [
-          { k: 'A', text: 'Refuse and fight on, whatever the cost' },
-          { k: 'B', text: 'Accept the terms. Peace and survival come first' },
-          { k: 'C', text: 'Lay down your arms, but refuse to cooperate with the invader in any way' },
+          { k: 'A', text: 'Build bombs of your own. When both sides can destroy each other, no one dares start a war' },
+          { k: 'B', text: 'Blockade the missile shipments, and quietly offer a deal that lets them back down without losing face' },
+          { k: 'C', text: 'Refuse to answer bombs with bombs. Only nonviolence can end the threat' },
         ],
         rulings: {
+          kennedy: {
+            answer: 'B',
+            why:
+              'When Soviet missiles were found in Cuba in October 1962, some of Kennedy\'s advisers urged air strikes. He chose a naval "quarantine" instead, ' +
+              'and in secret agreed to remove American missiles from Turkey, giving Khrushchev a way to back down. "Let us never negotiate out of fear," he had said, "but let us never fear to negotiate."',
+            source: 'Address to the Nation, Oct. 22, 1962; Inaugural Address, Jan. 20, 1961',
+          },
           churchill: {
             answer: 'A',
             why:
-              'In May 1940, with France collapsing, some in Churchill\'s cabinet wanted to explore peace terms with Hitler. Churchill refused. ' +
-              'Days later he told Parliament: "We shall fight on the beaches… we shall never surrender."',
-            source: 'Speech to the House of Commons, June 4, 1940',
-          },
-          hobbes: {
-            answer: 'B',
-            why:
-              'The first law of nature, Hobbes wrote, is "to seek peace, and follow it" wherever peace can be had. ' +
-              'Survival is the reason people form states at all, and a people\'s duty to its ruler lasts only as long as the ruler can actually protect them.',
-            source: 'Leviathan, ch. 14 and 21',
+              'In his last great speech as prime minister, Churchill explained why Britain would build the hydrogen bomb: when both sides can destroy each other, no one dares strike first. ' +
+              '"Safety will be the sturdy child of terror," he said, "and survival the twin brother of annihilation."',
+            source: 'Speech to the House of Commons, March 1, 1955',
           },
           gandhi: {
             answer: 'C',
             why:
-              'In 1940 Gandhi wrote an open letter "To Every Briton" urging them to lay down their arms. Let the invaders take your land, he said, ' +
-              'but refuse them your obedience and your souls. Violence only meets violence; noncooperation leaves a conqueror with nothing to rule.',
-            source: '"To Every Briton," Harijan, July 6, 1940',
+              'After Hiroshima, Gandhi wrote that the atom bomb "will not be destroyed by counter-bombs, even as violence cannot be by counter-violence." ' +
+              'Mankind, he said, could escape violence only through nonviolence.',
+            source: '"Atom Bomb and Ahimsa," Harijan, July 7, 1946',
           },
         },
       },
       {
-        title: 'The New Nation',
+        title: 'The Colony',
         prompt:
-          'Your country has just won independence and is writing its first constitution. It is huge, poor and divided by language and religion. How should it be governed?',
+          'Your country rules a large colony overseas. Its people are demanding independence, and some are taking up arms. What should you do?',
         options: [
-          { k: 'A', text: 'One strong ruler with undivided power, to hold the country together' },
-          { k: 'B', text: 'Self-governing villages, each running its own affairs, linked in widening circles' },
-          { k: 'C', text: 'A parliament elected by the people, with parties and a free opposition' },
+          { k: 'A', text: 'Leave now. Hand power to its people, even at the risk of chaos' },
+          { k: 'B', text: 'Hold on. The empire keeps order, and you were not chosen to give it away' },
+          { k: 'C', text: 'Negotiate a path to independence, before the fighting gets worse' },
         ],
         rulings: {
-          churchill: {
+          kennedy: {
             answer: 'C',
             why:
-              'Churchill spent his whole career in Parliament and defended it even after voters threw him out in 1945. ' +
-              '"Democracy is the worst form of Government," he told the House, "except for all those other forms that have been tried from time to time."',
-            source: 'Speech to the House of Commons, Nov. 11, 1947',
+              'As a young senator in 1957, Kennedy shocked Washington by attacking France\'s war to keep Algeria, and urged America to help negotiate a path to Algerian independence. ' +
+              '"The most powerful single force in the world today," he said, "is man\'s eternal desire to be free and independent."',
+            source: 'Senate speech "Imperialism: The Enemy of Freedom," July 2, 1957',
           },
-          hobbes: {
-            answer: 'A',
-            why:
-              'Hobbes warned that power divided between rival bodies leads to civil war: "a kingdom divided in itself cannot stand." ' +
-              'The sovereign\'s power must be whole, and he thought it safest in the hands of one person.',
-            source: 'Leviathan, ch. 18 and 19',
-          },
-          gandhi: {
+          churchill: {
             answer: 'B',
             why:
-              '"Independence must begin at the bottom," Gandhi wrote. "Every village will be a republic." ' +
-              'He pictured India not as a pyramid ruled from the top but as "ever-widening, never-ascending circles" of villages, each able to manage its own affairs.',
-            source: 'Harijan, July 28, 1946',
+              '"I have not become the King\'s First Minister in order to preside over the liquidation of the British Empire," Churchill declared in 1942. ' +
+              'He had opposed self-government for India for over a decade, and he never stopped believing in the empire.',
+            source: 'Speech at the Mansion House, Nov. 10, 1942',
+          },
+          gandhi: {
+            answer: 'A',
+            why:
+              'In 1942 Gandhi launched the Quit India movement, demanding that Britain leave at once. ' +
+              '"Leave India to God," he wrote. "If that is too much, then leave her to anarchy."',
+            source: 'Harijan, May 24, 1942',
           },
         },
       },
       {
         title: 'After the War',
         prompt:
-          'A long war has ended. Millions of soldiers are coming home to towns with few jobs, and many families are poor. What should the country build?',
+          'A long war has ended. Millions of soldiers are coming home to towns with few jobs, and many families are poor. What should the country do?',
         options: [
-          { k: 'A', text: 'Laws that put every able person to work, and public support only for those who truly cannot' },
+          { k: 'A', text: 'Cut taxes for people and businesses alike, so the economy grows and creates jobs' },
           { k: 'B', text: 'National insurance for everyone: support when sick, out of work or old' },
           { k: 'C', text: 'Revive village crafts like hand-spinning, so every home can earn a living' },
         ],
@@ -1460,12 +1507,12 @@ const DAYS = [
               'Thirty years earlier, as a minister, he had helped start Britain\'s first unemployment insurance.',
             source: 'Broadcast, March 21, 1943',
           },
-          hobbes: {
+          kennedy: {
             answer: 'A',
             why:
-              'Hobbes said those unable to work must be provided for by the state. But those with strong bodies "are to be forced to work," ' +
-              'and the laws should encourage every trade, from farming to fishing to manufacturing, so that no one can claim there is no work to be had.',
-            source: 'Leviathan, ch. 30',
+              'Kennedy proposed deep cuts in income tax rates to get a slow economy growing. "An economy hampered by restrictive tax rates will never produce enough revenue to balance the budget," he said, ' +
+              '"just as it will never produce enough jobs or enough profits." The cuts became law in 1964, after his death.',
+            source: 'Address to the Economic Club of New York, Dec. 14, 1962',
           },
           gandhi: {
             answer: 'C',
@@ -1484,72 +1531,72 @@ const DAYS = [
     panel: [
       { id: 'jefferson', seat: 'left' },
       { id: 'washington', seat: 'back' },
-      { id: 'plato', seat: 'right' },
+      { id: 'trump', seat: 'right' },
     ],
     dilemmas: [
       {
-        title: 'The Tax Revolt',
+        title: 'The Allies',
         prompt:
-          'Farmers in a remote region refuse to pay a new tax. Armed crowds have tarred tax collectors and burned an official\'s house. What should the government do?',
+          'Your country has defense treaties with several allies. Some of them now face powerful enemies and expect you to stand by them. What should you do?',
         options: [
-          { k: 'A', text: 'Explain the facts, pardon them and calm things down. A little rebellion keeps rulers honest' },
-          { k: 'B', text: 'Send an overwhelming force so they give up without a fight, then pardon most of them' },
-          { k: 'C', text: 'Treat the ringleaders as enemies of the whole state, and punish them with the full force of the law' },
+          { k: 'A', text: 'Stay neutral. Steer clear of permanent alliances that drag you into other nations\' wars' },
+          { k: 'B', text: 'Keep your word. A treaty binds the whole nation, whoever is in charge' },
+          { k: 'C', text: 'Protect allies who pay their fair share for their own defense, and make the rest pay up' },
         ],
         rulings: {
           washington: {
-            answer: 'B',
-            why:
-              'Facing the Whiskey Rebellion in 1794, Washington called up about 13,000 militia and rode out with them himself. The rebels melted away without a battle. ' +
-              'Only two men were convicted of treason, and Washington pardoned them both.',
-            source: 'Proclamation of Aug. 7, 1794; Sixth Annual Message, Nov. 19, 1794',
-          },
-          jefferson: {
             answer: 'A',
             why:
-              'After an armed revolt by Massachusetts farmers, Jefferson wrote: "God forbid we should ever be twenty years without such a rebellion." ' +
-              'Rulers must be reminded that the people can resist. "The remedy is to set them right as to facts, pardon & pacify them."',
-            source: 'Letter to William S. Smith, Nov. 13, 1787',
+              'When Britain and France went to war in 1793, Washington declared the United States neutral, though France had helped win American independence. ' +
+              'In his Farewell Address he advised: "It is our true policy to steer clear of permanent alliances with any portion of the foreign world."',
+            source: 'Neutrality Proclamation, April 22, 1793; Farewell Address (1796)',
           },
-          plato: {
+          jefferson: {
+            answer: 'B',
+            why:
+              'In the same crisis, Jefferson argued that America\'s treaties with France still held even after the French overthrew their king. ' +
+              'They were not treaties with one ruler, he wrote, but "between the two nations," and a nation does not get to drop its promises when they become inconvenient.',
+            source: 'Opinion on the French Treaties, April 28, 1793',
+          },
+          trump: {
             answer: 'C',
             why:
-              'In the Laws, Plato called anyone who stirs up violent revolt against the laws the greatest enemy of the whole city, deserving the harshest penalty. ' +
-              'He added one limit: the children of the guilty must never be punished for their parents\' crimes.',
-            source: 'Laws, Book IX (856b–e)',
+              'Trump repeatedly told NATO allies to spend more on their own defense. In 2024 he said that if a member did not pay, he would not protect it, ' +
+              'and would even encourage Russia "to do whatever the hell they want."',
+            source: 'Rally in Conway, S.C., Feb. 10, 2024',
           },
         },
       },
       {
-        title: 'Two Camps',
+        title: 'The Officials',
         prompt:
-          'Your country\'s politics has split into two bitter parties. Each treats the other as a threat to the nation and blocks it on everything. What is the right response?',
+          'A new leader takes office. Thousands of government posts are held by officials from the other side, and some are quietly working against the new government. What should the leader do?',
         options: [
-          { k: 'A', text: 'Take the big decisions out of party politics and give them to trained, wise rulers' },
-          { k: 'B', text: 'Accept it. Rival parties watch each other and warn the public when the other side abuses power' },
-          { k: 'C', text: 'Leaders should put party loyalty aside and govern for the whole nation' },
+          { k: 'A', text: 'Make officials easy to fire, so the government carries out what the voters chose' },
+          { k: 'B', text: 'Appoint only the best-qualified people, never friends or relatives, and leave honest officials alone' },
+          { k: 'C', text: 'Replace some of them, so both sides share in government, but keep those who do their jobs well' },
         ],
         rulings: {
           washington: {
-            answer: 'C',
-            why:
-              'Washington\'s Farewell Address warned at length against "the spirit of party," which turns citizens against each other and opens the door to foreign meddling and to tyranny. ' +
-              'It is "a fire not to be quenched," he wrote, so it needs constant watching to stop it bursting into flame.',
-            source: 'Farewell Address (1796)',
-          },
-          jefferson: {
             answer: 'B',
             why:
-              '"In every free and deliberating society," Jefferson wrote, "there must, from the nature of man, be opposite parties." ' +
-              'Perhaps the division is even necessary, he suggested, so each side watches the other and reports its misdeeds to the people. He had co-founded a party himself.',
-            source: 'Letter to John Taylor, June 4, 1798',
+              'Washington chose officials for their fitness for the job. When his own nephew asked him for a federal post, he refused: ' +
+              'as president, he wrote, his appointments had to be beyond reproach and could not be swayed by family or friendship.',
+            source: 'Letter to Bushrod Washington, July 27, 1789',
           },
-          plato: {
+          jefferson: {
+            answer: 'C',
+            why:
+              'Jefferson took office to find nearly every federal post held by his opponents. He replaced some, so his supporters had a fair share, but left alone those who did their jobs honestly. ' +
+              'Vacancies were rare, he complained: "those by death are few; by resignation none."',
+            source: 'Letter to the New Haven merchants, July 12, 1801',
+          },
+          trump: {
             answer: 'A',
             why:
-              'Plato compared democracy to a ship whose sailors fight over the wheel, each claiming he should steer though none has learned navigation. ' +
-              'A city should be steered by those trained for it, not by whichever faction wins the shouting match.',
-            source: 'Republic, Book VI (488a–489a)',
+              'Trump promised to "drain the swamp." In 2020 he ordered a new class of federal jobs, "Schedule F," stripping job protections from career officials so they could be fired more easily. ' +
+              'He revived it on his first day back in office in 2025.',
+            source: 'Executive Order 13957, Oct. 21, 2020; Executive Order of Jan. 20, 2025',
           },
         },
       },
@@ -1559,8 +1606,8 @@ const DAYS = [
           'Your young country is mostly small family farms. Investors want to build big factories and trading ports. What should the government encourage?',
         options: [
           { k: 'A', text: 'Stay a nation of independent small farmers, and buy manufactured goods from abroad' },
-          { k: 'B', text: 'Keep citizens out of trade and moneymaking. Leave commerce to foreigners, far from the city' },
-          { k: 'C', text: 'Build up home industries, so the country never depends on others for essentials' },
+          { k: 'B', text: 'Tax imported goods heavily, so factories move home and other nations offer better deals' },
+          { k: 'C', text: 'Encourage the home industries you need for defense and essentials, so you never depend on others for them' },
         ],
         rulings: {
           jefferson: {
@@ -1577,12 +1624,12 @@ const DAYS = [
               'He wore a suit of American-made cloth to his inauguration.',
             source: 'First Annual Message to Congress, Jan. 8, 1790',
           },
-          plato: {
+          trump: {
             answer: 'B',
             why:
-              'Plato wanted his ideal city built well inland, because the sea fills a city with trade, moneymaking and "shifty, untrustworthy habits." ' +
-              'Citizens should spend their lives on virtue and public duty; crafts and commerce were to be left to foreign residents.',
-            source: 'Laws, Book IV (704d–705b) and Book VIII (846d–847b)',
+              '"I am a Tariff Man," Trump wrote in 2018. In his first term he taxed imported steel, aluminum and hundreds of billions of dollars of Chinese goods, ' +
+              'and in his second he raised tariffs on nearly every country, arguing they would bring factories home and force better deals.',
+            source: 'Post on Twitter, Dec. 4, 2018; "Liberation Day" tariffs, April 2, 2025',
           },
         },
       },
