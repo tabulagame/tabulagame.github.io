@@ -111,6 +111,7 @@ const arrow = '<i class="arr"></i>';
 // The room always fills the whole window. It scales by whole numbers so pixels stay square;
 // on screens wider or taller than 16:9 the walls and floor simply continue.
 let scale = 4;
+let homeLift = 0; // phones: how far the room is pushed down on the home screen, in scene pixels
 function layout() {
   const vw = window.innerWidth, vh = window.innerHeight;
   const tall = vw / vh < 1.15; // phones and tall windows: room sits near the top, dialog below it
@@ -120,9 +121,10 @@ function layout() {
   scale = s;
   stage.style.width = `${vw}px`;
   stage.style.height = `${vh}px`;
-  Scene.resize(vw, vh, s, tall);
+  Scene.resize(vw, vh, s, tall, tall ? homeLift : 0);
   document.documentElement.style.setProperty('--u', `${s}px`);
   positionTags();
+  if (typeof positionHome === 'function') positionHome();
 }
 window.addEventListener('resize', layout);
 
@@ -235,28 +237,89 @@ function positionTags() {
 }
 
 /* ============ HOME ============ */
+// The home screen is the room itself: the table glows, a place card stands at each empty
+// chair, and the big button sits over your own chair.
 function renderHome() {
   $('#home-no').textContent = dayNo;
-  $('#home-date').textContent = (archiveNo ? tableDate(dayNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-  $('#home-label').textContent = archiveNo ? 'From the archive' : 'Tonight at the table';
-  $('#home-panel').innerHTML = panel.map((p) => `
-    <button class="card-thinker" data-about="${p.id}" title="About ${esc(T(p.id).name)}">
+  const date = (archiveNo ? tableDate(dayNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#home-panel').innerHTML = panel.map((p, i) => `
+    <button class="place-card" data-about="${p.id}" data-seat="${p.seat}" style="--c:${T(p.id).color};--i:${i}" title="About ${esc(T(p.id).name)}">
+      <span class="pc-fold"></span>
       ${portrait(p.id)}
-      <span class="ct-name">${esc(T(p.id).short)}</span>
-      <span class="ct-title">${esc(T(p.id).title)}</span>
+      <span class="pc-name">${esc(T(p.id).short)}</span>
+      <span class="pc-title">${esc(T(p.id).title)}</span>
     </button>`).join('');
+
+  const rec = save.days[todayKey];
+  const meta = $('#home-meta');
+  if (rec) {
+    meta.innerHTML = archiveNo || devTable
+      ? `${date} · you predicted <b>${scoreOf(rec)}</b>`
+      : `You predicted <b>${scoreOf(rec)}</b> · next table in <b class="countdown">--:--:--</b>`;
+  } else {
+    meta.innerHTML = `${archiveNo ? 'From the archive · ' : ''}${date} · 3 dilemmas · about 4 min`;
+  }
+  $('#begin-btn').textContent = rec ? 'Return to the table' : 'Take your seat';
 
   const played = Object.keys(save.days).length;
   const twin = twinStats()[0];
   $('#home-stats').innerHTML = `
-    <div class="stat px-panel"><b>${streak()}</b><span>Streak</span></div>
-    <div class="stat px-panel"><b>${played}</b><span>Tables</span></div>
-    <div class="stat px-panel stat-twin">${twin ? `${portrait(twin.id, 'mini')}<div><b>${esc(T(twin.id).short)}</b><span>Your twin · ${twin.pct}%</span></div>` : `<div><b>?</b><span>Your twin</span></div>`}</div>`;
+    <div class="stat px-panel" title="Days in a row at the table"><i class="ico ico-flame"></i><b>${streak()}</b><span>Streak</span></div>
+    <div class="stat px-panel" title="Tables you have sat at"><i class="ico ico-scroll"></i><b>${played}</b><span>Tables</span></div>
+    <div class="stat px-panel stat-twin" title="The thinker you agree with most">${twin ? `${portrait(twin.id, 'mini')}<b>${esc(T(twin.id).short)}</b><span>Twin · ${twin.pct}%</span>` : `<i class="ico ico-q"></i><b>?</b><span>Your twin</span>`}</div>`;
 
-  $('#begin-btn').textContent = save.days[todayKey] ? 'Return to the table' : 'Begin';
+  positionHome();
+  tickCountdown();
   const tagline = $('#tagline');
   tagline.setAttribute('data-type', '');
   setTimeout(() => typeIn($('.home-logo'), { cps: 40 }), 500);
+}
+
+// Pin the place cards to their chairs and the big button to your chair. Runs on every resize.
+const CARD_AT = { left: [66, 80], back: [128, 52], right: [190, 80] };
+function positionHome() {
+  if (!homeEl || homeEl.classList.contains('gone')) return;
+  homeEl.querySelectorAll('.place-card').forEach((el) => {
+    const [x, y] = CARD_AT[el.dataset.seat];
+    const p = Scene.toScreen(x, y);
+    el.style.left = `${p.x}px`;
+    el.style.top = `${p.y}px`;
+  });
+  // The button's centre lands on your chair, unless that would push the footer off screen.
+  const stack = document.body.classList.contains('stack');
+  const cta = $('#home-cta'), foot = $('#home-foot');
+  const chair = Scene.toScreen(128, 128);
+  let top = chair.y - $('#begin-btn').offsetHeight / 2;
+  if (!stack) top = Math.min(top, foot.offsetTop - cta.offsetHeight - Math.max(12, scale * 4));
+  cta.style.top = `${Math.round(top)}px`;
+  foot.style.top = stack ? `${Math.round(top + cta.offsetHeight + 22)}px` : '';
+  // On a phone, centre the room (with its button and footer) in the space under the title.
+  if (stack && S.phase === 'home' && !positionHome.busy) {
+    const logo = homeEl.querySelector('.home-logo');
+    const above = Scene.toScreen(0, 6).y - (logo.offsetTop + logo.offsetHeight);
+    const below = window.innerHeight - (foot.offsetTop + foot.offsetHeight) - 12;
+    const lift = Math.max(0, homeLift + Math.floor((below - above) / 2 / scale));
+    if (lift !== homeLift) { homeLift = lift; positionHome.busy = true; layout(); positionHome.busy = false; }
+  }
+}
+// Slide the room back up to its playing position as the home screen leaves.
+function dropHomeLift() {
+  if (!homeLift) return;
+  const from = homeLift, t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / 700);
+    homeLift = Math.round(from * (1 - k) * (1 - k));
+    layout();
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Hovering a place card lights that guest's empty chair.
+function hoverSeat(seat) {
+  if (Scene.homeSeat === seat) return;
+  Scene.homeSeat = seat;
+  if (seat) Sound.play('hover');
 }
 
 function begin() {
@@ -268,7 +331,9 @@ function begin() {
   Sound.enterRoom();
   homeEl.classList.add('leaving');
   setTimeout(() => Sound.play('whoosh'), 120);
-  setTimeout(() => { Scene.lightTarget = 1; Sound.play('ignite'); }, 450);
+  Scene.homeSeat = null;
+  dropHomeLift();
+  setTimeout(() => { Scene.lightTarget = 1; Scene.spotTarget = 0; Sound.play('ignite'); }, 450);
   setTimeout(() => { homeEl.classList.add('gone'); }, 1100);
   setTimeout(() => {
     skipHint.classList.remove('hidden');
@@ -664,7 +729,7 @@ function showResults(quiet = false) {
       ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
       ${devTable ? '<div class="res-next pre">Dev mode: this result is not saved</div>'
         : archiveNo ? `<div class="res-next pre">From the archive · today's table is No. ${liveNo}</div>`
-        : '<div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>'}
+        : '<div class="res-next pre">Next table in <b class="countdown">--:--:--</b></div>'}
       <div class="res-actions pre">
         <button class="btn" data-act="share">Share</button>
         <button class="btn btn-ghost" data-act="archive">Archive</button>
@@ -678,16 +743,19 @@ function showResults(quiet = false) {
   tickCountdown();
 }
 
+// One clock drives every "next table in" readout (home screen and results).
+let countdownTimer = 0;
 function tickCountdown() {
-  const el = document.getElementById('countdown');
-  if (!el) return;
+  clearTimeout(countdownTimer);
+  const els = document.querySelectorAll('.countdown');
+  if (!els.length) return;
   const now = new Date();
   const next = startOfDay(now); next.setDate(next.getDate() + 1);
   let s = Math.max(0, Math.floor((next - now) / 1000));
   const h = Math.floor(s / 3600); s -= h * 3600;
   const m = Math.floor(s / 60); s -= m * 60;
-  el.textContent = [h, m, s].map((x) => String(x).padStart(2, '0')).join(':');
-  setTimeout(tickCountdown, 1000);
+  els.forEach((el) => { el.textContent = [h, m, s].map((x) => String(x).padStart(2, '0')).join(':'); });
+  countdownTimer = setTimeout(tickCountdown, 1000);
 }
 
 /* ============ SOUND CONTROLS ============ */
@@ -735,6 +803,10 @@ $('#archive-btn').addEventListener('click', () => { Sound.play('click'); openArc
 if (devTable) { $('#dev-btn').textContent = `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
 $('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });
+$('#home-panel').addEventListener('pointerover', (e) => { const b = e.target.closest('[data-seat]'); hoverSeat(b && S.phase === 'home' ? b.dataset.seat : null); });
+$('#home-panel').addEventListener('pointerout', (e) => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-seat]')) hoverSeat(null); });
+$('#home-panel').addEventListener('focusin', (e) => { const b = e.target.closest('[data-seat]'); if (b) hoverSeat(b.dataset.seat); });
+$('#home-panel').addEventListener('focusout', () => hoverSeat(null));
 
 Scene.sound = (name, arg) => Sound.play(name, arg);
 Scene.init(canvas);
@@ -742,3 +814,5 @@ Scene.setPanel(panel);
 layout();
 renderHome();
 renderHud();
+// The pixel fonts change the button's height once they load, so pin the home screen again.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHome);

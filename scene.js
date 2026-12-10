@@ -642,6 +642,35 @@ function drawPlayerChair(g) {
   rect(g, 123, 131, 10, 3, PX.gold);
 }
 
+// ---------- home spotlight ----------
+// A dark veil over the whole view with an oval of candlelight around the table. The edge is
+// stepped and dithered (4x4 Bayer) so it reads as pixel art rather than a smooth gradient.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function buildSpotMask(VW, VH, OX, OY) {
+  const c = document.createElement('canvas');
+  c.width = VW; c.height = VH;
+  const g = c.getContext('2d');
+  const img = g.createImageData(VW, VH);
+  const LEVELS = [0.18, 0.4, 0.6, 0.78]; // inner pool -> far walls
+  for (let y = 0; y < VH; y++) {
+    for (let x = 0; x < VW; x++) {
+      const lx = x - OX, ly = y - OY;
+      // the pool is centred on the table and stretched to take in all four chairs
+      const d = Math.hypot((lx - 128) / 92, (ly - 88) / 62);
+      const f = Math.max(0, Math.min(LEVELS.length - 1.001, (d - 0.62) * 2.6));
+      const band = Math.floor(f);
+      // only the last fifth of each band is dithered, so the light falls off in clean rings
+      const frac = Math.max(0, (f - band - 0.8) / 0.2);
+      const lvl = frac * 16 > BAYER[(y & 3) * 4 + (x & 3)] ? band + 1 : band;
+      const a = LEVELS[Math.min(LEVELS.length - 1, lvl)];
+      const i = (y * VW + x) * 4;
+      img.data[i] = 8; img.data[i + 1] = 5; img.data[i + 2] = 18; img.data[i + 3] = Math.round(a * 255);
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+
 // ---------- seats and actors ----------
 const DOOR = { x: 22, y: 60 };
 const SEATS = {
@@ -754,6 +783,11 @@ const Scene = {
   door: 0, doorWas: 0,
   light: 0,        // 0 = dim (home), 1 = candles lit
   lightTarget: 0,
+  spot: 1,         // home screen: the table candle burns alone and lights a pool around the table
+  spotTarget: 1,
+  spotMask: null,
+  homeSeat: null,  // home screen: the empty chair whose place card is hovered
+  seatGlow: 0,
   hovered: null,
   selected: null,
   particles: [],
@@ -785,11 +819,12 @@ const Scene = {
   },
 
   // Size the canvas to cover the stage at whole-number scale `s`, keeping the 256x144 core centred.
-  resize(stageW, stageH, s, tall) {
+  // `lift` pushes the room further down (phones use it on the home screen to centre the scene).
+  resize(stageW, stageH, s, tall, lift = 0) {
     const VW = Math.ceil(stageW / s);
     const VH = Math.max(H, Math.ceil(stageH / s));
     const OX = Math.floor((VW - W) / 2);
-    const OY = tall ? Math.min(Math.floor((VH - H) / 2), 18) : Math.floor((VH - H) / 2);
+    const OY = Math.min(VH - H, (tall ? Math.min(Math.floor((VH - H) / 2), 18) : Math.floor((VH - H) / 2)) + Math.round(lift));
     this.canvas.width = VW; this.canvas.height = VH;
     this.canvas.style.width = `${VW * s}px`;
     this.canvas.style.height = `${VH * s}px`;
@@ -801,6 +836,7 @@ const Scene = {
     this.g = this.canvas.getContext('2d');
     this.g.imageSmoothingEnabled = false;
     this.bg = buildBackground(VW, VH, OX, OY);
+    this.spotMask = buildSpotMask(VW, VH, OX, OY);
   },
 
   toScreen(x, y) {
@@ -840,6 +876,9 @@ const Scene = {
     this.door += Math.max(-ds, Math.min(ds, doorTarget - this.door));
     const ls = dt * 1.1;
     this.light += Math.max(-ls, Math.min(ls, this.lightTarget - this.light));
+    this.spot += Math.max(-ls, Math.min(ls, this.spotTarget - this.spot));
+    this.seatGlow += Math.max(-dt * 6, Math.min(dt * 6, (this.homeSeat ? 1 : 0) - this.seatGlow));
+    if (this.homeSeat) this.lastSeat = this.homeSeat;
     this.actors.forEach((a) => a.update(dt));
     this.particles = this.particles.filter((p) => (p.life -= dt) > 0);
     this.particles.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; });
@@ -872,7 +911,7 @@ const Scene = {
     const back = this.actors.find((a) => a.seatName === 'back' && a.state === 'seated');
     if (back) back.draw(g, t, this.hovered === back.id, this.selected === back.id);
 
-    drawTable(g, t, lit);
+    drawTable(g, t, lit || this.spot > 0.15);
     if (back && !(typeof hasHD === 'function' && hasHD(back.id))) {
       // hands resting on the table
       const c = LOOKS[back.id].colors;
@@ -899,8 +938,33 @@ const Scene = {
 
     // lighting: dim the whole room, then add warm candle glow
     const dim = 0.62 - this.light * 0.5;
-    g.fillStyle = `rgba(8,5,18,${dim.toFixed(3)})`;
+    const spot = Math.max(0, this.spot - this.light);
+    g.fillStyle = `rgba(8,5,18,${(dim * (1 - spot)).toFixed(3)})`;
     g.fillRect(-v.OX, -v.OY, v.VW, v.VH);
+    if (spot > 0.01 && this.spotMask) {
+      g.globalAlpha = spot;
+      g.drawImage(this.spotMask, -v.OX, -v.OY);
+      g.globalAlpha = 1;
+      // the lone table candle and, on hover, a warm pool on a guest's empty chair
+      const flick = Math.floor(t * 7) % 3;
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      [[44, 18], [30, 12], [18, 8], [9, 5]].forEach(([rx, ry], i) => ellipse(g, 128, 80, rx + (flick === i % 3 ? 1 : 0), ry, `rgba(255,150,60,${(0.05 * spot).toFixed(3)})`));
+      if (this.seatGlow > 0.01 && this.lastSeat) {
+        const st = SEATS[this.lastSeat];
+        const cy = this.lastSeat === 'back' ? 52 : 78;
+        [[34, 30], [27, 24], [21, 19]].forEach(([rx, ry]) => ellipse(g, st.ax, cy, rx, ry, `rgba(255,190,110,${(0.06 * this.seatGlow * spot).toFixed(3)})`));
+      }
+      for (let i = 0; i < 14; i++) {
+        const h1 = hash(i, 5), h2 = hash(i, 6), h3 = hash(i, 7);
+        const x = 88 + h1 * 80 + Math.sin(t * 0.4 + i) * 4;
+        const y = 40 + mod(h2 * 56 - t * (1.2 + h3 * 2), 56);
+        const tw = 0.35 + 0.35 * Math.sin(t * 2 + i * 1.7);
+        g.fillStyle = `rgba(255,214,150,${(tw * spot * 0.45).toFixed(3)})`;
+        g.fillRect(Math.round(x), Math.round(y), 1, 1);
+      }
+      g.restore();
+    }
     if (this.light > 0) {
       const flick = Math.floor(t * 9) % 3;
       g.save();
