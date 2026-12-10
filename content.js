@@ -347,6 +347,153 @@ const THINKERS = {
     work: 'The Wealth of Nations (1776)',
     tags: ['Free markets', 'Division of labor', 'Sympathy'],
     sprite: { dress: 'coat', coat: '#2e4a48', hair: '#e8e4dc', beard: false },
+  },  /*
+    Days 8–14 bring in political and social leaders. Their rulings rest on their own
+    speeches, letters and acts, cited like the philosophers' texts.
+  */
+  lincoln: {
+    name: 'Abraham Lincoln',
+    short: 'Lincoln',
+    years: '1809–1865',
+    place: 'United States',
+    title: 'The Preserver of the Union',
+    color: '#b08a60',
+    idea:
+      'Lincoln grew up poor on the frontier, taught himself law, and became president just as the country split apart over slavery. ' +
+      'He led the Union through the Civil War, issued the Emancipation Proclamation and pushed the amendment that abolished slavery. ' +
+      'A careful politician, he believed in the rule of law and in giving every working person a fair chance to rise.',
+    asks: 'Will this hold the nation together?',
+    work: 'Speeches and letters, incl. the Second Inaugural (1865)',
+    tags: ['Union', 'Rule of law', 'A fair chance'],
+    sprite: { dress: 'coat', coat: '#1e1c22', hair: '#2a2220', beard: true },
+  },
+  churchill: {
+    name: 'Winston Churchill',
+    short: 'Churchill',
+    years: '1874–1965',
+    place: 'Britain',
+    title: 'The War Leader',
+    color: '#7a8aa8',
+    idea:
+      'Churchill became prime minister in 1940, as Nazi Germany overran Europe, and refused to make peace with Hitler when Britain stood almost alone. ' +
+      'His speeches rallied the nation through the war. Earlier, as a young minister, he helped create unemployment insurance and minimum wages. ' +
+      'He was also a fierce defender of the British Empire, and his record in India is still bitterly debated.',
+    asks: 'What does it take to stand firm?',
+    work: 'War speeches (1940–45)',
+    tags: ['Resolve', 'Democracy', 'Empire'],
+    sprite: { dress: 'coat', coat: '#2a3040', hair: '#c8b8a0', beard: false },
+  },
+  gandhi: {
+    name: 'Mohandas K. Gandhi',
+    short: 'Gandhi',
+    years: '1869–1948',
+    place: 'India',
+    title: 'The Soul Force',
+    color: '#e8d8a8',
+    idea:
+      'Gandhi led India\'s movement for independence from British rule without taking up arms. He called his method satyagraha, "truth-force": ' +
+      'refusing to obey injustice, openly and nonviolently, and accepting the punishment. ' +
+      'He spun his own cloth, urged Indians to revive village crafts, and dreamed of a country of self-governing villages.',
+    asks: 'Can this be done without violence, and does it make people self-reliant?',
+    work: 'Hind Swaraj (1909) and his journals Young India and Harijan',
+    tags: ['Nonviolence', 'Self-rule', 'Village life'],
+    sprite: { dress: 'robe', coat: '#e8e2d4', hair: '#d8d4cc', beard: false, skin: '#a8724c' },
+  },
+  washington: {
+    name: 'George Washington',
+    short: 'Washington',
+    years: '1732–1799',
+    place: 'United States',
+    title: 'The First President',
+    color: '#5a7ab8',
+    idea:
+      'Washington commanded the American army in the war for independence, then did what few victorious generals ever do: he went home. ' +
+      'As the first president he set the habits of the new government, and he stepped down after two terms. ' +
+      'His Farewell Address warned against bitter party rivalry and entangling foreign ties. He was also a lifelong slaveholder, freeing those he enslaved only in his will.',
+    asks: 'Will this keep the republic united and steady?',
+    work: 'Farewell Address (1796)',
+    tags: ['Unity', 'Restraint', 'Duty'],
+    sprite: { dress: 'coat', coat: '#2a3a6a', hair: '#e8e4dc', beard: false },
+  },
+  jefferson: {
+    name: 'Thomas Jefferson',
+    short: 'Jefferson',
+    years: '1743–1826',
+    place: 'United States',
+    title: 'The Voice of Independence',
+    color: '#c89060',
+    idea:
+      'Jefferson wrote the Declaration of Independence: "all men are created equal," with rights to "life, liberty and the pursuit of happiness." ' +
+      'He trusted ordinary farmers more than bankers or city crowds, distrusted strong central government, and founded the University of Virginia. ' +
+      'Yet he enslaved more than 600 people during his life, a contradiction historians have never stopped weighing.',
+    asks: 'Does this keep power close to the people?',
+    work: 'Declaration of Independence (1776) and his letters',
+    tags: ['Liberty', 'Small government', 'Farmers'],
+    sprite: { dress: 'coat', coat: '#5a4030', hair: '#c88060', beard: false },
+  },
+  mandela: {
+    name: 'Nelson Mandela',
+    short: 'Mandela',
+    years: '1918–2013',
+    place: 'South Africa',
+    title: 'The Reconciler',
+    color: '#d8a040',
+    idea:
+      'Mandela fought apartheid, South Africa\'s system of white minority rule. When peaceful protest was banned and protesters were shot, he helped found an armed wing that sabotaged government sites. ' +
+      'He spent 27 years in prison, then walked out and negotiated an end to apartheid instead of seeking revenge. ' +
+      'Elected the first president of a democratic South Africa in 1994, he served one term and stepped down.',
+    asks: 'Will this bring a divided people together?',
+    work: 'Long Walk to Freedom (1994) and his Rivonia Trial statement (1964)',
+    tags: ['Reconciliation', 'Freedom', 'Equality'],
+    sprite: { dress: 'coat', coat: '#3a3a3e', hair: '#d8d4cc', beard: false, skin: '#6a4430' },
+  },
+  king: {
+    name: 'Martin Luther King Jr.',
+    short: 'King',
+    years: '1929–1968',
+    place: 'United States',
+    title: 'The Dreamer',
+    color: '#8a70c8',
+    idea:
+      'King was a Baptist minister who led the American civil rights movement with marches, boycotts and sit-ins, inspired by Gandhi\'s nonviolence. ' +
+      'Jailed in Birmingham, he wrote that people have a moral duty to disobey unjust laws, openly and peacefully. ' +
+      'In his last years he turned to poverty and the Vietnam War. He was assassinated in 1968, at 39.',
+    asks: 'Is this just, and does it build a community where everyone belongs?',
+    work: 'Letter from Birmingham Jail (1963)',
+    tags: ['Nonviolence', 'Justice', 'Beloved community'],
+    sprite: { dress: 'coat', coat: '#24242a', hair: '#1e1a1d', beard: false, skin: '#7a4e34' },
+  },
+  douglass: {
+    name: 'Frederick Douglass',
+    short: 'Douglass',
+    years: 'c. 1818–1895',
+    place: 'United States',
+    title: 'The Self-Made Man',
+    color: '#c0785a',
+    idea:
+      'Douglass was born enslaved in Maryland, secretly taught himself to read, and escaped to freedom at about 20. ' +
+      'He became the most powerful speaker of the movement to abolish slavery, and backed women\'s right to vote. ' +
+      '"If there is no struggle there is no progress," he said. "Power concedes nothing without a demand."',
+    asks: 'Does this give people a fair chance to stand on their own?',
+    work: 'Narrative of the Life of Frederick Douglass (1845)',
+    tags: ['Freedom', 'Equal rights', 'Self-reliance'],
+    sprite: { dress: 'coat', coat: '#2e2a2a', hair: '#e0dcd4', beard: true, skin: '#8a5a3c' },
+  },
+  marcus: {
+    name: 'Marcus Aurelius',
+    short: 'Marcus',
+    years: '121–180',
+    place: 'Rome',
+    title: 'The Philosopher-Emperor',
+    color: '#b080b8',
+    idea:
+      'Marcus Aurelius ruled the Roman Empire through plague and almost constant war, yet he thought of himself as a Stoic philosopher first. ' +
+      'In a private notebook, now called the Meditations, he reminded himself to stay calm, do his duty, and treat even his enemies as fellow human beings. ' +
+      '"What is not good for the hive," he wrote, "is not good for the bee."',
+    asks: 'What would a just and self-controlled person do here?',
+    work: 'Meditations',
+    tags: ['Stoicism', 'Duty', 'Self-control'],
+    sprite: { dress: 'robe', coat: '#6a2a4a', hair: '#8a7058', beard: true },
   },
 };
 
@@ -1104,6 +1251,778 @@ const DAYS = [
               'Smith observed that "public services are never better performed than when their reward comes only in consequence of their being performed." ' +
               'Officials paid the same whatever they do, with no competition, have every reason to neglect their duties.',
             source: 'The Wealth of Nations, Book V, ch. 1',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 8 ----
+  {
+    panel: [
+      { id: 'kant', seat: 'left' },
+      { id: 'lincoln', seat: 'back' },
+      { id: 'machiavelli', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Emergency',
+        prompt:
+          'Armed rebellion has broken out in part of your country. Rebel sympathizers are sabotaging railways, and local courts keep setting them free. ' +
+          'Your generals want the power to hold suspects without trial. The legislature is not in session. What should the president do?',
+        options: [
+          { k: 'A', text: 'Use only an emergency power the constitution already provides, for a fixed time' },
+          { k: 'B', text: 'Grant the power now, and ask the legislature to approve it when it meets' },
+          { k: 'C', text: 'Refuse. No one may be jailed without trial, whatever the danger' },
+        ],
+        rulings: {
+          lincoln: {
+            answer: 'B',
+            why:
+              'In 1861 Lincoln suspended habeas corpus, the right to challenge your jailing in court, before Congress could meet. He defended it plainly: ' +
+              '"Are all the laws, but one, to go unexecuted, and the government itself go to pieces, lest that one be violated?" Then he asked Congress to back him.',
+            source: 'Message to Congress in Special Session, July 4, 1861',
+          },
+          kant: {
+            answer: 'C',
+            why:
+              'Kant rejected the old excuse that "necessity has no law": no emergency can turn a wrong into a right. ' +
+              '"All politics must bend its knee before right," he wrote. A government that drops rights whenever it feels threatened has no rights left to protect.',
+            source: 'Perpetual Peace (1795), Appendix I; Doctrine of Right, Introduction',
+          },
+          machiavelli: {
+            answer: 'A',
+            why:
+              'Machiavelli praised Rome\'s dictatorship: emergency powers written into the constitution, granted for a limited term. ' +
+              'A republic without such a power will be ruined in a crisis, he said, but one that breaks its laws even for a good reason sets an example that bad men will later use.',
+            source: 'Discourses on Livy, Book I, ch. 34',
+          },
+        },
+      },
+      {
+        title: 'The War Chest',
+        prompt:
+          'War with a powerful neighbor now looks certain, and your treasury is nearly empty. How should the country prepare to pay for it?',
+        options: [
+          { k: 'A', text: 'Borrow heavily, print new paper money and add an income tax. Whatever it takes to win' },
+          { k: 'B', text: 'Spend less on gold and more on training your own citizen-soldiers' },
+          { k: 'C', text: 'Pay only from taxes raised now. Never borrow for war, so citizens feel what it costs' },
+        ],
+        rulings: {
+          lincoln: {
+            answer: 'A',
+            why:
+              'To fund the Civil War, Lincoln\'s government sold huge amounts of bonds, printed the first national paper money, the "greenbacks," and created the first federal income tax. ' +
+              'He told Congress the paper money had been "unavoidable." Saving the Union came first; the bill could be paid afterward.',
+            source: 'Legal Tender Act (1862); Annual Message to Congress, Dec. 1, 1862',
+          },
+          kant: {
+            answer: 'C',
+            why:
+              'One of Kant\'s conditions for lasting peace: "No national debt shall be contracted in connection with the external affairs of the state." ' +
+              'Borrowing makes war easy to start, because those who decide on it don\'t have to pay for it now.',
+            source: 'Perpetual Peace (1795), First Section, Article 4',
+          },
+          machiavelli: {
+            answer: 'B',
+            why:
+              'Machiavelli devoted a chapter to the idea that money is not the sinew of war, "as is commonly believed." ' +
+              '"Gold alone will not procure good soldiers," he wrote, "but good soldiers will always procure gold." A state that rents its army will lose it.',
+            source: 'Discourses on Livy, Book II, ch. 10',
+          },
+        },
+      },
+      {
+        title: 'The Frontier',
+        prompt:
+          'Your government controls huge stretches of thinly settled land on its frontier. Herding peoples have moved across it for centuries, though they hold no written titles. What should be done with it?',
+        options: [
+          { k: 'A', text: 'Plant settlements of loyal citizens at key points, to secure the frontier cheaply' },
+          { k: 'B', text: 'Settle it only where the herding peoples agree, by a fair deal they fully understand' },
+          { k: 'C', text: 'Give it away in free family farms to anyone who will settle and work it' },
+        ],
+        rulings: {
+          lincoln: {
+            answer: 'C',
+            why:
+              '"I am in favor of cutting up the wild lands into parcels, so that every poor man may have a home," Lincoln said in 1861. ' +
+              'The next year he signed the Homestead Act: 160 acres free to any family that farmed them for five years. It also pushed Native nations off land they had lived on for generations.',
+            source: 'Speech at Cincinnati, Feb. 12, 1861; Homestead Act (1862)',
+          },
+          kant: {
+            answer: 'B',
+            why:
+              'Kant wrote that land used by herders or hunters cannot be taken by force. Settlement may happen "only by contract," and only by a contract ' +
+              '"that does not take advantage of the ignorance of those inhabitants." He condemned the conquest of other peoples\' lands dressed up as civilizing them.',
+            source: 'Doctrine of Right (1797), §15 and §62',
+          },
+          machiavelli: {
+            answer: 'A',
+            why:
+              'Machiavelli advised rulers to send colonies "to one or two places, which may be as keys to that state." ' +
+              'Colonies cost little, stay loyal, and hold the territory better than an army, he said. He was blunt that the few people they displace are left too poor and scattered to fight back.',
+            source: 'The Prince, ch. 3',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 9 ----
+  {
+    panel: [
+      { id: 'hobbes', seat: 'left' },
+      { id: 'churchill', seat: 'back' },
+      { id: 'gandhi', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Invader',
+        prompt:
+          'A brutal regime has conquered most of your continent. Its leader offers your country peace, if you accept his control of everything else. ' +
+          'Your army is badly outnumbered and has just been driven back across the sea. What should your country do?',
+        options: [
+          { k: 'A', text: 'Refuse and fight on, whatever the cost' },
+          { k: 'B', text: 'Accept the terms. Peace and survival come first' },
+          { k: 'C', text: 'Lay down your arms, but refuse to cooperate with the invader in any way' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'A',
+            why:
+              'In May 1940, with France collapsing, some in Churchill\'s cabinet wanted to explore peace terms with Hitler. Churchill refused. ' +
+              'Days later he told Parliament: "We shall fight on the beaches… we shall never surrender."',
+            source: 'Speech to the House of Commons, June 4, 1940',
+          },
+          hobbes: {
+            answer: 'B',
+            why:
+              'The first law of nature, Hobbes wrote, is "to seek peace, and follow it" wherever peace can be had. ' +
+              'Survival is the reason people form states at all, and a people\'s duty to its ruler lasts only as long as the ruler can actually protect them.',
+            source: 'Leviathan, ch. 14 and 21',
+          },
+          gandhi: {
+            answer: 'C',
+            why:
+              'In 1940 Gandhi wrote an open letter "To Every Briton" urging them to lay down their arms. Let the invaders take your land, he said, ' +
+              'but refuse them your obedience and your souls. Violence only meets violence; noncooperation leaves a conqueror with nothing to rule.',
+            source: '"To Every Briton," Harijan, July 6, 1940',
+          },
+        },
+      },
+      {
+        title: 'The New Nation',
+        prompt:
+          'Your country has just won independence and is writing its first constitution. It is huge, poor and divided by language and religion. How should it be governed?',
+        options: [
+          { k: 'A', text: 'One strong ruler with undivided power, to hold the country together' },
+          { k: 'B', text: 'Self-governing villages, each running its own affairs, linked in widening circles' },
+          { k: 'C', text: 'A parliament elected by the people, with parties and a free opposition' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'C',
+            why:
+              'Churchill spent his whole career in Parliament and defended it even after voters threw him out in 1945. ' +
+              '"Democracy is the worst form of Government," he told the House, "except for all those other forms that have been tried from time to time."',
+            source: 'Speech to the House of Commons, Nov. 11, 1947',
+          },
+          hobbes: {
+            answer: 'A',
+            why:
+              'Hobbes warned that power divided between rival bodies leads to civil war: "a kingdom divided in itself cannot stand." ' +
+              'The sovereign\'s power must be whole, and he thought it safest in the hands of one person.',
+            source: 'Leviathan, ch. 18 and 19',
+          },
+          gandhi: {
+            answer: 'B',
+            why:
+              '"Independence must begin at the bottom," Gandhi wrote. "Every village will be a republic." ' +
+              'He pictured India not as a pyramid ruled from the top but as "ever-widening, never-ascending circles" of villages, each able to manage its own affairs.',
+            source: 'Harijan, July 28, 1946',
+          },
+        },
+      },
+      {
+        title: 'After the War',
+        prompt:
+          'A long war has ended. Millions of soldiers are coming home to towns with few jobs, and many families are poor. What should the country build?',
+        options: [
+          { k: 'A', text: 'Laws that put every able person to work, and public support only for those who truly cannot' },
+          { k: 'B', text: 'National insurance for everyone: support when sick, out of work or old' },
+          { k: 'C', text: 'Revive village crafts like hand-spinning, so every home can earn a living' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'B',
+            why:
+              'In a 1943 radio broadcast, Churchill promised a plan for "national compulsory insurance for all classes for all purposes from the cradle to the grave." ' +
+              'Thirty years earlier, as a minister, he had helped start Britain\'s first unemployment insurance.',
+            source: 'Broadcast, March 21, 1943',
+          },
+          hobbes: {
+            answer: 'A',
+            why:
+              'Hobbes said those unable to work must be provided for by the state. But those with strong bodies "are to be forced to work," ' +
+              'and the laws should encourage every trade, from farming to fishing to manufacturing, so that no one can claim there is no work to be had.',
+            source: 'Leviathan, ch. 30',
+          },
+          gandhi: {
+            answer: 'C',
+            why:
+              'Gandhi made the spinning wheel the symbol of his movement. Homespun cloth and village industries, he argued, would give work to millions of idle hands ' +
+              'and free villages from depending on distant factories.',
+            source: 'Constructive Programme: Its Meaning and Place (1941)',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 10 ----
+  {
+    panel: [
+      { id: 'jefferson', seat: 'left' },
+      { id: 'washington', seat: 'back' },
+      { id: 'plato', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Tax Revolt',
+        prompt:
+          'Farmers in a remote region refuse to pay a new tax. Armed crowds have tarred tax collectors and burned an official\'s house. What should the government do?',
+        options: [
+          { k: 'A', text: 'Explain the facts, pardon them and calm things down. A little rebellion keeps rulers honest' },
+          { k: 'B', text: 'Send an overwhelming force so they give up without a fight, then pardon most of them' },
+          { k: 'C', text: 'Treat the ringleaders as enemies of the whole state, and punish them with the full force of the law' },
+        ],
+        rulings: {
+          washington: {
+            answer: 'B',
+            why:
+              'Facing the Whiskey Rebellion in 1794, Washington called up about 13,000 militia and rode out with them himself. The rebels melted away without a battle. ' +
+              'Only two men were convicted of treason, and Washington pardoned them both.',
+            source: 'Proclamation of Aug. 7, 1794; Sixth Annual Message, Nov. 19, 1794',
+          },
+          jefferson: {
+            answer: 'A',
+            why:
+              'After an armed revolt by Massachusetts farmers, Jefferson wrote: "God forbid we should ever be twenty years without such a rebellion." ' +
+              'Rulers must be reminded that the people can resist. "The remedy is to set them right as to facts, pardon & pacify them."',
+            source: 'Letter to William S. Smith, Nov. 13, 1787',
+          },
+          plato: {
+            answer: 'C',
+            why:
+              'In the Laws, Plato called anyone who stirs up violent revolt against the laws the greatest enemy of the whole city, deserving the harshest penalty. ' +
+              'He added one limit: the children of the guilty must never be punished for their parents\' crimes.',
+            source: 'Laws, Book IX (856b–e)',
+          },
+        },
+      },
+      {
+        title: 'Two Camps',
+        prompt:
+          'Your country\'s politics has split into two bitter parties. Each treats the other as a threat to the nation and blocks it on everything. What is the right response?',
+        options: [
+          { k: 'A', text: 'Take the big decisions out of party politics and give them to trained, wise rulers' },
+          { k: 'B', text: 'Accept it. Rival parties watch each other and warn the public when the other side abuses power' },
+          { k: 'C', text: 'Leaders should put party loyalty aside and govern for the whole nation' },
+        ],
+        rulings: {
+          washington: {
+            answer: 'C',
+            why:
+              'Washington\'s Farewell Address warned at length against "the spirit of party," which turns citizens against each other and opens the door to foreign meddling and to tyranny. ' +
+              'It is "a fire not to be quenched," he wrote, so it needs constant watching to stop it bursting into flame.',
+            source: 'Farewell Address (1796)',
+          },
+          jefferson: {
+            answer: 'B',
+            why:
+              '"In every free and deliberating society," Jefferson wrote, "there must, from the nature of man, be opposite parties." ' +
+              'Perhaps the division is even necessary, he suggested, so each side watches the other and reports its misdeeds to the people. He had co-founded a party himself.',
+            source: 'Letter to John Taylor, June 4, 1798',
+          },
+          plato: {
+            answer: 'A',
+            why:
+              'Plato compared democracy to a ship whose sailors fight over the wheel, each claiming he should steer though none has learned navigation. ' +
+              'A city should be steered by those trained for it, not by whichever faction wins the shouting match.',
+            source: 'Republic, Book VI (488a–489a)',
+          },
+        },
+      },
+      {
+        title: 'Farms or Factories',
+        prompt:
+          'Your young country is mostly small family farms. Investors want to build big factories and trading ports. What should the government encourage?',
+        options: [
+          { k: 'A', text: 'Stay a nation of independent small farmers, and buy manufactured goods from abroad' },
+          { k: 'B', text: 'Keep citizens out of trade and moneymaking. Leave commerce to foreigners, far from the city' },
+          { k: 'C', text: 'Build up home industries, so the country never depends on others for essentials' },
+        ],
+        rulings: {
+          jefferson: {
+            answer: 'A',
+            why:
+              '"Those who labour in the earth are the chosen people of God," Jefferson wrote. Farmers who own their land depend on no boss, and so make free, honest citizens. ' +
+              'Factory work breeds dependence. "Let our work-shops remain in Europe."',
+            source: 'Notes on the State of Virginia (1785), Query XIX',
+          },
+          washington: {
+            answer: 'C',
+            why:
+              'In his first annual message, Washington told Congress that a free people\'s safety requires them to "promote such manufactories as tend to render them independent of others for essential, particularly military, supplies." ' +
+              'He wore a suit of American-made cloth to his inauguration.',
+            source: 'First Annual Message to Congress, Jan. 8, 1790',
+          },
+          plato: {
+            answer: 'B',
+            why:
+              'Plato wanted his ideal city built well inland, because the sea fills a city with trade, moneymaking and "shifty, untrustworthy habits." ' +
+              'Citizens should spend their lives on virtue and public duty; crafts and commerce were to be left to foreign residents.',
+            source: 'Laws, Book IV (704d–705b) and Book VIII (846d–847b)',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 11 ----
+  {
+    panel: [
+      { id: 'socrates', seat: 'left' },
+      { id: 'mandela', seat: 'back' },
+      { id: 'locke', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'After the Dictatorship',
+        prompt:
+          'A long dictatorship has finally ended. For decades its police tortured and killed opponents, and many of those officers are still at work. What should the new government do?',
+        options: [
+          { k: 'A', text: 'Spare them prison if peace requires it, but make sure every victim is paid compensation' },
+          { k: 'B', text: 'Offer amnesty to anyone who confesses everything in public, and try those who don\'t' },
+          { k: 'C', text: 'Put the guilty on trial and punish them. Justice is owed, even to the wrongdoer' },
+        ],
+        rulings: {
+          mandela: {
+            answer: 'B',
+            why:
+              'Under Mandela, South Africa created the Truth and Reconciliation Commission. Those who fully confessed politically motivated crimes in public hearings could receive amnesty; ' +
+              'those who lied or stayed silent could still be prosecuted. The truth, told openly, was the price of forgiveness.',
+            source: 'Promotion of National Unity and Reconciliation Act (1995)',
+          },
+          socrates: {
+            answer: 'C',
+            why:
+              'In the Gorgias, Socrates argues that the worst thing for a wrongdoer is to escape punishment. ' +
+              'Just punishment is like medicine: it frees the soul of its injustice. Letting criminals go is no kindness to them.',
+            source: "Plato's Gorgias (476a–480d)",
+          },
+          locke: {
+            answer: 'A',
+            why:
+              'Locke drew a careful line. The government may pardon crimes when the public good calls for it, ' +
+              'but it "cannot remit the satisfaction due to any private man for the damage he has received." The victims\' right to compensation belongs to them alone.',
+            source: 'Second Treatise of Government, §11',
+          },
+        },
+      },
+      {
+        title: 'The Last Resort',
+        prompt:
+          'Your government has banned the main opposition movement and jailed its leaders. Police have fired on a peaceful protest, killing dozens. What may the opposition do now?',
+        options: [
+          { k: 'A', text: 'Turn to sabotage: damage government property, but never take a life' },
+          { k: 'B', text: 'No violence. Keep trying to persuade, and accept the penalties' },
+          { k: 'C', text: 'The government has broken its trust. The people may rise up and replace it' },
+        ],
+        rulings: {
+          mandela: {
+            answer: 'A',
+            why:
+              'After police killed 69 protesters at Sharpeville and the ANC was banned, Mandela helped launch a campaign of sabotage. ' +
+              'At his trial he explained why: it "did not involve loss of life," and so offered the best hope for future peace between the races.',
+            source: 'Statement at the Rivonia Trial, April 20, 1964',
+          },
+          socrates: {
+            answer: 'B',
+            why:
+              'Socrates held that one must never do wrong, even in return for wrong. A citizen must either persuade the city to change, or accept what it commands. ' +
+              'He himself refused to escape his own unjust death sentence.',
+            source: "Plato's Crito (49b–51c)",
+          },
+          locke: {
+            answer: 'C',
+            why:
+              'For Locke, a government that turns its force against the people it was meant to protect has dissolved itself. ' +
+              'When there is no one on earth left to appeal to, the people may "appeal to heaven" and set up a new government.',
+            source: 'Second Treatise of Government, §168, §222 and §242',
+          },
+        },
+      },
+      {
+        title: 'The School',
+        prompt:
+          'Your country is rebuilding its schools from scratch. They can be excellent at one thing above all. What should it be?',
+        options: [
+          { k: 'A', text: 'Questioning: teach students to examine every belief, starting with their own' },
+          { k: 'B', text: 'Good character and habits first. Book learning matters less' },
+          { k: 'C', text: 'Skills and qualifications, so any child can rise, whatever their background' },
+        ],
+        rulings: {
+          mandela: {
+            answer: 'C',
+            why:
+              '"Education is the great engine of personal development," Mandela wrote. ' +
+              '"It is through education that the daughter of a peasant can become a doctor, that the son of a mineworker can become the head of the mine."',
+            source: 'Long Walk to Freedom (1994)',
+          },
+          socrates: {
+            answer: 'A',
+            why:
+              'At his trial, Socrates said he could not stop questioning people even to save his life, because "the unexamined life is not worth living." ' +
+              'Real learning begins when you discover that you don\'t know what you thought you knew.',
+            source: "Plato's Apology (38a)",
+          },
+          locke: {
+            answer: 'B',
+            why:
+              'Locke\'s book on education puts "virtue as the first and most necessary" goal, then wisdom and good manners. ' +
+              'Reading, writing and learning come last: necessary, he says, but not the chief business of education.',
+            source: 'Some Thoughts Concerning Education (1693), §134–135 and §147',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 12 ----
+  {
+    panel: [
+      { id: 'lincoln', seat: 'left' },
+      { id: 'king', seat: 'back' },
+      { id: 'confucius', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The War Abroad',
+        prompt:
+          'Your country is fighting a war overseas that you believe is unjust. You are a respected public figure, and your allies beg you to stay quiet. What should you do?',
+        options: [
+          { k: 'A', text: 'Criticize how the war began, but keep voting to supply the soldiers fighting it' },
+          { k: 'B', text: 'Refuse to advise on it or help plan it, and quietly step away' },
+          { k: 'C', text: 'Speak out loudly against the war, even if it costs you friends and support' },
+        ],
+        rulings: {
+          king: {
+            answer: 'C',
+            why:
+              'In 1967 King came out against the Vietnam War, though allies warned it would hurt the civil rights movement, and many newspapers and leaders turned on him. ' +
+              '"A time comes when silence is betrayal," he said.',
+            source: '"Beyond Vietnam," Riverside Church, April 4, 1967',
+          },
+          lincoln: {
+            answer: 'A',
+            why:
+              'As a young congressman, Lincoln challenged the president to show the exact "spot" where the Mexican War had begun, and voted that it had been started unnecessarily. ' +
+              'Yet he later reminded voters that whenever money or supplies for the soldiers came up, he always voted for them.',
+            source: 'Spot Resolutions (1847); Lincoln–Douglas debate at Ottawa, Aug. 21, 1858',
+          },
+          confucius: {
+            answer: 'B',
+            why:
+              'When Duke Ling of Wei asked Confucius about military tactics, he replied that he had studied ritual, not war, and left Wei the very next day. ' +
+              'A person of virtue does not lend his name to a ruler who has lost the Way.',
+            source: 'Analects 15.1',
+          },
+        },
+      },
+      {
+        title: 'The Wait',
+        prompt:
+          'An old injustice is built into your country\'s laws, and powerful groups profit from it. Nearly everyone now agrees it must end. How should it end?',
+        options: [
+          { k: 'A', text: 'Now. "Wait" almost always means "never"' },
+          { k: 'B', text: 'Phase it out by law over a set number of years, and compensate those who lose out' },
+          { k: 'C', text: 'Laws alone can\'t do it. Leaders must change hearts by their own example, which takes a generation' },
+        ],
+        rulings: {
+          king: {
+            answer: 'A',
+            why:
+              'Writing from a Birmingham jail to clergy who urged patience, King answered: "This \'Wait\' has almost always meant \'Never.\'" ' +
+              'Justice too long delayed, he said, is justice denied.',
+            source: 'Letter from Birmingham Jail (1963)',
+          },
+          lincoln: {
+            answer: 'B',
+            why:
+              'In 1862 Lincoln proposed constitutional amendments to end slavery gradually, by 1900, with the government paying slaveholders for their losses. ' +
+              'It would cost less than the war, he argued. The plan paid the owners, not the enslaved; Congress never adopted it, and the war ended slavery sooner.',
+            source: 'Annual Message to Congress, Dec. 1, 1862',
+          },
+          confucius: {
+            answer: 'C',
+            why:
+              'Rules and punishments, Confucius taught, make people avoid trouble but not feel shame; only example changes hearts. ' +
+              'And it is slow: "Even with a true king, it would surely take a generation for goodness to prevail."',
+            source: 'Analects 2.3 and 13.12',
+          },
+        },
+      },
+      {
+        title: 'The Law',
+        prompt:
+          'Your city passes a law barring one group of citizens from public parks and libraries. Requests to hold protests have been refused. What should citizens who oppose the law do?',
+        options: [
+          { k: 'A', text: 'Refuse office and honors from a government that has lost its way, and step back from public life' },
+          { k: 'B', text: 'Break it openly and peacefully, and willingly accept jail' },
+          { k: 'C', text: 'Obey it while it stands, and fight to repeal it through elections, courts and the press' },
+        ],
+        rulings: {
+          king: {
+            answer: 'B',
+            why:
+              'King argued that "one has a moral responsibility to disobey unjust laws." But one must do it "openly, lovingly, and with a willingness to accept the penalty." ' +
+              'Accepting jail shows the deepest respect for law, while exposing the injustice to everyone.',
+            source: 'Letter from Birmingham Jail (1963)',
+          },
+          lincoln: {
+            answer: 'C',
+            why:
+              'As a young man, Lincoln warned that mob rule could destroy the republic. Bad laws "should be repealed as soon as possible," he said, ' +
+              '"still while they continue in force, for the sake of example, they should be religiously observed."',
+            source: 'Lyceum Address, Jan. 27, 1838',
+          },
+          confucius: {
+            answer: 'A',
+            why:
+              '"When the Way prevails in the land, show yourself; when it does not, stay hidden," Confucius said. ' +
+              'To hold rank and wealth under a government without the Way is shameful. A person of virtue withdraws rather than lend it their name.',
+            source: 'Analects 8.13 and 15.7',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 13 ----
+  {
+    panel: [
+      { id: 'mill', seat: 'left' },
+      { id: 'douglass', seat: 'back' },
+      { id: 'aristotle', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Ballot',
+        prompt:
+          'In your country only men who own property may vote. A reform is coming, but any bill that includes women will fail this year. What should the new voting law say?',
+        options: [
+          { k: 'A', text: 'Only those with the time and education to judge public affairs well' },
+          { k: 'B', text: 'Every adult who can read and write, women included, with free schools for all' },
+          { k: 'C', text: 'All men, rich or poor, now. Women will have to wait for the next fight' },
+        ],
+        rulings: {
+          douglass: {
+            answer: 'C',
+            why:
+              'Douglass had backed women\'s suffrage since 1848. But when the amendment giving Black men the vote was at stake, he refused to let it fail. ' +
+              'Black men were being lynched in the South, he argued; their need for the ballot could not wait. It split him from old allies like Susan B. Anthony.',
+            source: 'American Equal Rights Association meeting, May 1869',
+          },
+          mill: {
+            answer: 'B',
+            why:
+              'Mill wanted the vote for women and men alike; sex, he said, is as irrelevant to it as height or hair colour. ' +
+              'But he also wanted every voter to be able to read, write and do simple sums, with society making sure schooling was open to all. Literacy tests were later abused to keep Black Americans from voting, something Mill never intended.',
+            source: 'Considerations on Representative Government (1861), ch. 8',
+          },
+          aristotle: {
+            answer: 'A',
+            why:
+              'Aristotle thought that governing well takes leisure: time to think and to take part in public life. ' +
+              'People who must work all day for their living, he argued, would not be full citizens in the best city. He also held that women and slaves should not rule, a view few defend today.',
+            source: 'Politics, Book III, ch. 5 and Book VII, ch. 9',
+          },
+        },
+      },
+      {
+        title: 'The Fresh Start',
+        prompt:
+          'A long injustice has ended. Millions of newly freed people start with no land, no money and little schooling. What should the government do first?',
+        options: [
+          { k: 'A', text: 'Require every child to be educated, and pay the school fees of families who can\'t' },
+          { k: 'B', text: 'Guarantee them equal rights and the vote, then let them stand on their own' },
+          { k: 'C', text: 'Give each family enough money to buy a small farm or start a business' },
+        ],
+        rulings: {
+          douglass: {
+            answer: 'B',
+            why:
+              'As slavery ended, everyone asked what should be done with the freed people. "Do nothing with us!" Douglass answered. ' +
+              'He wanted justice, not charity: equal rights and the ballot, then "give him a chance to stand on his own legs."',
+            source: '"What the Black Man Wants," April 1865',
+          },
+          mill: {
+            answer: 'A',
+            why:
+              'Mill argued that the state should require every child to receive a good education, and pay the fees of the poorest families. ' +
+              'But he did not want the state running all the schools itself, which would mould everyone to be exactly alike.',
+            source: 'On Liberty, ch. 5',
+          },
+          aristotle: {
+            answer: 'C',
+            why:
+              'Aristotle advised that public money be given to the poor in sums large enough to buy a small farm, or at least to start in trade or farming. ' +
+              'Lasting prosperity for the poor, not handouts that vanish at once, is what keeps a city stable.',
+            source: 'Politics, Book VI, ch. 5',
+          },
+        },
+      },
+      {
+        title: 'The Daily Grind',
+        prompt:
+          'Most people in your country now work long hours at repetitive jobs for large companies. What should the nation aim for?',
+        options: [
+          { k: 'A', text: 'Hard work. Steady, honest labor is how ordinary people rise' },
+          { k: 'B', text: 'More leisure: free time to think, learn and take part in public life is what work is for' },
+          { k: 'C', text: 'Workers owning and running their companies together, and electing their own managers' },
+        ],
+        rulings: {
+          douglass: {
+            answer: 'A',
+            why:
+              'In his most popular lecture, "Self-Made Men," Douglass said there was no secret to rising in the world except work: patient, honest, determined work. ' +
+              'He gave it hundreds of times, offering his own life as the proof.',
+            source: '"Self-Made Men" (lecture, from 1859)',
+          },
+          mill: {
+            answer: 'C',
+            why:
+              'Mill predicted the future lay in "the association of the labourers themselves": workers who own their company\'s capital together and work under managers they elect. ' +
+              'It would turn bosses and hired hands into partners.',
+            source: 'Principles of Political Economy, Book IV, ch. 7',
+          },
+          aristotle: {
+            answer: 'B',
+            why:
+              '"We are busy so that we may have leisure," Aristotle wrote, "and make war so that we may live in peace." ' +
+              'Work is a means, not the goal. A good life needs free time for friendship, thought and citizenship.',
+            source: 'Nicomachean Ethics, Book X, ch. 7; Politics, Book VIII, ch. 3',
+          },
+        },
+      },
+    ],
+  },
+
+  // ---- No. 14 ----
+  {
+    panel: [
+      { id: 'plato', seat: 'left' },
+      { id: 'marcus', seat: 'back' },
+      { id: 'machiavelli', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Letters',
+        prompt:
+          'A popular general declared himself ruler and marched on the capital, but his own soldiers killed him. His captured letters name everyone who secretly backed him, including many senators. What should the ruler do?',
+        options: [
+          { k: 'A', text: 'Burn the letters unread, and pardon nearly everyone' },
+          { k: 'B', text: 'Put the leaders on public trial under the law, and leave their families untouched' },
+          { k: 'C', text: 'Read them, strike every dangerous name in one swift blow, then reassure the rest' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'A',
+            why:
+              'When the general Avidius Cassius rebelled in 175, Marcus said he wished he could have pardoned him. ' +
+              'The historian Ammianus says he burned the rebel\'s letters unopened, so he would never learn who had plotted against him, and Cassius Dio records that he spared nearly all who had joined the revolt.',
+            source: 'Ammianus Marcellinus, History 21.16; Cassius Dio, Roman History, Book 72 (71)',
+          },
+          machiavelli: {
+            answer: 'C',
+            why:
+              'Machiavelli taught that harsh measures should be done "all at one time," so that people taste them less and resent them less, while benefits are handed out little by little. ' +
+              'A ruler who punishes slowly keeps everyone afraid.',
+            source: 'The Prince, ch. 8',
+          },
+          plato: {
+            answer: 'B',
+            why:
+              'Plato\'s Laws treat rebellion against the laws as the gravest crime, to be judged by a court. ' +
+              'But he insisted the children of a condemned rebel must not be punished for their parent\'s crime, nor share the disgrace.',
+            source: 'Laws, Book IX (855a and 856c–d)',
+          },
+        },
+      },
+      {
+        title: 'The Heir',
+        prompt:
+          'An aging ruler must name a successor. There are no elections. What is the best way to choose who rules next?',
+        options: [
+          { k: 'A', text: 'A system that tests children from every family and trains the best for decades' },
+          { k: 'B', text: 'The ruler\'s own child, raised from birth for the role' },
+          { k: 'C', text: 'Adopt the most capable proven leader you can find, as Rome\'s best emperors did' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'B',
+            why:
+              'For over eighty years, Rome\'s emperors had adopted the ablest man they could find. Marcus broke the pattern and made his own son, Commodus, his co-ruler and heir. ' +
+              'Commodus turned out to be one of Rome\'s worst emperors. Even the wisest can\'t judge their own children fairly.',
+            source: 'Cassius Dio, Roman History, Book 72; Historia Augusta, Life of Marcus',
+          },
+          machiavelli: {
+            answer: 'C',
+            why:
+              'Machiavelli noticed that nearly every Roman emperor who inherited the throne was bad, while the five who came to it by adoption, from Nerva to Marcus himself, were all good. ' +
+              'Choosing a proven successor beats trusting to birth.',
+            source: 'Discourses on Livy, Book I, ch. 10',
+          },
+          plato: {
+            answer: 'A',
+            why:
+              'In the Republic, children of every class are tested from youth, and the best train and serve for decades, ruling only at fifty. ' +
+              'A ruler\'s child gets no special claim, and a farmer\'s child can rise to the top.',
+            source: 'Republic, Book III (415a–c) and Book VII (535a–540b)',
+          },
+        },
+      },
+      {
+        title: 'The Critics',
+        prompt:
+          'Pamphlets attacking the ruler appear every day. Some make fair points; many are cruel or simply false. What should be done about them?',
+        options: [
+          { k: 'A', text: 'Nothing may be published until official censors approve it' },
+          { k: 'B', text: 'Make critics bring their charges openly in court, and punish those who spread slander' },
+          { k: 'C', text: 'Let them write. Hear the fair points and ignore the insults' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'C',
+            why:
+              'Marcus thanked his teachers for the idea of a state with the same law for all and free speech for all. ' +
+              '"If someone can show me that I think or act wrongly, I will gladly change," he wrote; it is the truth he seeks, and truth never harmed anyone.',
+            source: 'Meditations 1.14 and 6.21',
+          },
+          machiavelli: {
+            answer: 'B',
+            why:
+              'Machiavelli praised Rome for letting citizens openly accuse anyone, even the powerful, before the people or the courts. ' +
+              'But secret slander, he wrote, is as harmful to a republic as open accusation is useful, and slanderers should be punished.',
+            source: 'Discourses on Livy, Book I, ch. 7 and 8',
+          },
+          plato: {
+            answer: 'A',
+            why:
+              'Plato would let no writer show their work to the public until official guardians of the laws had approved it. ' +
+              'What citizens read and hear shapes their souls, he believed, so the city cannot leave it to chance.',
+            source: 'Laws, Book VII (801c–d); Republic, Books II–III',
           },
         },
       },
