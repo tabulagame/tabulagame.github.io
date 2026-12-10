@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabula sprite lab</title>
+<style>
+  body { background: #2e2540; color: #efe3c2; font: 14px/1.4 monospace; margin: 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 18px; color: #b8ac94; }
+  .row { display: flex; gap: 28px; align-items: flex-end; margin-bottom: 26px; flex-wrap: wrap; }
+  figure { margin: 0; text-align: center; }
+  figcaption { margin-top: 6px; color: #b8ac94; }
+  canvas { image-rendering: pixelated; background: #261f36; display: block; }
+  .vs { font-size: 13px; color: #e8c060; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<h1>Sprite lab</h1>
+<p>Old art (sprites.js) beside the HD redraw (sprites-hd.js), animated. Not linked from the game.</p>
+<div id="out"></div>
+<script src="content.js"></script>
+<script src="sprites-hd.js"></script>
+<script src="sprites.js"></script>
+<script>
+const Z = 6;
+const POSES = [
+  ['frontStand', 'front', 'Standing'],
+  ['walk', 'front', 'Walking'],
+  ['sideWalk', 'right', 'Walking (side)'],
+  ['sitFront', 'front', 'At the table'],
+  ['sitFrontTalk', 'front', 'Speaking'],
+  ['sitSide', 'right', 'Side seat'],
+];
+const cells = [];
+Object.keys(LOOKS).forEach((id) => {
+  if (!hasHD(id)) return;
+  const h = document.createElement('div');
+  h.innerHTML = `<div class="vs">${THINKERS[id].name}: old (left) vs HD (right)</div>`;
+  const row = document.createElement('div'); row.className = 'row';
+  POSES.forEach(([pose, facing, label]) => {
+    [true, false].forEach((classic) => {
+      const f = document.createElement('figure');
+      const c = document.createElement('canvas');
+      c.width = 28; c.height = 40; c.style.width = 28 * Z + 'px'; c.style.height = 40 * Z + 'px';
+      f.appendChild(c);
+      const cap = document.createElement('figcaption'); cap.textContent = (classic ? 'old · ' : 'HD · ') + label;
+      f.appendChild(cap);
+      row.appendChild(f);
+      cells.push({ id, pose, facing, classic, g: c.getContext('2d') });
+    });
+  });
+  h.appendChild(row);
+  document.getElementById('out').appendChild(h);
+});
+function frame(now) {
+  const t = now / 1000;
+  cells.forEach(({ id, pose, facing, classic, g }) => {
+    g.clearRect(0, 0, 28, 40);
+    const blink = (t % 3.2) < 0.14;
+    const speaking = pose === 'sitFrontTalk';
+    const talk = speaking && Math.floor(t * 8) % 2 === 0;
+    let body = pose, bob = 0;
+    if (pose === 'walk') { const f = Math.floor(t / 0.13) % 4; body = ['frontWalkA', 'frontStand', 'frontWalkB', 'frontStand'][f]; bob = f % 2 ? -1 : 0; }
+    if (pose === 'sideWalk') { const f = Math.floor(t / 0.13) % 4; body = ['sideWalk', 'sideStand', 'sideWalk', 'sideStand'][f]; bob = f % 2 ? -1 : 0; }
+    if (pose === 'sitFrontTalk') body = 'sitFront';
+    const breath = !speaking && Math.floor(t * 0.75) % 2 === 1;
+    const s = getSprite(id, body, facing, { blink, talk, gesture: speaking, breath, classic });
+    g.drawImage(s, 14 - s.fx, 38 - s.fy + bob);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

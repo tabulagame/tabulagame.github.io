@@ -645,10 +645,10 @@ function drawPlayerChair(g) {
 // ---------- seats and actors ----------
 const DOOR = { x: 22, y: 60 };
 const SEATS = {
-  // sx, sy: where the seated sprite's top-left goes. tag: point above the head for labels.
-  left:  { body: 'sitSide',  facing: 'right', sx: 58,  sy: 62, h: 31, tag: { x: 66,  y: 60 }, path: [[22, 94], [64, 94]] },
-  back:  { body: 'sitFront', facing: 'front', sx: 120, sy: 42, h: 28, tag: { x: 128, y: 40 }, path: [[128, 62]] },
-  right: { body: 'sitSide',  facing: 'left',  sx: 182, sy: 62, h: 31, tag: { x: 190, y: 60 }, path: [[214, 62], [214, 94], [192, 94]] },
+  // ax, ay: the seat point (a sprite's fx/fy pixel lands here). tag: point above the head for labels.
+  left:  { body: 'sitSide',  facing: 'right', ax: 66,  ay: 93, tag: { x: 66,  y: 60 }, path: [[22, 94], [64, 94]] },
+  back:  { body: 'sitFront', facing: 'front', ax: 128, ay: 71, tag: { x: 128, y: 40 }, path: [[128, 62]] },
+  right: { body: 'sitSide',  facing: 'left',  ax: 190, ay: 93, tag: { x: 190, y: 60 }, path: [[214, 62], [214, 94], [192, 94]] },
 };
 const ENTRY_DELAY = { right: 0.6, back: 1.7, left: 2.8 };
 
@@ -697,7 +697,7 @@ class Actor {
       if (this.pi >= this.path.length) {
         this.state = 'seated';
         this.settle = 0.24;
-        Scene.dust(this.seat.tag.x, this.seat.sy + this.seat.h - 4);
+        Scene.dust(this.seat.tag.x, this.seat.ay - 4);
         Scene.sound('sit', this);
       }
       return;
@@ -721,21 +721,27 @@ class Actor {
       else body = ['sideWalk', 'sideStand', 'sideWalk', 'sideStand'][f];
       const bob = f % 2 === 1 ? -1 : 0;
       const s = getSprite(this.id, body, this.dir, { blink });
-      g.drawImage(s, Math.round(this.x) - 8, Math.round(this.y) - 35 + bob);
+      g.drawImage(s, Math.round(this.x) - s.fx, Math.round(this.y) - s.fy + bob);
       return;
     }
     const st = this.seat;
-    const s = getSprite(this.id, st.body, st.facing, { blink, talk, glow });
-    const o = glow ? 1 : 0;
-    let y = st.sy - Math.round((this.settle / 0.24) * 3);
+    const hd = typeof hasHD === 'function' && hasHD(this.id);
+    // HD thinkers raise a hand while they speak and breathe while they listen.
+    const gesture = hd && talking;
+    const breath = hd && !talking && Math.floor((t + this.blinkOffset) * 0.75) % 2 === 1;
+    const s = getSprite(this.id, st.body, st.facing, { blink, talk, glow, gesture, breath });
+    const x = st.ax - s.fx;
+    this.restTop = st.ay - s.fy + (glow ? 1 : 0);
+    let y = st.ay - s.fy - Math.round((this.settle / 0.24) * 3);
     if (talking && Math.floor(t * 9) % 4 === 1) y -= 1;
     if (this.hop > 0) y -= Math.round(Math.sin((1 - this.hop / 0.35) * Math.PI) * 3);
-    g.drawImage(s, st.sx - o, y - o);
+    g.drawImage(s, x, y);
+    this.box = { x, y, w: s.width, h: st.ay - y };
   }
   hit(px, py) {
-    if (this.state !== 'seated') return false;
-    const st = this.seat;
-    return px >= st.sx - 2 && px <= st.sx + 18 && py >= st.sy - 2 && py <= st.sy + st.h;
+    if (this.state !== 'seated' || !this.box) return false;
+    const b = this.box;
+    return px >= b.x - 1 && px <= b.x + b.w + 1 && py >= b.y - 2 && py <= b.y + b.h;
   }
 }
 
@@ -867,7 +873,7 @@ const Scene = {
     if (back) back.draw(g, t, this.hovered === back.id, this.selected === back.id);
 
     drawTable(g, t, lit);
-    if (back) {
+    if (back && !(typeof hasHD === 'function' && hasHD(back.id))) {
       // hands resting on the table
       const c = LOOKS[back.id].colors;
       rect(g, 118, 70, 6, 4, INK); rect(g, 119, 70, 3, 3, c.R); rect(g, 121, 71, 3, 2, c.S);

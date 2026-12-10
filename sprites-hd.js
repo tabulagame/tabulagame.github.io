@@ -1,0 +1,603 @@
+'use strict';
+
+/*
+  HD sprites for TABULA (second-generation character art).
+
+  Bigger heads (20 px wide), 4-5 tone colour ramps and more poses than sprites.js.
+  A thinker listed in HD_LOOKS is drawn from here; everyone else still uses sprites.js.
+
+  Data lives between the JSON markers so tools can read it (tools/render_hd.py draws every pose to a zoomed PNG; tools/hdtool.py reformats this block).
+  Each look has:
+    colors  letter -> colour. '.' is transparent; '|' in rows is ignored (a ruler every 5-6 px).
+    talk    colour overrides while the mouth is open
+    blink   colour overrides while the eyes are shut
+    parts   named grids
+    poses   size [w, h], foot [x, y] (the point that stands on the floor), and layers
+            [{ part, at: [x, y], mirror? }] painted in order.
+*/
+
+const HD_LOOKS = /*JSON*/{
+  "confucius": {
+    "colors": {
+      "o": "#1a1420", "S": "#dca77a", "G": "#f0c89e", "s": "#b47e58", "d": "#8a5a40", "p": "#d98a70",
+      "E": "#2a1a18", "M": "#7a3a30", "m": "#cfc8bc", "C": "#2a2428", "k": "#4a4048", "x": "#141014",
+      "g": "#e8c060", "y": "#a07830", "H": "#5e5854", "h": "#8a847c", "B": "#cfc8bc", "b": "#9e968a",
+      "l": "#f2eee6", "n": "#746d66", "R": "#7a3530", "r": "#5a2424", "q": "#9a4a3e", "v": "#3e1818",
+      "T": "#efe3c2", "t": "#cdbb92", "W": "#e4dac4", "w": "#b8ac94", "Z": "#d4a24c", "z": "#9a7030",
+      "J": "#6cb898", "j": "#3c7a62", "F": "#2a2024", "f": "#4a3a40"
+    },
+    "talk": {"M": "#2a1418", "m": "#5a2a26"},
+    "blink": {"E": "#8a5a40"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "..ooo|ookkC|CCxoo|ooo..",
+        ".oggg|ggggg|gggyy|yyyo.",
+        "..ooo|ookCC|CCxoo|ooo..",
+        "..okk|kCCCC|CCCCx|xxo..",
+        ".okkC|CCCCC|CCCCC|xxxo.",
+        ".oxxx|xxxxx|xxxxx|xxxo.",
+        ".oHhS|SGGGS|SSSSS|shHo.",
+        "ooHll|llSSS|SSSll|llHoo",
+        "osSSl|EESSS|SSSEE|lSsso",
+        "osSGS|ssSSS|sSSss|SSsso",
+        "osSpp|SSSSS|sSSSS|ppsso",
+        ".oSSs|bBBll|llBBb|sSSo.",
+        ".oBSb|BlBMM|MMBlB|bSBo.",
+        "..oBl|BBlBm|mBBbB|bBo..",
+        "...oB|lBBlB|BBbBB|bo...",
+        "....o|lBBlB|BBbBb|o....",
+        "....o|BlBlB|BBbBb|o....",
+        ".....|oBBlB|BBbbo|.....",
+        ".....|oBlBB|Bbbbo|.....",
+        ".....|.oBlB|Bbbo.|.....",
+        ".....|..olB|bbo..|.....",
+        ".....|...oB|bo...|.....",
+        ".....|....o|o....|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "..ooo|ookkC|CCxoo|ooo..",
+        ".oggg|ggggg|gggyy|yyyo.",
+        "..ooo|ookCC|CCxoo|ooo..",
+        "..okk|kCCCC|CCCCx|xxo..",
+        ".okkC|CCCCC|CCCCC|xxxo.",
+        ".oxxx|xxxxx|xxxxx|xxxo.",
+        "..oHH|HhSSS|SSGGS|SSo..",
+        "..oHH|HhSSS|SSSSS|llSo.",
+        "..oHH|hsdsS|SSSSS|lEso.",
+        "..oHH|hsddS|SSSSS|sSSSo",
+        "..oHh|hssSS|SSSpp|SSSso",
+        "...oh|BBsSS|SSSSB|BBBo.",
+        "...ob|BBBBb|SBBBB|BMlo.",
+        "....o|bBBBB|BBBBB|Bmlo.",
+        "....o|bBBlB|BBBBB|lBo..",
+        ".....|obBlB|BBBBl|Bo...",
+        ".....|obBBl|BBBlB|o....",
+        ".....|.obBl|BBlBo|.....",
+        ".....|..obB|lBBo.|.....",
+        ".....|...ob|Blo..|.....",
+        ".....|....o|Bo...|.....",
+        ".....|.....|o....|....."
+      ] },
+      "frontUpper": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|ooTTWW|WWTToo|......",
+        "....oo|qqTTWW|WWTTRr|oo....",
+        "...oqq|qRRTTW|WTTRRr|rro...",
+        "..oqqq|RRRRTT|TTRRRR|rrro..",
+        "..oqqR|RRRRRT|TRRRRR|Rrro..",
+        ".oqqRR|oRRRRR|RRRRRo|RRrro.",
+        ".oqqRR|oZZZZZ|ZZZZZo|RRrro.",
+        ".oqRRR|ozzzzz|zzzzzo|RRRro.",
+        "oqqRRR|RoRRRR|RRRRoR|RRRrro",
+        "oqqqqq|qqqqqT|TqqqqR|RRRrro",
+        "oqRRRR|RRRRTT|TTRRRR|RRRrro",
+        "oqRRRR|RRRRtT|TtRRRR|RRrrro",
+        "oqRRRR|RRRRRo|oRRRRR|Rrrrro",
+        ".oqRRR|RRRRoy|voRRRR|rrrro.",
+        ".oqqRR|RRRoyv|voRRRR|Rrro..",
+        "..oqRR|RRrojJ|vorRRR|rro...",
+        "...ooq|RRrojj|vorRRR|roo...",
+        "....oq|RRrRoo|ooRrRR|ro....",
+        "....oq|RRrRRR|RRRrRR|ro...."
+      ] },
+      "frontUpperGesture": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|ooTTWW|WWTToo|......",
+        "....oo|qqTTWW|WWTTRr|oo....",
+        "...oqq|qRRTTW|WTTRRr|rro...",
+        "..oqqq|RRRRTT|TTRRRR|rrro..",
+        "..oqqR|RRRRRT|TRRRRR|Rrro..",
+        ".oqqRR|oRRRRR|RRRRRo|RRrro.",
+        ".oqqRR|oZZZZZ|ZZZZZo|RRrro.",
+        ".oqRRR|ozzzzz|zzzzzo|RRRro.",
+        "oqqRRR|RoRRRR|RRRRoR|RRRrro",
+        ".oqRRR|RRRRRo|TqqqqR|RRRrro",
+        ".oqRRR|RRRRRo|TTRRRR|RRRrro",
+        ".oqRRR|RRRRRo|TtRRRR|RRrrro",
+        ".oqRRR|RRRRRR|oRRRRR|Rrrrro",
+        ".oqRRR|RRRRoy|voRRRR|rrrro.",
+        ".oqqRR|RRRoyv|voRRRR|Rrro..",
+        "..oqRR|RRrojJ|vorRRR|rro...",
+        "...ooq|RRrojj|vorRRR|roo...",
+        "....oq|RRrRoo|ooRrRR|ro....",
+        "....oq|RRrRRR|RRRrRR|ro...."
+      ] },
+      "hemStand": { "rows": [
+        "...oqR|RRrRRR|RRRrRR|Rro...",
+        "...ovv|vvvvvv|vvvvvv|vvo...",
+        "...oWW|WWWWWW|WWWWWw|wwo...",
+        "....oF|FFo...|...oFF|Fo....",
+        "....oo|ooo...|...ooo|oo...."
+      ] },
+      "hemWalk": { "rows": [
+        "..oqRR|RRrRRR|RRRrRR|Rro...",
+        "..ovvv|vvvvvv|vvvvvv|vo....",
+        "..oWWW|WWWWWW|WWWWww|o.....",
+        "...ofF|FFo...|..ooo.|......",
+        "...ooo|oo....|......|......"
+      ] },
+      "sideUpper": { "rows": [
+        "......|....oT|To....|......",
+        "......|..ooRT|WTo...|......",
+        "......|.oqRRR|TWTo..|......",
+        "......|oqRRRR|RTWo..|......",
+        ".....o|qRRRRR|RRTo..|......",
+        ".....o|qRRrRR|RRRRo.|......",
+        ".....o|qRrqrR|RRRRo.|......",
+        ".....o|qRrqqr|RRRRRo|......",
+        ".....o|ZZrqqr|RRRRRR|o.....",
+        ".....o|zzrqqq|rRRRTS|So....",
+        ".....o|qRrqqq|rRRRTS|So....",
+        ".....o|qRRrqq|qrRRRo|o.....",
+        ".....o|qRRRrq|qqrrro|......",
+        ".....o|qRRRRr|rrrro.|......",
+        ".....o|qRRRRR|RrRo..|......",
+        ".....o|qRRRRR|RrRo..|......",
+        "....oq|RRRRRR|RrRo..|......",
+        "....oq|RRRRRR|RrRRo.|......",
+        "....oq|RRRRRR|RrRRo.|......",
+        "...oqR|RRRRRR|RrRRRo|......"
+      ] },
+      "sideHemStand": { "rows": [
+        "...oqR|RRRRRR|RrRRRo|......",
+        "...ovv|vvvvvv|vvvvvo|......",
+        "...oWW|WWWWWW|WWWWwo|......",
+        ".....o|FFo...|oFFFFo|......",
+        ".....o|oo....|oooooo|......"
+      ] },
+      "sideHemWalk": { "rows": [
+        "...oqR|RRRRRR|RRrRRR|o.....",
+        "..oqRR|RRRRRR|RRRrRR|Ro....",
+        "..ovvv|vvvvvv|vvvvvv|vo....",
+        "..ooFF|o.....|..oFFF|Fo....",
+        "...ooo|......|..oooo|o....."
+      ] },
+      "sitSideLower": { "rows": [
+        ".....o|qRRRrq|qqrrRR|RRRo..",
+        ".....o|qRRRRR|RRRRRR|RRRRo.",
+        ".....o|qRRRRR|RRRRRR|RRRRo.",
+        ".....o|ovvvvv|vvvvvv|RRRRo.",
+        "......|......|...oqR|RRRo..",
+        "......|......|...oqR|RRRo..",
+        "......|......|...oqR|RRRo..",
+        "......|......|...ovv|vvvo..",
+        "......|......|...oWW|WWwo..",
+        "......|......|...oFF|FFFFo.",
+        "......|......|...ooo|ooooo."
+      ] },
+      "armRaise": { "rows": [
+        "...o...",
+        "..oSo..",
+        "..oSo..",
+        ".oSSSo.",
+        ".oSSSo.",
+        ".oTTTo.",
+        "oqRRRro",
+        "oqRRRro",
+        "oqRRRo.",
+        "oqRRro.",
+        "oqRRo..",
+        "oqRro..",
+        ".ooo..."
+      ] }
+    },
+    "poses": {
+      "frontStand": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "frontUpper", "at": [0, 13]},
+        {"part": "hemStand", "at": [0, 33]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "frontWalkA": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "frontUpper", "at": [0, 13]},
+        {"part": "hemWalk", "at": [0, 33]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "frontWalkB": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "frontUpper", "at": [0, 13]},
+        {"part": "hemWalk", "at": [0, 33], "mirror": true},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "sideStand": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "sideUpper", "at": [0, 13]},
+        {"part": "sideHemStand", "at": [0, 33]},
+        {"part": "headSide", "at": [2, 0]}
+      ] },
+      "sideWalk": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "sideUpper", "at": [0, 13]},
+        {"part": "sideHemWalk", "at": [0, 33]},
+        {"part": "headSide", "at": [2, 0]}
+      ] },
+      "sitFront": { "size": [24, 30], "foot": [12, 30], "layers": [
+        {"part": "frontUpper", "at": [0, 13]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "sitFrontTalk": { "size": [24, 30], "foot": [12, 30], "layers": [
+        {"part": "frontUpperGesture", "at": [0, 13]},
+        {"part": "headFront", "at": [2, 0]},
+        {"part": "armRaise", "at": [0, 11]}
+      ] },
+      "sitSide": { "size": [24, 36], "foot": [9, 34], "layers": [
+        {"part": "sideUpper", "at": [0, 13], "rows": 12},
+        {"part": "sitSideLower", "at": [0, 25]},
+        {"part": "headSide", "at": [2, 0]}
+      ] }
+    }
+  },
+  "_coat": {
+    "parts": {
+      "coatFront": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|.ooTWW|WWToo.|......",
+        "....oo|qRTWKK|KKWTRr|oo....",
+        "...oqq|RRTTWK|KWTTRR|rro...",
+        "..oqqR|RRRTTW|WTTRRR|Rrro..",
+        "..oqRR|oRRRTT|TTRRRo|RRro..",
+        "..oqRR|oqRRRT|TRRRro|RRro..",
+        "..oqRR|oqRRRU|RRRRro|RRro..",
+        "..oqRR|oqRRRR|RRRRro|RRro..",
+        "..oqRR|oqRRRU|RRRRro|RRro..",
+        "..oqRR|oqRRRR|RRRRro|Rrro..",
+        "..oWWW|oqRRRU|RRRRro|WWWo..",
+        "..oGSS|oqRRRR|RRRrro|SSso..",
+        "..oSSs|oqRRRv|RRRrro|Ssso..",
+        "...ooo|oqRRRv|RRrrro|ooo...",
+        "......|ovvvvv|vvvvvo|......"
+      ] },
+      "coatFrontGesture": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|.ooTWW|WWToo.|......",
+        "....oo|qRTWKK|KKWTRr|oo....",
+        "...oqq|RRTTWK|KWTTRR|rro...",
+        "......|RRRTTW|WTTRRR|Rrro..",
+        "......|oRRRTT|TTRRRo|RRro..",
+        "......|oqRRRT|TRRRro|RRro..",
+        "......|oqRRRU|RRRRro|RRro..",
+        "......|oqRRRR|RRRRro|RRro..",
+        "......|oqRRRU|RRRRro|RRro..",
+        "......|oqRRRR|RRRRro|Rrro..",
+        "......|oqRRRU|RRRRro|WWWo..",
+        "......|oqRRRR|RRRrro|SSso..",
+        "......|oqRRRv|RRRrro|Ssso..",
+        "......|oqRRRv|RRrrro|ooo...",
+        "......|ovvvvv|vvvvvo|......"
+      ] },
+      "legsStand": { "rows": [
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|ofFFFo|ofFFFo|......",
+        "......|oooooo|oooooo|......"
+      ] },
+      "legsWalk": { "rows": [
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|oLLNo.|......",
+        "......|.oLLNo|ofFFFo|......",
+        "......|.oLLNo|oooooo|......",
+        "......|ofFFFo|......|......",
+        "......|oooooo|......|......"
+      ] },
+      "sideCoat": { "rows": [
+        "......|....oT|To....|......",
+        "......|..ooRT|WKo...|......",
+        "......|.oqRRR|TWKo..|......",
+        "......|oqRRRR|RTWo..|......",
+        ".....o|qRRrrR|RRRo..|......",
+        ".....o|qRrqqr|RRRo..|......",
+        ".....o|qRrqqr|RRRo..|......",
+        ".....o|qRrqqr|RRRo..|......",
+        ".....o|qRrqqr|RRUo..|......",
+        ".....o|qRrqqr|RRRo..|......",
+        ".....o|qRrWWr|RRUo..|......",
+        ".....o|qRoGSo|RRRo..|......",
+        ".....o|qRosso|RRRo..|......",
+        "....oq|RRRooR|RRRo..|......",
+        "...oqR|RRRRRR|RRro..|......",
+        "...ovv|vvvvvv|vvvo..|......"
+      ] },
+      "sideLegsStand": { "rows": [
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|o.....|......",
+        "......|..oLLN|Fo....|......",
+        "......|..ofFF|FFo...|......",
+        "......|..oooo|ooo...|......"
+      ] },
+      "sideLegsWalk": { "rows": [
+        "......|..oLLN|o.....|......",
+        "......|.oLLNo|LNo...|......",
+        "......|oLLNo.|oLNo..|......",
+        ".....o|LLNo..|.oLNo.|......",
+        ".....o|LNo...|..oLNo|......",
+        "....oL|No....|..oLLN|o.....",
+        "....oL|No....|..oLLN|Fo....",
+        "...ofF|Fo....|..ofFF|FFo...",
+        "...ooo|oo....|..oooo|ooo..."
+      ] },
+      "sitSideLower": { "rows": [
+        ".....o|qRRRRR|LLLLLL|LNo...",
+        ".....o|vvvvvv|NNNNNN|LNo...",
+        "......|oooooo|ooooLL|LNo...",
+        "......|......|...oLL|LNo...",
+        "......|......|...oLL|LNo...",
+        "......|......|...oLL|LNo...",
+        "......|......|...oLL|NFFo..",
+        "......|......|...ofF|FFFFo.",
+        "......|......|...ooo|ooooo."
+      ] },
+      "armRaise": { "rows": [
+        "...o...",
+        "..oGo..",
+        "..oSo..",
+        ".oSSSo.",
+        ".oSSso.",
+        ".oWWWo.",
+        "oqRRRro",
+        "oqRRRro",
+        "oqRRRo.",
+        "oqRRro.",
+        "oqRRo..",
+        "oqRro..",
+        ".ooo..."
+      ] }
+    },
+    "poses": {
+      "frontStand": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "coatFront", "at": [0, 13]},
+        {"part": "legsStand", "at": [0, 29]},
+        {"part": "collarFront", "at": [0, 0]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "frontWalkA": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "coatFront", "at": [0, 13]},
+        {"part": "legsWalk", "at": [0, 29]},
+        {"part": "collarFront", "at": [0, 0]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "frontWalkB": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "coatFront", "at": [0, 13]},
+        {"part": "legsWalk", "at": [0, 29], "mirror": true},
+        {"part": "collarFront", "at": [0, 0]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "sideStand": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "sideCoat", "at": [0, 13]},
+        {"part": "sideLegsStand", "at": [0, 29]},
+        {"part": "collarSide", "at": [0, 0]},
+        {"part": "headSide", "at": [2, 0]}
+      ] },
+      "sideWalk": { "size": [24, 38], "foot": [12, 37], "layers": [
+        {"part": "sideCoat", "at": [0, 13]},
+        {"part": "sideLegsWalk", "at": [0, 29]},
+        {"part": "collarSide", "at": [0, 0]},
+        {"part": "headSide", "at": [2, 0]}
+      ] },
+      "sitFront": { "size": [24, 30], "foot": [12, 30], "layers": [
+        {"part": "coatFront", "at": [0, 13]},
+        {"part": "collarFront", "at": [0, 0]},
+        {"part": "headFront", "at": [2, 0]}
+      ] },
+      "sitFrontTalk": { "size": [24, 30], "foot": [12, 30], "layers": [
+        {"part": "coatFrontGesture", "at": [0, 13]},
+        {"part": "collarFront", "at": [0, 0]},
+        {"part": "headFront", "at": [2, 0]},
+        {"part": "armRaise", "at": [0, 11]}
+      ] },
+      "sitSide": { "size": [24, 36], "foot": [9, 34], "layers": [
+        {"part": "sideCoat", "at": [0, 13], "rows": 12},
+        {"part": "sitSideLower", "at": [0, 25]},
+        {"part": "collarSide", "at": [0, 0]},
+        {"part": "headSide", "at": [2, 0]}
+      ] }
+    }
+  },
+  "hobbes": {
+    "colors": {
+      "o": "#1a1420", "S": "#e2b08c", "G": "#efc8a4", "s": "#c08a6a", "d": "#9a6a50", "p": "#d8907a",
+      "E": "#2a1e1c", "M": "#8a4a3e", "m": "#e2b08c", "H": "#d9d4c7", "h": "#a39c8e", "j": "#f2eee5",
+      "B": "#e4dfd4", "X": "#f2efe6", "x": "#c9c3b5", "R": "#27252f", "r": "#1a1922", "q": "#3b3848",
+      "v": "#121118", "T": "#33303d", "t": "#27252f", "W": "#e6e1d4", "K": "#e6e1d4", "U": "#3b3848",
+      "L": "#27252f", "N": "#1a1922", "F": "#2b1d16", "f": "#4a3428"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#9a6a50"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "....o|ojjHh|hHHHo|o....",
+        "...oj|jjHHh|hHHHH|ho...",
+        "..ojj|HHSSG|GSSHH|hho..",
+        ".ojjH|HSSGG|SSSSH|hhho.",
+        ".ojHH|SSSSS|SSSSS|Hhho.",
+        ".ojHS|hhhSS|SShhh|Shho.",
+        "ojjHS|EESSS|SSSEE|Shhho",
+        "ojjHS|ssSSS|sSSss|Shhho",
+        "ojjHS|SSSSS|sSSSS|Shhho",
+        "ojHjs|SSBBB|BBBSS|shHho",
+        "ojHjs|sBSMM|MMSBs|shHho",
+        "ojHjh|sSSmB|BmSSs|hhHho",
+        "ojHjh|osSSS|SSSso|hhHho",
+        "ojHjh|.osss|ssso.|hhHho",
+        "ojHjh|..ooo|ooo..|hhHho",
+        "ojHjh|.....|.....|hhHho",
+        "ojHjh|.....|.....|hhHho",
+        ".oHjh|.....|.....|hHho.",
+        ".ojho|.....|.....|ohho.",
+        "..oo.|.....|.....|.oo.."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|oojHH|HHHoo|.....",
+        "....o|jjHHH|HHHHH|o....",
+        "...oj|jHHHH|HHSSS|So...",
+        "..ojj|HHHHH|hSSGG|SSo..",
+        "..ojH|HHHHh|SSSSS|SSo..",
+        ".ojjH|HHHhs|dsSSh|hho..",
+        ".ojHH|jHHhs|ddSSS|ESo..",
+        ".ojHH|jHHhs|sSSSS|sSSo.",
+        ".ojHH|jHHHh|SSSSS|SSSSo",
+        ".ojHH|jHHHh|sSSSS|hBBo.",
+        ".ojHH|jHHHh|ssSSS|SMho.",
+        ".ojHH|jHHHh|ossSS|SmSo.",
+        ".ojHH|jHHHh|.ossS|Bo...",
+        ".ojHH|jHHHh|..ooo|o....",
+        ".ojHH|jHHHh|.....|.....",
+        ".ojHH|jHHHo|.....|.....",
+        "..ojH|jHHo.|.....|.....",
+        "..ojH|Hho..|.....|.....",
+        "...oo|oo...|.....|....."
+      ] },
+      "collarFront": { "off": [0, 14], "rows": [
+        "......|.oXXXX|XXXXo.|......",
+        ".....o|XXXXXX|XXXXXx|o.....",
+        "....oX|XXXXXX|XXXXXX|xo....",
+        "....oX|XXXXXX|XXXXXx|xo....",
+        ".....o|oooooo|oooooo|o....."
+      ] },
+      "collarSide": { "off": [0, 14], "rows": [
+        "......|..oXXX|XXo...|......",
+        "......|.oXXXX|XXXo..|......",
+        "......|.oXXXX|XXxo..|......",
+        "......|..oooo|ooo...|......"
+      ] }
+    }
+  },
+  "mill": {
+    "colors": {
+      "o": "#1a1420", "S": "#ebbd98", "G": "#f8dcc0", "s": "#c9967a", "d": "#a87458", "p": "#e0a088",
+      "E": "#2a1e1c", "w": "#f3ece0", "M": "#9a5a4a", "m": "#ebbd98", "H": "#6e5848", "h": "#40312a",
+      "j": "#8c7464", "R": "#1f2537", "r": "#151a27", "q": "#2f3752", "v": "#0f1320", "T": "#2b3249",
+      "t": "#1f2537", "W": "#f2efe6", "K": "#141218", "U": "#4a5578", "L": "#2a2a34", "N": "#1c1c24",
+      "F": "#141018", "f": "#2e2830"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c9967a", "w": "#c9967a"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSGG|SSSoo|.....",
+        "....o|SSGGS|SSSSS|o....",
+        "...oS|SGGSS|SSSSS|so...",
+        "..oSS|GGSSS|SSSSS|sso..",
+        "..oSS|GSSSS|SSSSS|sso..",
+        ".ojHS|SSSSS|SSSSS|sHho.",
+        ".ojHS|hhhSS|SShhh|sHho.",
+        "osHHS|wESSS|SSSEw|sHHso",
+        "osHHS|ssSSS|sSSss|sHHso",
+        "osHhS|SSSSS|sSSSS|shHso",
+        ".ohSs|SSSSs|sSSSS|sSho.",
+        "..oSs|SSSMM|MMSSS|sSo..",
+        "...os|SSSmm|mmSSs|so...",
+        "....o|sSSSS|SSSSs|o....",
+        ".....|ooooo|ooooo|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSSG|GGSoo|.....",
+        "....o|SSSSS|GGGSS|o....",
+        "...oS|SSSSS|SGGSS|So...",
+        "..oSS|SSSSS|SSSSS|SSo..",
+        "..ojS|SSSSS|SSSSS|SSo..",
+        ".ojHH|SSSSS|SSSSS|hhSo.",
+        ".ojHH|HsdsS|SSSSS|wESo.",
+        ".ohHH|HsddS|SSSSS|ssSSo",
+        "..ohH|hssSS|SSSSS|SSSSo",
+        "..ohh|SSSSS|SSSSs|SSsso",
+        "...oS|SSSSS|SSSSS|MMo..",
+        "...os|SSSSS|SSSSS|mSo..",
+        "....o|sSSSS|SSSSS|So...",
+        ".....|ossSS|SSSSs|o....",
+        ".....|.oooo|ooooo|....."
+      ] },
+      "collarFront": { "off": [0, 15], "rows": [
+        "......|..oWWo|oWWo..|......",
+        "......|..oWWK|KWWo..|......",
+        "......|...oKK|KKo...|......",
+        "......|....oK|Ko....|......"
+      ] },
+      "collarSide": { "off": [0, 15], "rows": [
+        "......|....oW|Wo....|......",
+        "......|.....o|WKo...|......"
+      ] }
+    }
+  }
+}/*END*/;
+
+// ---- runtime ----
+// Resolved looks: shared bases ('_' ids) merged in, rulers stripped from every row.
+const HD = (() => {
+  const strip = (part) => Object.assign({}, part, { rows: part.rows.map((r) => r.replace(/\|/g, '')) });
+  const out = {};
+  Object.entries(HD_LOOKS).forEach(([id, look]) => {
+    if (id[0] === '_') return;
+    const base = HD_LOOKS[look.base] || {};
+    const parts = {};
+    Object.entries(Object.assign({}, base.parts, look.parts)).forEach(([n, p]) => { parts[n] = strip(p); });
+    out[id] = Object.assign({}, look, { parts, poses: Object.assign({}, base.poses, look.poses) });
+  });
+  return out;
+})();
+
+function hasHD(id) { return Object.prototype.hasOwnProperty.call(HD, id); }
+
+/*
+  Paint one HD pose, facing front or right (sprites.js flips it for 'left').
+  opts.gesture swaps the seated pose for its talking gesture, opts.breath lowers the head 1 px.
+  A layer naming a part the look doesn't have is skipped (e.g. a collar only one thinker wears).
+  The canvas carries fx/fy: the pixel that sits on the floor or seat.
+*/
+function buildHD(id, body, opts) {
+  const look = HD[id];
+  let name = body;
+  if (opts.gesture && look.poses[body + 'Talk']) name = body + 'Talk';
+  const pose = look.poses[name] || look.poses.frontStand;
+  const colors = Object.assign({}, look.colors, opts.talk ? look.talk : null, opts.blink ? look.blink : null);
+  const c = document.createElement('canvas');
+  c.width = pose.size[0]; c.height = pose.size[1];
+  const g = c.getContext('2d');
+  pose.layers.forEach((layer) => {
+    const part = look.parts[layer.part];
+    if (!part) return;
+    let rows = part.rows;
+    if (layer.rows) rows = rows.slice(0, layer.rows);
+    if (layer.mirror) rows = rows.map(mirrorRow);
+    const off = part.off || [0, 0];
+    const dy = opts.breath && layer.part.indexOf('head') === 0 ? 1 : 0;
+    paintGrid(g, rows, layer.at[0] + off[0], layer.at[1] + off[1] + dy, colors);
+  });
+  c.fx = pose.foot[0]; c.fy = pose.foot[1];
+  return c;
+}

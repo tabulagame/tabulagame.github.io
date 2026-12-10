@@ -188,7 +188,10 @@ function renderTags() {
 function positionTags() {
   tagsEl.querySelectorAll('.tag').forEach((el) => {
     const s = SEATS[el.dataset.seat];
-    const p = Scene.toScreen(s.tag.x, s.tag.y);
+    // Taller (HD) sprites push the label up so it clears the head.
+    const a = Scene.actors.find((x) => x.seatName === el.dataset.seat);
+    const top = a && a.restTop != null ? a.restTop - 2 : s.tag.y;
+    const p = Scene.toScreen(s.tag.x, Math.min(s.tag.y, top));
     el.style.left = `${p.x}px`;
     el.style.top = `${p.y}px`;
   });
@@ -449,7 +452,7 @@ function openAbout(id) {
     <button class="x" data-act="close" aria-label="Close">✕</button>
     <div class="about" style="--c:${t.color}">
       <div class="about-figure">
-        <canvas class="pix showcase" width="30" height="42" style="width:${30 * ps}px;height:${42 * ps}px"></canvas>
+        <canvas class="pix showcase" width="32" height="46" style="width:${32 * ps}px;height:${46 * ps}px"></canvas>
         <div class="about-plate">${esc(t.short)}</div>
       </div>
       <div class="about-text">

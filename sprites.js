@@ -288,27 +288,35 @@ const spriteCache = new Map();
   getSprite(id, body, facing, opts)
     body:   frontStand | frontWalkA | frontWalkB | sideStand | sideWalk | sitFront | sitSide
     facing: 'front' | 'right' | 'left'
-    opts:   { blink, talk, glow }
+    opts:   { blink, talk, glow, gesture, breath, classic }
+            gesture/breath only affect HD looks; classic forces the old sprites.js art (for lab.html).
 */
 function getSprite(id, body, facing, opts = {}) {
-  const key = [id, body, facing, opts.blink ? 1 : 0, opts.talk ? 1 : 0, opts.glow || ''].join('|');
+  const key = [id, body, facing, opts.blink ? 1 : 0, opts.talk ? 1 : 0, opts.gesture ? 1 : 0, opts.breath ? 1 : 0, opts.classic ? 1 : 0, opts.glow || ''].join('|');
   if (spriteCache.has(key)) return spriteCache.get(key);
 
-  const look = LOOKS[id];
-  const rows = bodyRows(look, body);
-  const colors = Object.assign({}, look.colors);
-  if (opts.blink) { colors.E = colors.s; colors.w = colors.s; }
-  if (opts.talk) colors.M = INK;
+  let c;
+  if (!opts.classic && typeof hasHD === 'function' && hasHD(id)) {
+    c = buildHD(id, body, opts);
+  } else {
+    const look = LOOKS[id];
+    const rows = bodyRows(look, body);
+    const colors = Object.assign({}, look.colors);
+    if (opts.blink) { colors.E = colors.s; colors.w = colors.s; }
+    if (opts.talk) colors.M = INK;
 
-  const side = facing !== 'front';
-  const head = side ? look.side : look.front;
-  const h = Math.max(HEAD_ANCHOR + rows.length, head.length);
+    const side = facing !== 'front';
+    const head = side ? look.side : look.front;
+    const h = Math.max(HEAD_ANCHOR + rows.length, head.length);
 
-  let c = document.createElement('canvas');
-  c.width = SPRITE_W; c.height = h;
-  const g = c.getContext('2d');
-  paintGrid(g, rows, 0, HEAD_ANCHOR, colors);
-  paintGrid(g, head, 1, 0, colors);
+    c = document.createElement('canvas');
+    c.width = SPRITE_W; c.height = h;
+    const g = c.getContext('2d');
+    paintGrid(g, rows, 0, HEAD_ANCHOR, colors);
+    paintGrid(g, head, 1, 0, colors);
+    c.fx = SPRITE_W / 2; c.fy = h;
+  }
+  const fx = c.fx, fy = c.fy;
 
   if (facing === 'left') {
     const m = document.createElement('canvas');
@@ -316,6 +324,7 @@ function getSprite(id, body, facing, opts = {}) {
     const mg = m.getContext('2d');
     mg.translate(c.width, 0); mg.scale(-1, 1);
     mg.drawImage(c, 0, 0);
+    m.fx = c.width - fx; m.fy = fy;
     c = m;
   }
 
@@ -332,6 +341,7 @@ function getSprite(id, body, facing, opts = {}) {
     sg.fillStyle = opts.glow; sg.fillRect(0, 0, sil.width, sil.height);
     [[0, 1], [2, 1], [1, 0], [1, 2]].forEach(([dx, dy]) => og.drawImage(sil, dx, dy));
     og.drawImage(c, 1, 1);
+    o.fx = c.fx + 1; o.fy = c.fy + 1;
     c = o;
   }
 
@@ -345,12 +355,13 @@ function portraitURL(id, bg) {
   const k = id + bg;
   if (portraitCache.has(k)) return portraitCache.get(k);
   const s = getSprite(id, 'sitFront', 'front');
+  const n = s.width + 4 > 20 ? s.width : 20; // HD sprites get a bigger tile
   const c = document.createElement('canvas');
-  c.width = 20; c.height = 20;
+  c.width = n; c.height = n;
   const g = c.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, 20, 20);
-  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 15, 20, 5);
-  g.drawImage(s, 2, 2);
+  g.fillStyle = bg; g.fillRect(0, 0, n, n);
+  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, n - 5, n, 5);
+  g.drawImage(s, Math.round((n - s.width) / 2), 2);
   const url = c.toDataURL();
   portraitCache.set(k, url);
   return url;
@@ -373,7 +384,7 @@ function drawShowcase(g, id, t, talking) {
   for (let dy = -2; dy <= 2; dy++) { const hw = Math.round(9 * Math.sqrt(1 - (dy * dy) / 4)); g.fillRect(cx - hw, cy + dy - 1, hw * 2, 1); }
   const blink = (t % 3.2) < 0.14;
   const talk = talking && Math.floor(t * 8) % 2 === 0;
-  const bob = Math.floor(t * 1.2) % 2 === 0 ? 0 : 1;
-  const s = getSprite(id, 'frontStand', 'front', { blink, talk });
-  g.drawImage(s, Math.round(cx - 8), cy - s.height + 2 + bob - 1);
+  const breath = Math.floor(t * 1.2) % 2 === 1;
+  const s = getSprite(id, 'frontStand', 'front', { blink, talk, breath });
+  g.drawImage(s, Math.round(cx - s.fx), cy + 1 - s.fy + (breath && !(typeof hasHD === 'function' && hasHD(id)) ? 1 : 0));
 }
