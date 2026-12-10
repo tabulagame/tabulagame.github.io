@@ -543,6 +543,294 @@ const THINKERS = {
     tags: ['Nuclear deterrent', 'Self-reliance', 'Dynasty'],
     sprite: { dress: 'coat', coat: '#2a2e2e', hair: '#1a161a', beard: false },
   },
+  obama: {
+    name: 'Barack Obama',
+    short: 'Obama',
+    years: 'born 1961',
+    place: 'United States',
+    title: 'The Pragmatist',
+    color: '#7aa0e0',
+    idea:
+      'Obama, the son of a Kenyan father and a Kansan mother, taught constitutional law before becoming the first Black president of the United States in 2009, in the depths of a financial crisis. ' +
+      'He governed as a pragmatist: rescuing banks and carmakers, expanding health insurance, ending the war in Iraq, ordering the raid that killed Osama bin Laden, and reopening relations with Cuba. He won the Nobel Peace Prize in his first year. ' +
+      'Critics on the left faulted his heavy use of drone strikes and surveillance; critics on the right, the growth of government. Much of his program passed with little or no support from the other party.',
+    asks: 'What works, and can we actually get it done?',
+    work: 'Dreams from My Father (1995) and his speeches',
+    tags: ['Pragmatism', 'Reform', 'Diplomacy'],
+    sprite: { dress: 'coat', coat: '#2a3040', hair: '#2a2426', beard: false, skin: '#a87a58' },
+  },
+  eisenhower: {
+    name: 'Dwight D. Eisenhower',
+    short: 'Eisenhower',
+    years: '1890–1969',
+    place: 'United States',
+    title: 'The General',
+    color: '#a8b878',
+    idea:
+      'Eisenhower commanded the Allied invasion of Europe on D-Day, then served two terms as president from 1953. ' +
+      'He ended the fighting in Korea, built the interstate highways, sent troops to enforce school desegregation in Little Rock, and in his farewell address warned against a "military-industrial complex." ' +
+      'He also approved CIA coups in Iran and Guatemala, and his government lied about the U-2 spy plane the Soviets shot down in 1960 until it was caught out.',
+    asks: 'Is this sound, steady and affordable?',
+    work: 'His speeches, including the Farewell Address (1961)',
+    tags: ['Prudence', 'Strength', 'Balance'],
+    sprite: { dress: 'coat', coat: '#4a4a3a', hair: '#d8c8a8', beard: false },
+  },
+  diogenes: {
+    name: 'Diogenes of Sinope',
+    short: 'Diogenes',
+    years: 'c. 412–323 BC',
+    place: 'Athens and Corinth',
+    title: 'The Cynic',
+    color: '#c8a878',
+    idea:
+      'Diogenes was exiled from his home city, possibly for defacing its coins, and came to Athens to live like a dog: he slept in a large clay jar, begged for his food and did in public what others did in private. ' +
+      'He taught that happiness comes from needing almost nothing and ignoring custom, and he mocked Plato, rich men and kings alike. Asked where he came from, he said, "I am a citizen of the world." ' +
+      'His shamelessness was deliberate, but many found him simply rude, and he left no writings of his own: we know him only through anecdotes collected centuries later.',
+    asks: 'What does nature actually require?',
+    work: 'Anecdotes in Diogenes Laërtius, Lives of the Eminent Philosophers, Book VI',
+    tags: ['Cynicism', 'Self-sufficiency', 'Free speech'],
+    sprite: { dress: 'robe', coat: '#8a7a5a', hair: '#9a9490', beard: true },
+  },
+  alexander: {
+    name: 'Alexander the Great',
+    short: 'Alexander',
+    years: '356–323 BC',
+    place: 'Macedon',
+    title: 'The Conqueror',
+    color: '#e8b850',
+    idea:
+      'Tutored as a boy by Aristotle, Alexander became king of Macedon at 20 and in eleven years conquered an empire from Greece to India without losing a battle. ' +
+      'He founded cities, married a Bactrian noblewoman and had his officers marry Persian women, hoping to blend his Greek and Persian subjects into one ruling people. ' +
+      'He could also be ruthless: he razed the city of Thebes, killed his friend Cleitus in a drunken quarrel, and died at 32, leaving an empire his generals tore apart.',
+    asks: 'What would make this glorious?',
+    work: 'His deeds, recorded by Arrian and Plutarch',
+    tags: ['Glory', 'Empire', 'Blending peoples'],
+    sprite: { dress: 'robe', coat: '#8a2a3a', hair: '#c89a50', beard: false },
+  },
+  epicurus: {
+    name: 'Epicurus',
+    short: 'Epicurus',
+    years: '341–270 BC',
+    place: 'Athens',
+    title: 'The Gardener',
+    color: '#9ac888',
+    idea:
+      'Epicurus taught in a garden outside Athens, open to women and slaves as well as citizens. ' +
+      'He held that the goal of life is pleasure, but by pleasure he meant freedom from pain and fear: simple food, good friends and a calm mind, not luxury. Death is nothing to us, he argued, since when it comes we are no longer there. ' +
+      'Critics charged that his advice to "live unnoticed" and stay out of politics leaves public life to the worst, and his name came to stand for the very indulgence he warned against.',
+    asks: 'Will this bring a calm and painless life?',
+    work: 'Letter to Menoeceus and the Principal Doctrines',
+    tags: ['Pleasure', 'Friendship', 'Calm'],
+    sprite: { dress: 'robe', coat: '#c8bca0', hair: '#5a4a3a', beard: true },
+  },
+  putin: {
+    name: 'Vladimir Putin',
+    short: 'Putin',
+    years: 'born 1952',
+    place: 'Russia',
+    title: 'The Strongman',
+    color: '#a0b0d0',
+    idea:
+      'Putin was a KGB officer in East Germany when the Berlin Wall fell. He became Russia\'s president in 2000 and has led it ever since, as president or prime minister, restoring order and state power after the chaos of the 1990s. ' +
+      'He calls the collapse of the Soviet Union a great catastrophe and casts Russia as a great power resisting Western dominance. ' +
+      'His critics have been jailed, exiled or killed, elections under him are not free, and in 2022 he launched a full-scale invasion of Ukraine. The International Criminal Court has issued a warrant for his arrest.',
+    asks: 'Does this make the state strong and respected?',
+    work: 'His speeches, including Munich (2007), and essays',
+    tags: ['Strong state', 'Great power', 'Sovereignty'],
+    sprite: { dress: 'coat', coat: '#262a34', hair: '#b8a890', beard: false },
+  },
+  gorbachev: {
+    name: 'Mikhail Gorbachev',
+    short: 'Gorbachev',
+    years: '1931–2022',
+    place: 'Soviet Union',
+    title: 'The Reformer',
+    color: '#e0907a',
+    idea:
+      'Gorbachev, the son of peasants, became the Soviet leader in 1985 and tried to save its failing system by opening it up: glasnost (openness) and perestroika (rebuilding). ' +
+      'He signed the first treaty to destroy a whole class of nuclear weapons, and when Eastern Europe rose up in 1989 he refused to send in the tanks. He won the Nobel Peace Prize in 1990. ' +
+      'At home his reforms brought shortages and chaos, Soviet troops still killed protesters in Tbilisi, Baku and Vilnius, and the union he meant to save fell apart in 1991. Many Russians blame him for it.',
+    asks: 'Can we solve this by talking openly?',
+    work: 'Perestroika (1987) and his speeches',
+    tags: ['Openness', 'Reform', 'Peace'],
+    sprite: { dress: 'coat', coat: '#3a3e48', hair: '#e0c8b0', beard: false },
+  },
+  kissinger: {
+    name: 'Henry Kissinger',
+    short: 'Kissinger',
+    years: '1923–2023',
+    place: 'United States',
+    title: 'The Diplomat',
+    color: '#b8a888',
+    idea:
+      'Kissinger fled Nazi Germany as a boy, became a Harvard professor, and served as national security adviser and secretary of state under Presidents Nixon and Ford. ' +
+      'He believed peace comes from a balance of power, not moral crusades, and practiced it: a secret trip that opened relations with China, arms deals with the Soviets, and shuttle diplomacy after the 1973 Arab–Israeli war. He shared the 1973 Nobel Peace Prize. ' +
+      'Critics hold him responsible for the secret bombing of Cambodia, support for the coup in Chile, and backing Pakistan during its mass killings in Bangladesh.',
+    asks: 'Does this keep the balance of power stable?',
+    work: 'Diplomacy (1994) and World Order (2014)',
+    tags: ['Balance of power', 'Realism', 'Diplomacy'],
+    sprite: { dress: 'coat', coat: '#2e323c', hair: '#6a645e', beard: false },
+  },
+  napoleon: {
+    name: 'Napoleon Bonaparte',
+    short: 'Napoleon',
+    years: '1769–1821',
+    place: 'France',
+    title: 'The Emperor',
+    color: '#8a9ae8',
+    idea:
+      'A Corsican artillery officer, Napoleon rose through the French Revolution, seized power in a coup in 1799 and crowned himself emperor in 1804. ' +
+      'He kept some of the Revolution\'s gains, like equality before the law and careers open to talent, writing them into a civil code still used across much of the world, and conquered most of Europe. ' +
+      'He also restored slavery in the French colonies, censored the press, made wives legally subject to their husbands, and his wars killed millions before his defeat at Waterloo and exile.',
+    asks: 'Will this work, and will it make the nation great?',
+    work: 'The Napoleonic Code (1804) and his letters',
+    tags: ['Order', 'Merit', 'Glory'],
+    sprite: { dress: 'coat', coat: '#2a3470', hair: '#3a2a22', beard: false },
+  },
+  franklin: {
+    name: 'Benjamin Franklin',
+    short: 'Franklin',
+    years: '1706–1790',
+    place: 'American colonies',
+    title: 'The Tinkerer',
+    color: '#d8a878',
+    idea:
+      'Franklin left school at ten, ran away from his apprenticeship, and became a printer, scientist, inventor, diplomat and the most famous American of his age. ' +
+      'He showed that lightning is electricity, invented the lightning rod and bifocals, founded a library, a fire company and a college, and helped write both the Declaration of Independence and the Constitution. ' +
+      'He owned enslaved people for decades before becoming an abolitionist late in life, and was a distant husband and father, spending years in Europe while his wife ran things at home.',
+    asks: 'What is useful, and what does it cost?',
+    work: 'Poor Richard\'s Almanack (1732–58) and his Autobiography',
+    tags: ['Usefulness', 'Thrift', 'Self-improvement'],
+    sprite: { dress: 'coat', coat: '#6a4a3a', hair: '#d8d0c4', beard: false },
+  },
+  nietzsche: {
+    name: 'Friedrich Nietzsche',
+    short: 'Nietzsche',
+    years: '1844–1900',
+    place: 'Germany and Switzerland',
+    title: 'The Hammer',
+    color: '#c890c0',
+    idea:
+      'Nietzsche became a professor of classics at 24, then left the university, often ill and half-blind, to write as a wanderer in Swiss and Italian boarding houses. ' +
+      'He announced that "God is dead": with faith fading, Europe\'s morality of humility and pity had lost its foundation, and new values had to be created. He prized strength, creativity and excellence, and scorned the herd. ' +
+      'He mocked German nationalism and antisemitism, yet wrote harshly of the weak and sick, and after he collapsed into madness at 44 his sister twisted his work to serve the Nazis.',
+    asks: 'Does this make people greater, or smaller?',
+    work: 'Thus Spoke Zarathustra (1883–85) and Beyond Good and Evil (1886)',
+    tags: ['New values', 'Greatness', 'Against pity'],
+    sprite: { dress: 'coat', coat: '#2e2a2e', hair: '#5a4030', beard: false },
+  },
+  marx: {
+    name: 'Karl Marx',
+    short: 'Marx',
+    years: '1818–1883',
+    place: 'Germany and England',
+    title: 'The Revolutionary',
+    color: '#e07070',
+    idea:
+      'Marx was a German journalist expelled from three countries who spent most of his life in London, writing in the British Museum while his family lived in poverty. ' +
+      'He argued that history is a story of class struggle, and that capitalism, for all the wealth it creates, exploits workers and will be overthrown, giving way to a society where the means of production are owned in common. ' +
+      'His ideas inspired workers\' movements worldwide, but also regimes in his name that killed millions, and the revolutions he predicted in the richest countries never came.',
+    asks: 'Who owns, who works, and who benefits?',
+    work: 'The Communist Manifesto (1848) and Capital (1867)',
+    tags: ['Class struggle', 'Common ownership', 'Revolution'],
+    sprite: { dress: 'coat', coat: '#2a2a2e', hair: '#5a5250', beard: true },
+  },
+  tolstoy: {
+    name: 'Leo Tolstoy',
+    short: 'Tolstoy',
+    years: '1828–1910',
+    place: 'Russia',
+    title: 'The Pilgrim',
+    color: '#a8c098',
+    idea:
+      'Tolstoy was a count and a war veteran who wrote War and Peace and Anna Karenina, then, around 50, fell into despair and rebuilt his life around the Sermon on the Mount. ' +
+      'He preached nonviolence, gave up meat, alcohol and the copyrights to his later works, and dressed and worked like a peasant. His letters inspired the young Gandhi. ' +
+      'The Orthodox Church excommunicated him, and his wife, left to run the estate and raise their many children, found his ideals easier to preach than to live with.',
+    asks: 'What would love require here?',
+    work: 'The Kingdom of God Is Within You (1894) and What Then Must We Do? (1886)',
+    tags: ['Nonviolence', 'Simplicity', 'Conscience'],
+    sprite: { dress: 'robe', coat: '#c8c0b0', hair: '#d8d4cc', beard: true },
+  },
+  thunberg: {
+    name: 'Greta Thunberg',
+    short: 'Thunberg',
+    years: 'born 2003',
+    place: 'Sweden',
+    title: 'The Striker',
+    color: '#78c0e0',
+    idea:
+      'At 15, Thunberg sat alone outside the Swedish parliament with a sign reading "School strike for climate." Within a year, millions of students in more than a hundred countries had joined her Fridays for Future strikes. ' +
+      'She argues that leaders treat climate change as a distant problem when it is an emergency, and that rich countries, which caused most of the warming, must cut emissions fastest. She refuses to fly and has been detained at protests. ' +
+      'Critics call her demands unrealistic and her tone alarmist, and her later activism on other causes has divided even some former supporters.',
+    asks: 'Does this match what the science says we must do?',
+    work: 'No One Is Too Small to Make a Difference (2019) and The Climate Book (2022)',
+    tags: ['Climate', 'Activism', 'Urgency'],
+    sprite: { dress: 'coat', coat: '#3a5a7a', hair: '#8a5a38', beard: false },
+  },
+  borlaug: {
+    name: 'Norman Borlaug',
+    short: 'Borlaug',
+    years: '1914–2009',
+    place: 'United States and Mexico',
+    title: 'The Breeder',
+    color: '#d8c060',
+    idea:
+      'Borlaug grew up on an Iowa farm during the Depression and spent decades in Mexican fields breeding short, sturdy, disease-resistant wheat. ' +
+      'In the 1960s his seeds, with fertilizer and irrigation, sharply raised harvests in India and Pakistan just as famine loomed. This "Green Revolution" is credited with saving hundreds of millions of lives, and he won the Nobel Peace Prize in 1970. ' +
+      'Critics note that the new farming relied on heavy use of chemicals and water, favored richer farmers, and damaged soils and rivers.',
+    asks: 'Will this feed people?',
+    work: 'Nobel lecture, "The Green Revolution, Peace, and Humanity" (1970)',
+    tags: ['Hunger', 'Science', 'Farming'],
+    sprite: { dress: 'coat', coat: '#6a7a8a', hair: '#9a9088', beard: false },
+  },
+  malthus: {
+    name: 'Thomas Malthus',
+    short: 'Malthus',
+    years: '1766–1834',
+    place: 'England',
+    title: 'The Pessimist',
+    color: '#a0a0c8',
+    idea:
+      'Malthus was an English clergyman and the first professor of political economy. In 1798 he argued that population, left unchecked, grows faster than the food supply, so that misery and famine keep the poor at the edge of hunger. ' +
+      'He urged later marriage and smaller families, and opposed relief for the poor, arguing that it encouraged larger families without producing more food. ' +
+      'Farming improved far faster than he predicted, and his ideas were later used to justify withholding aid, including during the Irish famine.',
+    asks: 'Will this grow the food, or just the mouths?',
+    work: 'An Essay on the Principle of Population (1798)',
+    tags: ['Population', 'Scarcity', 'Restraint'],
+    sprite: { dress: 'coat', coat: '#2a2a30', hair: '#c8b8a0', beard: false },
+  },
+  einstein: {
+    name: 'Albert Einstein',
+    short: 'Einstein',
+    years: '1879–1955',
+    place: 'Germany and United States',
+    title: 'The Physicist',
+    color: '#d0d0e0',
+    idea:
+      'Einstein was a clerk in a Swiss patent office when, in 1905, he published papers that changed physics, including special relativity and E=mc². He won the Nobel Prize in 1921. ' +
+      'A Jew who left Nazi Germany, he spoke out all his life for pacifism, world government, socialism and civil rights. In 1939 he warned President Roosevelt that Germany might build an atomic bomb, a letter he later called the one great mistake of his life. ' +
+      'He was often a neglectful husband and father, and he resisted the randomness of quantum theory for the rest of his career.',
+    asks: 'What does imagination suggest?',
+    work: 'His essays, collected in Ideas and Opinions (1954)',
+    tags: ['Imagination', 'Peace', 'Free thought'],
+    sprite: { dress: 'coat', coat: '#6a6458', hair: '#e8e4e0', beard: false },
+  },
+  curie: {
+    name: 'Marie Curie',
+    short: 'Curie',
+    years: '1867–1934',
+    place: 'Poland and France',
+    title: 'The Pioneer',
+    color: '#88d0b0',
+    idea:
+      'Marie Skłodowska grew up in Russian-ruled Poland, where women could not attend university, so she studied at a secret "flying university" and then moved to Paris. ' +
+      'With her husband Pierre she discovered polonium and radium, and she became the first person to win two Nobel Prizes. In the First World War she built mobile X-ray units and drove them to the front herself. ' +
+      'She badly underestimated the dangers of radiation, carrying radium in her pockets, and died of its effects; her discoveries also set off a craze for radium tonics and cosmetics.',
+    asks: 'What does the evidence show?',
+    work: 'Her lectures and her memoir Pierre Curie (1923)',
+    tags: ['Science', 'Persistence', 'Service'],
+    sprite: { dress: 'coat', coat: '#24222a', hair: '#8a7a6a', beard: false },
+  },
 };
 
 const DAYS = [
@@ -2070,6 +2358,762 @@ const DAYS = [
               'Plato would let no writer show their work to the public until official guardians of the laws had approved it. ' +
               'What citizens read and hear shapes their souls, he believed, so the city cannot leave it to chance.',
             source: 'Laws, Book VII (801c–d); Republic, Books II–III',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'eisenhower', seat: 'left' },
+      { id: 'obama', seat: 'back' },
+      { id: 'smith', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Arms Budget',
+        prompt:
+          'The world is calmer than it has been in years, but your generals want to keep building huge, costly new weapons. Defense already takes a large share of the budget. What should the country do?',
+        options: [
+          { k: 'A', text: 'Keep defense strong anyway: a nation\'s safety matters more than its wealth' },
+          { k: 'B', text: 'Cut back, and guard against arms makers and generals gaining too much sway over government' },
+          { k: 'C', text: 'Keep a smaller, smarter force: fewer big armies, more drones, special forces and cyber defense' },
+        ],
+        rulings: {
+          eisenhower: {
+            answer: 'B',
+            why:
+              '"Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed," Eisenhower said early in his presidency, and he cut the army after Korea. ' +
+              'Leaving office, the old general warned the nation to guard against "unwarranted influence" by the "military-industrial complex."',
+            source: '"The Chance for Peace," April 16, 1953; Farewell Address, Jan. 17, 1961',
+          },
+          obama: {
+            answer: 'C',
+            why:
+              'Obama\'s 2012 defense strategy called for a "leaner" military: smaller ground forces, no more long occupations, and more money for drones, special forces and cyber operations. ' +
+              '"The tide of war is receding," he said, and the country could keep its edge with a smaller, more agile force.',
+            source: 'Remarks on the Defense Strategic Review, Jan. 5, 2012',
+          },
+          smith: {
+            answer: 'A',
+            why:
+              'Smith called defense the first duty of government, and he accepted even costly limits on trade for its sake: "defence... is of much more importance than opulence." ' +
+              'A rich nation, he warned, is a tempting target for its poorer neighbors, and only a well-trained standing army can keep it safe.',
+            source: 'The Wealth of Nations (1776), Book IV, ch. 2; Book V, ch. 1',
+          },
+        },
+      },
+      {
+        title: 'The Old Enemy',
+        prompt:
+          'For sixty years your country has cut off trade and travel with a small hostile neighbor, hoping to force its government to change. That government is still there. What should your country do?',
+        options: [
+          { k: 'A', text: 'Restore ties and ease the limits step by step, while still pressing on human rights' },
+          { k: 'B', text: 'Lift the ban completely: free trade makes both peoples richer, whoever rules them' },
+          { k: 'C', text: 'Keep up the pressure: no trade and no ties until the government changes' },
+        ],
+        rulings: {
+          eisenhower: {
+            answer: 'C',
+            why:
+              'When Cuba\'s new revolutionary government seized American property and moved closer to the Soviet Union, Eisenhower banned most exports to the island and then broke off diplomatic relations. ' +
+              'His administration also began planning the invasion that later failed at the Bay of Pigs.',
+            source: 'Export ban of Oct. 19, 1960; Statement on ending relations with Cuba, Jan. 3, 1961',
+          },
+          obama: {
+            answer: 'A',
+            why:
+              'After more than fifty years of isolating Cuba, Obama restored diplomatic relations, eased limits on travel and trade, and visited Havana. ' +
+              '"We will end an outdated approach that, for decades, has failed to advance our interests," he said, while promising to keep speaking up for human rights. Only Congress could lift the embargo itself.',
+            source: 'Statement on Cuba Policy Changes, Dec. 17, 2014',
+          },
+          smith: {
+            answer: 'B',
+            why:
+              'Smith attacked the habit of treating a neighbor\'s prosperity as a threat. Nations, he wrote, "have been taught that their interest consisted in beggaring all their neighbours," when in truth trade with a rich neighbor makes both richer. ' +
+              'Trade restrictions, he argued, mostly serve the merchants who profit from them.',
+            source: 'The Wealth of Nations (1776), Book IV, ch. 3',
+          },
+        },
+      },
+      {
+        title: 'The Highways',
+        prompt:
+          'Your country\'s roads and bridges are crumbling, slowing trade and costing lives. Rebuilding them will take enormous sums. How should it be done?',
+        options: [
+          { k: 'A', text: 'Let those who use each road or bridge pay for it through tolls, so nothing is built that isn\'t needed' },
+          { k: 'B', text: 'A national building bank: public money draws in private investors, and projects are chosen on merit, not politics' },
+          { k: 'C', text: 'One great national network, planned by the central government and paid for by a fuel tax' },
+        ],
+        rulings: {
+          eisenhower: {
+            answer: 'C',
+            why:
+              'As a young officer in 1919, Eisenhower spent two months crossing the country in an army truck convoy on terrible roads; in Germany he later saw the autobahns. ' +
+              'As president he championed the Interstate Highway System, 41,000 miles of national road planned in Washington and paid for by a federal gas tax.',
+            source: 'Federal-Aid Highway Act of 1956; At Ease: Stories I Tell to Friends (1967)',
+          },
+          obama: {
+            answer: 'B',
+            why:
+              'Obama proposed a National Infrastructure Bank that would use public money to attract private investment, choosing projects by how badly they were needed and how much good they would do for the economy, free of earmarks and politics. ' +
+              'Congress never created it.',
+            source: 'Address to a Joint Session of Congress, Sept. 8, 2011',
+          },
+          smith: {
+            answer: 'A',
+            why:
+              'Smith thought roads, bridges and canals should be paid for by tolls on those who use them. The cost then falls on those who benefit, in proportion to their use, ' +
+              'and no one can build a magnificent highway through empty country just because it leads to some official\'s country house.',
+            source: 'The Wealth of Nations (1776), Book V, ch. 1, part 3',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'alexander', seat: 'left' },
+      { id: 'diogenes', seat: 'back' },
+      { id: 'epicurus', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Empire',
+        prompt:
+          'Your city has the strongest army in the region. It could conquer the quarreling cities around it and unite them all under one rule. What should it do?',
+        options: [
+          { k: 'A', text: 'Forget cities altogether: a wise person is a citizen of the whole world and needs no empire' },
+          { k: 'B', text: 'Stay home. Power makes enemies; true safety comes from a quiet life among friends' },
+          { k: 'C', text: 'Conquer them, then blend the peoples into one: shared offices, shared armies, mixed marriages' },
+        ],
+        rulings: {
+          alexander: {
+            answer: 'C',
+            why:
+              'Alexander did not just conquer Persia; he tried to merge it with Greece. At Susa he and some 80 of his officers married Persian noblewomen in a single ceremony, he trained 30,000 Persian youths to fight in his army, ' +
+              'and at a feast at Opis he prayed for harmony and a partnership in rule between Macedonians and Persians.',
+            source: 'Arrian, The Campaigns of Alexander, Book 7, ch. 4, 6 and 11',
+          },
+          diogenes: {
+            answer: 'A',
+            why:
+              'Asked where he came from, Diogenes answered, "I am a citizen of the world." He mocked the pride of cities and kings alike: when Alexander himself stood over him and offered him anything he wished, ' +
+              'Diogenes asked him to stand out of his sunlight.',
+            source: 'Diogenes Laërtius, Lives, Book VI, 63; Plutarch, Life of Alexander, 14',
+          },
+          epicurus: {
+            answer: 'B',
+            why:
+              'Epicurus taught that the wise avoid politics and power, which bring envy, enemies and fear. ' +
+              'Some safety from other people can be won by power, he granted, but the surest safety comes from a quiet life, withdrawn from the crowd, among friends.',
+            source: 'Principal Doctrines 7 and 14',
+          },
+        },
+      },
+      {
+        title: 'The Silver Mine',
+        prompt:
+          'A rich vein of silver is found beneath your city. Soon every family could be wealthy. What should the city do with its fortune?',
+        options: [
+          { k: 'A', text: 'Ignore it. Wealth is a chain: the fewer things you need, the freer you are' },
+          { k: 'B', text: 'Spend it boldly on great deeds and generous gifts, keeping only your hopes' },
+          { k: 'C', text: 'Enjoy simple comforts with friends, but don\'t chase more: wealth beyond natural needs adds no pleasure' },
+        ],
+        rulings: {
+          alexander: {
+            answer: 'B',
+            why:
+              'Setting out to conquer Asia, Alexander gave away nearly all the royal lands and revenues to his companions. ' +
+              'When one of them asked what he was keeping for himself, he answered, "My hopes."',
+            source: 'Plutarch, Life of Alexander, 15',
+          },
+          diogenes: {
+            answer: 'A',
+            why:
+              'Diogenes owned a cloak, a staff and a bag. When he saw a child drinking from cupped hands, he threw away his cup, saying a child had beaten him in plain living. ' +
+              'It is godlike, he said, to need nothing, and nearly godlike to need very little.',
+            source: 'Diogenes Laërtius, Lives, Book VI, 37 and 105',
+          },
+          epicurus: {
+            answer: 'C',
+            why:
+              'Epicurus called pleasure the goal of life, yet he lived on bread and water, with a little pot of cheese for a feast. Natural desires are easy to satisfy, he argued, while the desire for riches has no limit: ' +
+              '"If you wish to make Pythocles rich, do not add to his money, but subtract from his desires."',
+            source: 'Letter to Menoeceus; Fragment 135 (Usener)',
+          },
+        },
+      },
+      {
+        title: 'The Memorial',
+        prompt:
+          'A beloved leader has died. The city wants to spend a fortune on the grandest tomb and funeral the world has ever seen. What should it do?',
+        options: [
+          { k: 'A', text: 'Skip the grand tomb. Remember the dead with a simple meal among friends each year' },
+          { k: 'B', text: 'Build it. Great love deserves a great monument, whatever it costs' },
+          { k: 'C', text: 'Spend nothing. Leave the body outside the walls; the dead feel nothing' },
+        ],
+        rulings: {
+          alexander: {
+            answer: 'B',
+            why:
+              'When his closest friend Hephaestion died, Alexander was wild with grief. He ordered a funeral pyre in Babylon said to have cost more than 10,000 talents, a staggering fortune, ' +
+              'and asked an oracle whether Hephaestion could be worshipped as a hero.',
+            source: 'Arrian, The Campaigns of Alexander, Book 7, ch. 14; Diodorus Siculus, Book 17, ch. 115',
+          },
+          diogenes: {
+            answer: 'C',
+            why:
+              'Asked how he wished to be buried, Diogenes said to throw his body outside the walls for the animals. ' +
+              'When friends objected, he asked what harm the beasts could do him if he could feel nothing.',
+            source: 'Cicero, Tusculan Disputations 1.104; Diogenes Laërtius, Lives, Book VI, 79',
+          },
+          epicurus: {
+            answer: 'A',
+            why:
+              '"Death is nothing to us," Epicurus wrote, since where death is, we are not. ' +
+              'In his will he asked for no monument, only that his friends gather each year on his birthday, and on the twentieth of every month, to remember him and their life together.',
+            source: 'Letter to Menoeceus; his will, in Diogenes Laërtius, Lives, Book X, 18',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'kissinger', seat: 'left' },
+      { id: 'putin', seat: 'back' },
+      { id: 'gorbachev', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Arms Race',
+        prompt:
+          'Two rival great powers are locked in an arms race, each building more weapons because it fears the other. You lead one of them. What should you do?',
+        options: [
+          { k: 'A', text: 'Make bold cuts and propose scrapping whole classes of weapons, to break the cycle of fear' },
+          { k: 'B', text: 'Negotiate with every rival at once, so they compete to deal with you and the balance holds' },
+          { k: 'C', text: 'Build new weapons no one else has, and make your rivals treat you as an equal' },
+        ],
+        rulings: {
+          kissinger: {
+            answer: 'B',
+            why:
+              'Kissinger\'s secret trip to Beijing in 1971 opened ties with China just as he was negotiating arms limits with the Soviet Union. ' +
+              'With each communist giant worried about the other\'s dealings with Washington, the U.S. could bargain with both: the key, he believed, to a stable balance.',
+            source: 'White House Years (1979); the SALT I agreements, 1972',
+          },
+          putin: {
+            answer: 'C',
+            why:
+              'In a 2018 speech Putin unveiled new nuclear weapons, including a cruise missile he said had unlimited range and hypersonic missiles no defense could stop. ' +
+              'No one had wanted to listen to Russia, he told the West: "So listen now."',
+            source: 'Address to the Federal Assembly, March 1, 2018',
+          },
+          gorbachev: {
+            answer: 'A',
+            why:
+              'In 1986 Gorbachev proposed abolishing all nuclear weapons by the year 2000. The next year he signed the INF Treaty, which destroyed an entire class of missiles, ' +
+              'and in 1988 he announced at the United Nations that he would cut the Soviet army by half a million men without waiting for the West to match it.',
+            source: 'Statement of Jan. 15, 1986; Address to the UN General Assembly, Dec. 7, 1988',
+          },
+        },
+      },
+      {
+        title: 'The Neighbors',
+        prompt:
+          'Countries along your border, which your country once ruled, now want to join a rival military alliance. What should you do?',
+        options: [
+          { k: 'A', text: 'Stop it, by force if necessary: their joining is a direct threat to your security' },
+          { k: 'B', text: 'Push for a neutral middle: let them be free and prosperous, but in no alliance, a bridge rather than an outpost' },
+          { k: 'C', text: 'Let them choose freely; every nation has the right to its own path' },
+        ],
+        rulings: {
+          kissinger: {
+            answer: 'B',
+            why:
+              'In 2014 Kissinger argued that Ukraine should not join NATO. It should be free to choose its government and trade with Europe, but serve as "a bridge" between Russia and the West, neutral like Finland, rather than "either side\'s outpost against the other." ' +
+              'After Russia\'s full invasion in 2022, he changed his mind and said Ukraine\'s membership had become the right outcome.',
+            source: '"How the Ukraine crisis ends," Washington Post, March 5, 2014',
+          },
+          putin: {
+            answer: 'A',
+            why:
+              'Putin has long called NATO\'s eastward expansion a threat to Russia itself. When he launched the full-scale invasion of Ukraine in 2022, ' +
+              'he named NATO\'s advance toward Russia\'s borders as a central reason, alongside his claim that Russians and Ukrainians are "one people."',
+            source: 'Address of Feb. 24, 2022; "On the Historical Unity of Russians and Ukrainians," July 12, 2021',
+          },
+          gorbachev: {
+            answer: 'C',
+            why:
+              'In 1988 Gorbachev told the United Nations that "freedom of choice is a universal principle" that should allow no exceptions. ' +
+              'The next year, as one Eastern European country after another threw off communist rule, he refused to send in Soviet troops.',
+            source: 'Address to the UN General Assembly, Dec. 7, 1988',
+          },
+        },
+      },
+      {
+        title: 'The Uprising',
+        prompt:
+          'A friendly government abroad faces a huge popular uprising. Its ruler is brutal, but he has been your loyal ally for years. What should you do?',
+        options: [
+          { k: 'A', text: 'Stand by him quietly: abandon an ally in a crisis, and no other ally will trust you again' },
+          { k: 'B', text: 'Stand aside. Let his own people decide his fate, even if he falls' },
+          { k: 'C', text: 'Send your own forces to keep him in power: governments must not be overthrown by the street' },
+        ],
+        rulings: {
+          kissinger: {
+            answer: 'A',
+            why:
+              'In 1971, when Pakistan\'s military ruler launched mass killings to crush an uprising in what became Bangladesh, Kissinger and Nixon kept backing him, overriding their own diplomats\' protests. ' +
+              'Pakistan was their secret channel to China, and Kissinger argued that allies abandoned in a crisis stop trusting you.',
+            source: 'White House Years (1979); the "Blood Telegram," April 6, 1971',
+          },
+          putin: {
+            answer: 'C',
+            why:
+              'When Syria\'s ruler Bashar al-Assad was losing a long civil war, Putin sent Russian warplanes in 2015 to save him, telling the UN it was "an enormous mistake" to refuse to cooperate with Syria\'s government. ' +
+              'In 2022 he also sent troops to help Kazakhstan\'s government put down unrest.',
+            source: 'Address to the UN General Assembly, Sept. 28, 2015',
+          },
+          gorbachev: {
+            answer: 'B',
+            why:
+              'In October 1989, as crowds filled the streets of East Germany, Gorbachev visited its hard-line leader and warned, in words that became famous, that life punishes those who come too late. ' +
+              'He kept Soviet troops in their barracks; within weeks the Berlin Wall fell.',
+            source: 'Visit to East Berlin, Oct. 6–7, 1989',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'franklin', seat: 'left' },
+      { id: 'napoleon', seat: 'back' },
+      { id: 'rousseau', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Assembly',
+        prompt:
+          'Your new republic must decide how its laws will be made. What is the best way?',
+        options: [
+          { k: 'A', text: 'The citizens must vote on the laws themselves; a people that hands lawmaking to representatives is no longer free' },
+          { k: 'B', text: 'A strong leader and his experts draft the laws, and the people approve the big changes by national vote' },
+          { k: 'C', text: 'One elected assembly of ordinary citizens, with no second chamber for the rich and well-born' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'C',
+            why:
+              'Franklin championed Pennsylvania\'s single-chamber legislature and opposed an upper house to protect the property of the rich. ' +
+              'Two chambers pulling against each other, he wrote, are like a snake with two heads that meets a twig: one head goes left, the other right, and before they settle it the snake dies of thirst.',
+            source: 'Queries and Remarks respecting Alterations in the Constitution of Pennsylvania (1789)',
+          },
+          napoleon: {
+            answer: 'B',
+            why:
+              'Under the constitution written after Napoleon\'s coup, laws were drafted by a Council of State of experts he appointed, while the elected bodies had little power. ' +
+              'He put each big change, from his rule as First Consul to his crowning as emperor, to a national vote, and won each by huge margins in votes that were not secret.',
+            source: 'Constitution of the Year VIII (1799); the plebiscites of 1800, 1802 and 1804',
+          },
+          rousseau: {
+            answer: 'A',
+            why:
+              'Sovereignty belongs to all the citizens together, Rousseau argued, and cannot be handed to anyone. "The moment a people gives itself representatives, it is no longer free." ' +
+              'The English think they are free, he scoffed, but they are free only while electing members of Parliament.',
+            source: 'The Social Contract (1762), Book III, ch. 15',
+          },
+        },
+      },
+      {
+        title: 'The Church',
+        prompt:
+          'Your new republic must decide how it will treat religion. Most people belong to one old church, and many others to smaller ones. What should the government do?',
+        options: [
+          { k: 'A', text: 'Stay out of it. A good religion supports itself; if it needs the government\'s help, that is a bad sign' },
+          { k: 'B', text: 'Set a simple civic creed every citizen must accept, and banish anyone who will not' },
+          { k: 'C', text: 'Make a deal with the main church: the state pays the clergy and approves the bishops, and the church supports the state' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'A',
+            why:
+              '"When a Religion is good, I conceive that it will support itself," Franklin wrote; when it must call on the government for help, "it is a sign, I apprehend, of its being a bad one." ' +
+              'He gave money to the building funds of many Philadelphia congregations of different faiths.',
+            source: 'Letter to Richard Price, Oct. 9, 1780',
+          },
+          napoleon: {
+            answer: 'C',
+            why:
+              'After a decade in which the Revolution had persecuted the church, Napoleon signed a Concordat with the Pope. The state would pay the clergy and name the bishops, and priests would swear loyalty to the government. ' +
+              'Religion, he believed, was essential to social order.',
+            source: 'Concordat of 1801',
+          },
+          rousseau: {
+            answer: 'B',
+            why:
+              'Rousseau proposed a "civil religion" with a few simple articles: God exists, the good will be rewarded and the wicked punished, and the social contract and the laws are sacred. ' +
+              'Other faiths should be tolerated if they tolerate others, but anyone who rejected the civic creed could be banished, and anyone who professed it and then acted against it could be put to death.',
+            source: 'The Social Contract (1762), Book IV, ch. 8',
+          },
+        },
+      },
+      {
+        title: 'The Luxuries',
+        prompt:
+          'Your country is getting richer. Fine clothes, theaters and imported luxuries are spreading, and some say they are corrupting the people. What should the government do?',
+        options: [
+          { k: 'A', text: 'Use it: hold splendid ceremonies and order fine goods from home workshops to build the nation\'s industries' },
+          { k: 'B', text: 'Leave it alone: the hope of one day enjoying luxuries makes people work harder' },
+          { k: 'C', text: 'Discourage it: luxury breeds vanity and inequality. Replace the theaters with open-air festivals for all' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'B',
+            why:
+              'Franklin preached thrift, but he did not want luxury banned. "Is not the hope of one day being able to purchase and enjoy luxuries a great spur to labour and industry?" he asked. ' +
+              'A country can afford some luxury, he argued, as long as most of its people produce more than they consume.',
+            source: 'Letter to Benjamin Vaughan, July 26, 1784',
+          },
+          napoleon: {
+            answer: 'A',
+            why:
+              'Napoleon revived a lavish court and ordered huge quantities of silk for his palaces from the struggling workshops of Lyon, ' +
+              'deliberately using imperial spending to rebuild France\'s luxury industries after the Revolution.',
+            source: 'Imperial furnishing orders to the silk works of Lyon, from 1802',
+          },
+          rousseau: {
+            answer: 'C',
+            why:
+              'Rousseau argued that the arts and luxuries of rich societies breed vanity, idleness and inequality. When a theater was proposed for his native Geneva, he objected, ' +
+              'urging instead open-air public festivals where the people themselves are the show.',
+            source: 'Letter to d\'Alembert on the Theatre (1758)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'marx', seat: 'left' },
+      { id: 'nietzsche', seat: 'back' },
+      { id: 'tolstoy', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Fortune',
+        prompt:
+          'A billionaire has decided to give away her whole fortune and asks for advice. What should she do with it?',
+        options: [
+          { k: 'A', text: 'Charity won\'t end poverty. Back the movement to change who owns the factories and the land' },
+          { k: 'B', text: 'Give it to those in need, then live simply and work with your own hands' },
+          { k: 'C', text: 'Back the rare, exceptional few, the artists and thinkers who lift humanity higher' },
+        ],
+        rulings: {
+          marx: {
+            answer: 'A',
+            why:
+              'Marx mocked the "philanthropists" and "organisers of charity" who wanted to relieve poverty without changing who owns the means of production. ' +
+              'At best, he wrote, their reforms make capitalism a little cheaper and simpler to run.',
+            source: 'The Communist Manifesto (1848), Part III',
+          },
+          nietzsche: {
+            answer: 'C',
+            why:
+              '"Mankind must work continually at the production of individual great human beings — this and nothing else is its task," Nietzsche wrote. ' +
+              'A life is best spent for the good of the rarest and most valuable specimens, not the average.',
+            source: 'Schopenhauer as Educator (1874), section 6',
+          },
+          tolstoy: {
+            answer: 'B',
+            why:
+              'Tolstoy visited the slums of Moscow and concluded that giving money was not enough, since the rich live off the labor of the poor. ' +
+              '"I sit on a man\'s back, choking him and making him carry me, and yet assure myself and others that I am very sorry for him" — and will do anything for him except get off his back.',
+            source: 'What Then Must We Do? (1886)',
+          },
+        },
+      },
+      {
+        title: 'The Lessons',
+        prompt:
+          'Your country is writing a new course on morals for every school. What should it teach children above all?',
+        options: [
+          { k: 'A', text: 'Be proud and strong: create your own values instead of following the herd' },
+          { k: 'B', text: 'Question where morals come from: the ruling ideas of every age serve the ruling class' },
+          { k: 'C', text: 'Love your enemies, never repay evil with violence, and live simply' },
+        ],
+        rulings: {
+          marx: {
+            answer: 'B',
+            why:
+              '"The ideas of the ruling class are in every epoch the ruling ideas," Marx wrote. Morality, religion and law are not timeless truths: ' +
+              'they reflect the interests of whoever owns the means of production, and the first step is to see whose interests they serve.',
+            source: 'The German Ideology (1846)',
+          },
+          nietzsche: {
+            answer: 'A',
+            why:
+              'Nietzsche argued that the morality of humility and pity grew out of the resentment of the weak toward the strong. ' +
+              'He urged people to create their own values instead: "What does your conscience say? You shall become the person you are."',
+            source: 'On the Genealogy of Morals (1887); The Gay Science (1882), section 270',
+          },
+          tolstoy: {
+            answer: 'C',
+            why:
+              'Tolstoy read the Sermon on the Mount as plain commands: do not be angry, swear no oaths, love your enemies, and do not resist evil with force. ' +
+              'He believed anyone could live by them, and he opened a school for peasant children on his own estate.',
+            source: 'The Kingdom of God Is Within You (1894)',
+          },
+        },
+      },
+      {
+        title: 'The Wages',
+        prompt:
+          'A reform movement wants every worker paid exactly the same, whatever the job. What should the country do?',
+        options: [
+          { k: 'A', text: 'Money isn\'t the real problem: the rich must stop living off others\' work and do their own' },
+          { k: 'B', text: 'Reject it. People are not equal, and a society that pretends they are drags everyone down' },
+          { k: 'C', text: 'Go further: once there is plenty, take from each according to ability and give to each according to need' },
+        ],
+        rulings: {
+          marx: {
+            answer: 'C',
+            why:
+              'Marx thought equal pay was still a "bourgeois" idea, since people have different needs. In a mature communist society, he wrote, the rule would be: ' +
+              '"From each according to his ability, to each according to his needs!"',
+            source: 'Critique of the Gotha Programme (1875)',
+          },
+          nietzsche: {
+            answer: 'B',
+            why:
+              'Nietzsche saw the demand for equality as the revenge of the weak, preached by "tarantulas." "Men are not equal," his Zarathustra says, ' +
+              'and every higher culture has depended on an order of rank.',
+            source: 'Thus Spoke Zarathustra (1883–85), "On the Tarantulas"; Beyond Good and Evil (1886), section 257',
+          },
+          tolstoy: {
+            answer: 'A',
+            why:
+              'Tolstoy saw money as a way for the rich to command other people\'s work. He made his own boots and plowed alongside peasants, ' +
+              'and argued that the rich must stop consuming the labor of others before there is any point in talking about fair pay.',
+            source: 'What Then Must We Do? (1886)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'malthus', seat: 'left' },
+      { id: 'thunberg', seat: 'back' },
+      { id: 'borlaug', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Deadline',
+        prompt:
+          'Scientists warn that the planet is heating dangerously and emissions must fall fast. Cutting them quickly would be costly and slow economic growth. What should the world do?',
+        options: [
+          { k: 'A', text: 'Keep growing and invent the way out: poor nations need power, fertilizer and tractors, and science will solve the rest' },
+          { k: 'B', text: 'Go to the root: as long as population keeps rising, every gain is eaten up. Encourage smaller families' },
+          { k: 'C', text: 'Treat it as an emergency: cut emissions fast, starting with the richest, even if growth slows' },
+        ],
+        rulings: {
+          malthus: {
+            answer: 'B',
+            why:
+              'Malthus held that population, when unchecked, can double every 25 years, outrunning the earth\'s ability to sustain it, so any gain is soon swallowed by more people. ' +
+              'The only humane remedy, he argued, was "moral restraint": marrying later and having fewer children.',
+            source: 'An Essay on the Principle of Population, 2nd ed. (1803)',
+          },
+          thunberg: {
+            answer: 'C',
+            why:
+              '"I want you to act as if our house is on fire. Because it is," Thunberg told world leaders at Davos. ' +
+              'Rich countries, she argues, must cut emissions far faster than they plan, and she scolded leaders for talking about "fairy tales of eternal economic growth."',
+            source: 'Speech at Davos, Jan. 25, 2019; UN Climate Action Summit, Sept. 23, 2019',
+          },
+          borlaug: {
+            answer: 'A',
+            why:
+              'Borlaug had little patience for Western activists who opposed fertilizer and modern farming. If they lived "just one month amid the misery of the developing world," he said, ' +
+              '"they\'d be crying out for tractors and fertilizer and irrigation canals." He trusted science and growth to solve the problems growth creates.',
+            source: 'Interview in The Atlantic, "Forgotten Benefactor of Humanity," Jan. 1997',
+          },
+        },
+      },
+      {
+        title: 'The Hungry Region',
+        prompt:
+          'A poor region\'s population is growing fast, and its farms can no longer feed everyone. What is the best way to keep people fed?',
+        options: [
+          { k: 'A', text: 'Change what we eat and how we farm: far less meat, so much less land is needed and nature is spared' },
+          { k: 'B', text: 'Plant new high-yield seeds with fertilizer and irrigation, and double the harvest' },
+          { k: 'C', text: 'Bigger harvests only buy time: unless families have fewer children, hunger will return' },
+        ],
+        rulings: {
+          malthus: {
+            answer: 'C',
+            why:
+              'Malthus argued that every increase in food soon leads to more people, until the population again presses against the limit: ' +
+              '"The power of population is indefinitely greater than the power in the earth to produce subsistence for man."',
+            source: 'An Essay on the Principle of Population (1798), ch. 1',
+          },
+          thunberg: {
+            answer: 'A',
+            why:
+              'In a 2021 film, Thunberg argued that the way we produce food, especially meat, is a leading cause of lost forests and wildlife and a large share of emissions. ' +
+              'She went vegan and called for a shift toward plant-based diets.',
+            source: 'Film for the International Day for Biological Diversity, May 22, 2021',
+          },
+          borlaug: {
+            answer: 'B',
+            why:
+              'In the 1960s, with famine expected in South Asia, Borlaug shipped his short, high-yield wheat to India and Pakistan and pushed for fertilizer and irrigation to go with it. ' +
+              'Within a few years both countries\' wheat harvests had nearly doubled. Even so, he warned that the "population monster" could undo the gains.',
+            source: 'Nobel lecture, "The Green Revolution, Peace, and Humanity," Dec. 11, 1970',
+          },
+        },
+      },
+      {
+        title: 'The Aid',
+        prompt:
+          'A rich country could send food and money every year to a poor country hit by droughts and floods. What should it do?',
+        options: [
+          { k: 'A', text: 'Be careful: aid that doesn\'t fix the causes only lets more people be born into the next famine' },
+          { k: 'B', text: 'Send food now, but above all share the seeds and science so they can grow their own' },
+          { k: 'C', text: 'Pay it as a debt, not charity: rich countries\' pollution helped cause these disasters' },
+        ],
+        rulings: {
+          malthus: {
+            answer: 'A',
+            why:
+              'Malthus opposed England\'s Poor Laws, which gave relief to the needy. Relief, he argued, raised food prices and encouraged larger families without growing any more food, ' +
+              'so the laws "may be said therefore in some measure to create the poor which they maintain."',
+            source: 'An Essay on the Principle of Population (1798), ch. 5',
+          },
+          thunberg: {
+            answer: 'C',
+            why:
+              'Thunberg argues that rich nations, which produced most of the emissions, owe a debt to poorer ones that did least to cause climate change but suffer most from it. ' +
+              'Paying for the "loss and damage" of climate disasters, she says, is a matter of justice, not charity.',
+            source: 'The Climate Book (2022)',
+          },
+          borlaug: {
+            answer: 'B',
+            why:
+              'Borlaug believed lasting help meant helping countries feed themselves. He trained young scientists from dozens of countries, ' +
+              'and in his seventies began a long campaign to bring high-yield farming to small farmers in Africa.',
+            source: 'Nobel lecture, Dec. 11, 1970; Sasakawa Africa Association, from 1986',
+          },
+        },
+      },
+    ],
+  },
+  {
+    panel: [
+      { id: 'bentham', seat: 'left' },
+      { id: 'einstein', seat: 'back' },
+      { id: 'curie', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Patent',
+        prompt:
+          'A scientist discovers a process that could treat a deadly disease and make her very rich. Should she patent it?',
+        options: [
+          { k: 'A', text: 'Hand it to society, so it is run to meet people\'s needs rather than to make a profit' },
+          { k: 'B', text: 'No: publish it openly so anyone can use it. A discovery belongs to everyone' },
+          { k: 'C', text: 'Yes: a patent for a limited time rewards the inventor, and costs the public nothing it already had' },
+        ],
+        rulings: {
+          bentham: {
+            answer: 'C',
+            why:
+              'Bentham defended patents as the fairest reward for invention. An exclusive right for a limited time takes nothing the public already had, ' +
+              'and the reward matches the invention\'s usefulness exactly, since a useless invention earns nothing.',
+            source: 'A Manual of Political Economy (written 1793–95)',
+          },
+          einstein: {
+            answer: 'A',
+            why:
+              'In "Why Socialism?" Einstein argued that production for profit breeds waste and insecurity, and that the means of production should be "owned by society itself" and "utilized in a planned fashion" to meet people\'s needs. ' +
+              'He added that such planning must protect individual freedom.',
+            source: '"Why Socialism?", Monthly Review, May 1949',
+          },
+          curie: {
+            answer: 'B',
+            why:
+              'Marie and Pierre Curie chose not to patent their method of extracting radium, though it would have made them rich and paid for the laboratory they badly needed. ' +
+              'As she recalled, they agreed that patenting "would be contrary to the scientific spirit."',
+            source: 'Marie Curie, Pierre Curie (1923)',
+          },
+        },
+      },
+      {
+        title: 'The Science Fund',
+        prompt:
+          'Your government has money to spend on science. How should it decide what to fund?',
+        options: [
+          { k: 'A', text: 'Fund pure research, even with no use in sight: the greatest uses are the ones nobody predicted' },
+          { k: 'B', text: 'Fund the research most likely to produce useful results that make people\'s lives happier' },
+          { k: 'C', text: 'Free gifted people from pressure: give them secure, simple jobs and time to think, not targets' },
+        ],
+        rulings: {
+          bentham: {
+            answer: 'B',
+            why:
+              'Bentham judged everything by its usefulness: the greatest happiness of the greatest number. ' +
+              'His plan for a new school, which he called Chrestomathia ("useful learning"), put chemistry, mechanics and practical science ahead of Latin and Greek.',
+            source: 'Chrestomathia (1816)',
+          },
+          einstein: {
+            answer: 'C',
+            why:
+              'In a 1933 speech, Einstein suggested that young scientists be given simple jobs, such as keeping a lighthouse, that would leave them free to think. ' +
+              'Pressure to produce results, he believed, crushes original ideas; his own greatest work was done in a quiet job at a patent office.',
+            source: 'Speech at the Royal Albert Hall, London, Oct. 3, 1933',
+          },
+          curie: {
+            answer: 'A',
+            why:
+              '"We must not forget that when radium was discovered no one knew that it would prove useful in hospitals," Curie told an American audience. "The work was one of pure science." ' +
+              'Science should be valued for itself, she argued, and its benefits will follow.',
+            source: 'Lecture at Vassar College, May 14, 1921',
+          },
+        },
+      },
+      {
+        title: 'The Last War',
+        prompt:
+          'A terrible war has just ended, and new weapons could make the next one far worse. What is the best way to keep the peace?',
+        options: [
+          { k: 'A', text: 'An international court for disputes, no more secret treaties, and armies cut back by agreement' },
+          { k: 'B', text: 'A world government, with the power to settle disputes and control the deadliest weapons' },
+          { k: 'C', text: 'Bind nations together through shared science, learning and exchanges of scholars' },
+        ],
+        rulings: {
+          bentham: {
+            answer: 'A',
+            why:
+              'Bentham proposed a common court to judge quarrels between nations, a treaty limiting armies and navies, freedom for colonies, and an end to secret diplomacy, which he thought bred war: ' +
+              '"secrecy in the operations of the foreign department ought not to be endured."',
+            source: 'A Plan for an Universal and Perpetual Peace (written 1786–89)',
+          },
+          einstein: {
+            answer: 'B',
+            why:
+              'After Hiroshima, Einstein argued that the only protection against atomic war was a world government with power over military force. ' +
+              '"The secret of the bomb should be committed to a world government," he wrote, and nations must give up part of their sovereignty to it.',
+            source: '"Atomic War or Peace," The Atlantic, Nov. 1945',
+          },
+          curie: {
+            answer: 'C',
+            why:
+              'After the First World War, Curie served on the League of Nations\' International Committee on Intellectual Cooperation, which worked to connect the world\'s scientists, universities and libraries. ' +
+              'Shared science, she believed, could build understanding between nations.',
+            source: 'League of Nations Committee on Intellectual Cooperation, 1922–1934',
           },
         },
       },
