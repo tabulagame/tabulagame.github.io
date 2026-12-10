@@ -53,7 +53,9 @@ and avoid partisan hot-button issues.
 - Classic characters are 16×35 px, built from text grids in `sprites.js` (heads 14 px wide).
 - HD characters (`sprites-hd.js`) are 24×38 px with 20 px heads and 3–4 tone colour ramps, lit from the upper left.
   They add breathing while seated and a speaking gesture. Each pose sets a `foot` point that lands on the floor or seat,
-  so sprites of different sizes line up. Finished HD art: Confucius, Hobbes, Mill (No. 1), Kant, Laozi, Machiavelli (No. 2), Plato, Mozi, Aristotle (No. 3).
+  so sprites of different sizes line up. Finished HD art: Confucius, Hobbes, Mill (No. 1), Kant, Laozi, Machiavelli (No. 2), Plato, Mozi, Aristotle (No. 3),
+  Han Fei, Mencius, Locke (No. 4), Bentham, Burke, Wollstonecraft (No. 5), Thoreau, Socrates, Arendt (No. 6),
+  Rousseau, Kautilya, Smith (No. 7): every current thinker. Wollstonecraft wears the robe body as a gown; Socrates is barefoot.
   Robe looks can hide the jade pendant by overriding `frontUpper`/`frontUpperGesture` (Plato, Mozi, Aristotle do). Everyone else gets a
   stand-in (the shared robe or coat body plus a generic head, coloured from `THINKERS[id].sprite`) until drawn. Hobbes and Mill share the `_coat` base
   (coat, trousers, poses) and add their own head and collar; a new thinker can do the same with `"base": "_coat"`.
