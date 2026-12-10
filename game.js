@@ -1,10 +1,10 @@
 'use strict';
 
 /* ============ CONFIG ============ */
-// DAILY: false until launch. Everyone gets table No. 1 and it does not change by date.
-// Set it to true (and LAUNCH to the first day) to start a new table every day.
-const DAILY = false;
-const LAUNCH = new Date(2026, 11, 9); // Day No. 1 once DAILY is on
+// DAILY: a new table every day, counting from LAUNCH (table No. 1). Once the tables run out
+// they start again from No. 1. Past tables can be played from the Archive.
+const DAILY = true;
+const LAUNCH = new Date(2026, 11, 9); // the date of table No. 1
 const SAVE_KEY = 'tabula.v1';
 const SEAT_ORDER = ['left', 'back', 'right'];
 
@@ -24,13 +24,21 @@ const devTable = (() => {
 /* ============ DATE + SAVE ============ */
 const today = new Date();
 const liveNo = DAILY ? Math.max(1, Math.round((startOfDay(today) - LAUNCH) / 864e5) + 1) : 1;
-const dayNo = devTable || liveNo;
-// Before launch a table is saved under its number, so No. 1 is played once, not once a day.
-const todayKey = devTable ? `dev-${devTable}` : DAILY ? dateKey(today) : `table-${dayNo}`;
-const day = DAYS[(dayNo - 1) % DAYS.length];
+// An archive table: ?no=N plays any table before today's. Future tables stay locked (dev mode aside).
+const archiveNo = (() => {
+  if (devTable) return 0;
+  const n = parseInt(new URLSearchParams(location.search).get('no'), 10);
+  return n >= 1 && n < liveNo ? n : 0;
+})();
+const dayNo = devTable || archiveNo || liveNo;
+// Every result is saved under its table number, so each table is played once.
+const todayKey = devTable ? `dev-${devTable}` : `table-${dayNo}`;
+const tableFor = (no) => DAYS[(no - 1) % DAYS.length];
+const day = tableFor(dayNo);
 const panel = SEAT_ORDER.map((s) => day.panel.find((p) => p.seat === s)).filter(Boolean);
 
 function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function tableDate(no) { const d = new Date(LAUNCH); d.setDate(d.getDate() + no - 1); return d; }
 function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
 function loadSave() {
@@ -40,7 +48,7 @@ function loadSave() {
 function writeSave() { if (devTable) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
 let save = devTable ? { days: {} } : loadSave();
 // Early saves were keyed by date and were all table No. 1. Re-key them so they still count.
-if (!DAILY && !devTable) {
+if (!devTable) {
   Object.keys(save.days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k)).forEach((k) => {
     const rec = save.days[k];
     delete save.days[k];
@@ -51,8 +59,9 @@ if (!DAILY && !devTable) {
 function streak() {
   let n = 0;
   const d = startOfDay(new Date());
-  // A day counts if any table was finished on it (records carry the date they were played).
-  const days = new Set(Object.entries(save.days).map(([k, r]) => r.date || k));
+  // A day counts if a table was finished on it (records carry the date they were played).
+  // Tables played from the archive don't count.
+  const days = new Set(Object.entries(save.days).filter(([, r]) => !r.archive).map(([k, r]) => r.date || k));
   if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
   while (days.has(dateKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
@@ -228,7 +237,8 @@ function positionTags() {
 /* ============ HOME ============ */
 function renderHome() {
   $('#home-no').textContent = dayNo;
-  $('#home-date').textContent = today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#home-date').textContent = (archiveNo ? tableDate(dayNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#home-label').textContent = archiveNo ? 'From the archive' : 'Tonight at the table';
   $('#home-panel').innerHTML = panel.map((p) => `
     <button class="card-thinker" data-about="${p.id}" title="About ${esc(T(p.id).name)}">
       ${portrait(p.id)}
@@ -424,6 +434,7 @@ dialog.addEventListener('click', (e) => {
       renderDialog();
     } else {
       save.days[todayKey] = { no: dayNo, date: dateKey(today), rounds: S.rounds };
+      if (archiveNo) save.days[todayKey].archive = true;
       writeSave();
       S.phase = 'results';
       stopTyping();
@@ -465,13 +476,45 @@ modal.addEventListener('click', (e) => {
   const act = b.dataset.act;
   if (act === 'close') closeModal();
   if (act === 'share') share(b);
-  if (act === 'home') location.reload();
+  if (act === 'home') { if (devTable) location.reload(); else location.href = location.pathname; }
   if (act === 'replay') { delete save.days[todayKey]; writeSave(); location.reload(); }
+  if (act === 'archive') openArchive();
+  if (act === 'arch-close') { if (S.phase === 'results') showResults(true); else closeModal(); }
+  if (act === 'arch-table') { const n = +b.dataset.n; location.href = location.pathname + (n === liveNo ? '' : `?no=${n}`); }
   if (act === 'dev-unlock') devTryCode();
   if (act === 'dev-table') location.search = `?table=${b.dataset.n}`;
   if (act === 'dev-live') location.search = '';
   if (act === 'dev-lock') { try { localStorage.removeItem(DEV_FLAG); } catch (err) { /* ignore */ } location.search = ''; }
 });
+
+/* ============ ARCHIVE ============ */
+function scoreOf(rec) {
+  let got = 0, total = 0;
+  rec.rounds.forEach((r) => Object.keys(r.rulings).forEach((id) => { total++; if (r.preds[id] === r.rulings[id]) got++; }));
+  return `${got}/${total}`;
+}
+function openArchive() {
+  Sound.unlock();
+  const nos = [];
+  for (let n = liveNo; n >= 1; n--) nos.push(n);
+  const close = S.phase === 'results' ? 'arch-close' : 'close';
+  openModal(`
+    <button class="x" data-act="${close}" aria-label="Close">✕</button>
+    <h2 class="howto-h">Archive</h2>
+    <p class="howto-p">${liveNo > 1 ? 'Every table so far. Sit at any you missed. Tables played from the archive don\'t count toward your streak.' : 'Past tables will appear here, starting tomorrow.'}</p>
+    <div class="dev-tables arch-tables">${nos.map((n) => {
+      const rec = save.days[`table-${n}`];
+      const names = SEAT_ORDER.map((seat) => tableFor(n).panel.find((p) => p.seat === seat)).filter(Boolean).map((p) => esc(T(p.id).short)).join(' · ');
+      return `
+      <button class="dev-table arch-table ${n === dayNo && !devTable ? 'on' : ''}" data-act="arch-table" data-n="${n}">
+        <b>No. ${n}${n === liveNo ? ' · Today' : ''}</b>
+        <span class="arch-date">${tableDate(n).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+        <span>${names}</span>
+        <span class="arch-status ${rec ? 'done' : ''}">${rec ? `Played · ${scoreOf(rec)}` : 'Not played yet'}</span>
+      </button>`;
+    }).join('')}
+    </div>`, 'dev-card arch-card');
+}
 
 /* ============ DEV PANEL ============ */
 function openDev() {
@@ -602,7 +645,7 @@ function fallbackCopy(text, done) {
   ta.remove();
 }
 
-function showResults() {
+function showResults(quiet = false) {
   const total = S.rounds.length * panel.length;
   const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
   const rank = score === total ? 'Mind reader' : score >= total * 0.7 ? 'Sharp student' : score >= total * 0.4 ? 'Keen listener' : 'Fresh mind';
@@ -619,13 +662,17 @@ function showResults() {
           <span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${S.rounds.length}</span></div>`).join('')}
       </div>
       ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
-      ${DAILY && !devTable ? '<div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>' : `<div class="res-next pre">${devTable ? 'Dev mode: this result is not saved' : 'More tables are coming soon'}</div>`}
+      ${devTable ? '<div class="res-next pre">Dev mode: this result is not saved</div>'
+        : archiveNo ? `<div class="res-next pre">From the archive · today's table is No. ${liveNo}</div>`
+        : '<div class="res-next pre">Next table in <b id="countdown">--:--:--</b></div>'}
       <div class="res-actions pre">
         <button class="btn" data-act="share">Share</button>
-        <button class="btn btn-ghost" data-act="home">Home</button>
+        <button class="btn btn-ghost" data-act="archive">Archive</button>
+        <button class="btn btn-ghost" data-act="home">${archiveNo ? 'Today' : 'Home'}</button>
       </div>
-      <button class="link-btn" data-act="replay">${devTable ? 'Play this table again' : 'Replay today (prototype only)'}</button>
+      ${devTable || archiveNo ? '<button class="link-btn" data-act="replay">Play this table again</button>' : ''}
     </div>`, 'res-card');
+  if (quiet) return tickCountdown();
   Sound.play('fanfare');
   typeIn(modal);
   tickCountdown();
@@ -683,6 +730,7 @@ skipHint.addEventListener('click', () => Scene.skipWalkIn());
 /* ============ BOOT ============ */
 $('#begin-btn').addEventListener('click', begin);
 $('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
+$('#archive-btn').addEventListener('click', () => { Sound.play('click'); openArchive(); });
 // Dev button in the top-left corner: shows which table a dev session is playing.
 if (devTable) { $('#dev-btn').textContent = `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
