@@ -1195,7 +1195,7 @@ const THINKERS = {
     asks: 'Can you prove me wrong?',
     work: 'His campus debates, books and The Charlie Kirk Show (2012–2025)',
     tags: ['Conservatism', 'Campus debate', 'Faith and family'],
-    sprite: { dress: 'coat', coat: '#26304e', hair: '#5a3c2a', beard: false },
+    sprite: { dress: 'coat', coat: '#f2f0ea', hair: '#5a3c2a', beard: false },
   },
   oppy: {
     name: 'Graham Oppy',
@@ -1372,6 +1372,38 @@ const THINKERS = {
     work: 'On Mercy (c. 55), On the Happy Life (c. 58) and Letters to Lucilius (c. 63–65)',
     tags: ['Stoicism', 'Self-mastery', 'Mortality'],
     sprite: { dress: 'robe', coat: '#e8e0cc', hair: '#3a3028', beard: false },
+  },
+  watts: {
+    name: 'Alan Watts',
+    short: 'Watts',
+    years: '1915–1973',
+    place: 'England and California',
+    title: 'The Philosophical Entertainer',
+    color: '#c8a0e0',
+    idea:
+      'Watts was an English schoolboy who fell in love with Buddhist books at 15, moved to America, became an Episcopal priest, then left the church and became the most popular voice of Zen and Taoism in the West. ' +
+      'In books and hundreds of radio talks from a houseboat near San Francisco, he argued that the separate "skin-encapsulated ego" is an illusion, that life is a kind of play or dance rather than a race toward a goal, and that the present moment is the only one we ever have. He called himself a "philosophical entertainer," not a guru. ' +
+      'Zen teachers said he understood the books better than the practice. He drank heavily, which contributed to his death at 58, and he left two marriages.',
+    asks: 'What are you doing right now?',
+    work: 'The Wisdom of Insecurity (1951), The Way of Zen (1957) and The Book (1966)',
+    tags: ['Zen', 'The present moment', 'Life as play'],
+    sprite: { dress: 'robe', coat: '#2a2a3a', hair: '#c8c4bc', beard: true },
+  },
+  singer: {
+    name: 'Peter Singer',
+    short: 'Singer',
+    years: 'born 1946',
+    place: 'Australia and the United States',
+    title: 'The Effective Altruist',
+    color: '#88c870',
+    idea:
+      'Singer is an Australian philosopher who taught for decades at Princeton and is often called the world\'s most influential living philosopher. ' +
+      'His book Animal Liberation (1975) helped launch the animal rights movement by arguing that an animal\'s suffering counts just as much as a human\'s. His essay "Famine, Affluence, and Morality" (1972) argued that if you would ruin your shoes to save a drowning child, you should also give money to save children dying far away, and it helped inspire the "effective altruism" movement. ' +
+      'He has also argued that parents and doctors may sometimes end the lives of severely disabled newborns, which has drawn fierce protests from disability rights groups.',
+    asks: 'Which choice does the most good, counting everyone who can suffer?',
+    work: 'Famine, Affluence, and Morality (1972), Animal Liberation (1975) and The Life You Can Save (2009)',
+    tags: ['Utilitarianism', 'Animal rights', 'Effective giving'],
+    sprite: { dress: 'coat', coat: '#7a3a5a', hair: '#e8e4dc', beard: false },
   },
 };
 
@@ -5330,6 +5362,306 @@ const DAYS = [
             why:
               '"We check manslaughter and isolated murders," Seneca wrote, "but what of war and the much-vaunted crime of slaughtering whole peoples?" Acts that would be punished by death in a private man are praised when done by generals in uniform.',
             source: 'Letters to Lucilius, letter 95 (c. AD 64)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 38: one life, three clocks. The inventor of the to-do list, the man who moved to the woods, and the Zen teacher who said there is only now.
+    panel: [
+      { id: 'franklin', seat: 'left' },
+      { id: 'watts', seat: 'back' },
+      { id: 'thoreau', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Productivity App',
+        prompt:
+          'You\'re 16, and a new app promises to plan every minute of your day: study blocks, workouts, sleep, even breaks. Your friends swear by it. Should you download it?',
+        options: [
+          { k: 'A', text: 'No. Your life isn\'t somewhere at the end of the schedule. The only time you will ever have is now' },
+          { k: 'B', text: 'Yes. Plan every hour, and begin each morning by asking: what good shall I do today?' },
+          { k: 'C', text: 'Delete half your plans instead. Let your affairs be two or three, not a hundred or a thousand' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'B',
+            why:
+              'Franklin planned his days hour by hour. His schedule began at 5 a.m. with "The Morning Question, What good shall I do this day?" and ended with "What good have I done to-day?" He also kept a chart of 13 virtues and marked every slip with a black dot.',
+            source: 'The Autobiography of Benjamin Franklin (written 1771–1790)',
+          },
+          watts: {
+            answer: 'A',
+            why:
+              'Watts argued that people who live for the future never arrive: "tomorrow" is only an idea, and the present is the only reality. Life, he said, is like music or a dance. The point isn\'t to reach the end of it but to be fully in it while it plays.',
+            source: 'The Wisdom of Insecurity (1951)',
+          },
+          thoreau: {
+            answer: 'C',
+            why:
+              '"Our life is frittered away by detail," wrote Thoreau. "Simplicity, simplicity, simplicity! I say, let your affairs be as two or three, and not a hundred or a thousand." He moved to a cabin by Walden Pond to live deliberately.',
+            source: 'Walden, chapter 2 (1854)',
+          },
+        },
+      },
+      {
+        title: 'The Dream Job',
+        prompt:
+          'You\'re 25. A company offers you a dull, well-paid job: work hard for 40 years and retire rich. Or you could spend your days on the thing you actually love, which barely pays. What should you do?',
+        options: [
+          { k: 'A', text: 'Need less. If you can live on very little, a few weeks of work a year can buy all the freedom you want' },
+          { k: 'B', text: 'Ask what you would do if money were no object, and do that. You\'ll get good at it, and the money tends to follow' },
+          { k: 'C', text: 'Work hard and save while you\'re young, then leave the business early to spend the rest of your life doing good' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'C',
+            why:
+              '"Remember that time is money," Franklin advised young tradesmen. He worked long hours as a printer, saved and invested, and at 42 he handed his business to a partner so he could spend the rest of his life on science, inventions and public service.',
+            source: 'Advice to a Young Tradesman (1748) and The Autobiography',
+          },
+          watts: {
+            answer: 'B',
+            why:
+              'In one of his most famous talks, Watts asked students: what would you do if money were no object? He said it is far better to have a short life full of what you like doing than a long life spent in a miserable way, and that if you really love something, you will become a master of it.',
+            source: 'His talk "What If Money Was No Object?" (1960s)',
+          },
+          thoreau: {
+            answer: 'A',
+            why:
+              'At Walden, Thoreau found that "by working about six weeks in a year, I could meet all the expenses of living." The rest of the year was free for walking, reading and writing. "The mass of men lead lives of quiet desperation," he warned, chasing things they don\'t need.',
+            source: 'Walden, "Economy" (1854)',
+          },
+        },
+      },
+      {
+        title: 'The Last Year',
+        prompt:
+          'You\'re 84 years old. The doctor says you have about a year left. Your grandchildren gather around and ask how you\'ll spend it, and what you think comes next.',
+        options: [
+          { k: 'A', text: 'Leave a gift that keeps working long after you\'re gone, for a hundred years or two' },
+          { k: 'B', text: 'Don\'t waste your last days worrying about the next world. One world at a time' },
+          { k: 'C', text: 'Don\'t fear it. The "you" that ends was never a separate thing, any more than a wave is separate from the sea' },
+        ],
+        rulings: {
+          franklin: {
+            answer: 'A',
+            why:
+              'In his will, Franklin left £1,000 each to Boston and Philadelphia, to be lent to young tradesmen and grow for 200 years. In 1990 the funds, by then worth millions, went to a technical school in Boston and to student scholarships in Philadelphia. He also wrote his own funny epitaph, comparing himself to an old book awaiting "a new and more perfect edition."',
+            source: 'Codicil to his will (1789)',
+          },
+          watts: {
+            answer: 'C',
+            why:
+              'Watts argued that the feeling of being a lonely ego trapped inside a bag of skin, the "skin-encapsulated ego," is an illusion. Each of us is something the whole universe is doing, the way a wave is something the whole ocean is doing, so death is not the end of what we really are.',
+            source: 'The Book: On the Taboo Against Knowing Who You Are (1966)',
+          },
+          thoreau: {
+            answer: 'B',
+            why:
+              'Dying of tuberculosis at 44, Thoreau stayed calm and cheerful. Asked whether he had made his peace with God, he said, "I did not know we had ever quarreled." When a visitor asked about the next world, he replied: "One world at a time."',
+            source: 'His last words, as reported by friends (1862)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 39: a shipwreck, an island and three philosophers who imagined life before government. Do they agree on how to start over?
+    panel: [
+      { id: 'locke', seat: 'left' },
+      { id: 'hobbes', seat: 'back' },
+      { id: 'rousseau', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Shipwreck',
+        prompt:
+          'Your ship sinks in a storm. Forty survivors wash up on an unknown island: no police, no laws, no leaders. On the first night, two men fight over the last bottle of water. What should the survivors do?',
+        options: [
+          { k: 'A', text: 'Agree on a government whose only job is to protect everyone\'s life, liberty and property' },
+          { k: 'B', text: 'Govern yourselves together. Make every rule as one people, for the good of all' },
+          { k: 'C', text: 'Choose one leader and give them total power. Anything is better than a war of all against all' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'A',
+            why:
+              'For Locke, people without government still have natural rights to life, liberty and property. They agree to form a government only to protect those rights better, with impartial judges, and it can\'t legitimately do more.',
+            source: 'Second Treatise of Government, chapters 2 and 9 (1689)',
+          },
+          hobbes: {
+            answer: 'C',
+            why:
+              'Without a power to keep them all in awe, Hobbes argued, people live in "a war of every man against every man," and life is "solitary, poor, nasty, brutish, and short." The only cure is to hand all power to one sovereign, a "Leviathan."',
+            source: 'Leviathan, chapters 13 and 17 (1651)',
+          },
+          rousseau: {
+            answer: 'B',
+            why:
+              'Rousseau\'s solution was a social contract in which "each of us puts his person and all his power in common under the supreme direction of the general will." The people as a whole make the laws, so in obeying them each person "obeys only himself."',
+            source: 'The Social Contract, book I, chapter 6 (1762)',
+          },
+        },
+      },
+      {
+        title: 'The Coconut Grove',
+        prompt:
+          'A month later, one survivor has cleared the island\'s best coconut grove, fenced it off and put up a sign: MINE. He says he did the work, so the coconuts are his. Others are going hungry.',
+        options: [
+          { k: 'A', text: 'Pull up the fence. Whoever first said "this is mine" brought crime, war and misery to the world' },
+          { k: 'B', text: 'The grove belongs to whoever the leader says. Without a ruler, there is no "mine" or "yours" at all' },
+          { k: 'C', text: 'His work made it his, but only if he leaves enough and as good for everyone else, and lets nothing rot' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'C',
+            why:
+              'Locke argued that by mixing his labor with land, a person makes it his property, but only where "enough, and as good" is left for others, and only as much as he can use before it spoils. Hoarding beyond that takes what belongs to others.',
+            source: 'Second Treatise of Government, chapter 5 (1689)',
+          },
+          hobbes: {
+            answer: 'B',
+            why:
+              'In a state of nature, Hobbes wrote, there is "no propriety, no dominion, no mine and thine distinct; but only that to be every man\'s that he can get, and for so long as he can keep it." Property exists only because the sovereign creates and enforces it.',
+            source: 'Leviathan, chapters 13 and 24 (1651)',
+          },
+          rousseau: {
+            answer: 'A',
+            why:
+              '"The first man who, having enclosed a piece of ground, bethought himself of saying This is mine, and found people simple enough to believe him, was the real founder of civil society," wrote Rousseau. What crimes and miseries we\'d have been spared, he said, if someone had pulled up the stakes.',
+            source: 'Discourse on Inequality, part 2 (1755)',
+          },
+        },
+      },
+      {
+        title: 'The Island King',
+        prompt:
+          'A year later, the leader the survivors chose has become a bully. He takes the best food, punishes anyone who complains, and says he will rule until a ship comes. What now?',
+        options: [
+          { k: 'A', text: 'The people never gave up their sovereignty. Call an assembly and vote on whether to keep this government at all' },
+          { k: 'B', text: 'Be patient with mistakes. But after a long train of abuses, the people may rightly overthrow him' },
+          { k: 'C', text: 'Obey him. Even a harsh ruler is far better than going back to a war of all against all' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'B',
+            why:
+              'Locke said people won\'t rebel over every slip, but when "a long train of abuses" makes a ruler\'s design plain, they may resist and set up a new government. Thomas Jefferson borrowed the phrase for the Declaration of Independence.',
+            source: 'Second Treatise of Government, chapter 19, section 225 (1689)',
+          },
+          hobbes: {
+            answer: 'C',
+            why:
+              'Hobbes admitted that people may suffer under a powerful sovereign, but insisted that this "is scarce sensible" compared with the miseries of civil war and life without any government. Subjects may still refuse an order to kill themselves, but they may not overthrow the ruler.',
+            source: 'Leviathan, chapters 18 and 21 (1651)',
+          },
+          rousseau: {
+            answer: 'A',
+            why:
+              'For Rousseau, sovereignty always belongs to the people and can never be handed away. He wanted regular assemblies that open with two questions: does the people wish to keep the present form of government, and does it wish to keep those now in charge?',
+            source: 'The Social Contract, book III, chapters 13 and 18 (1762)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 40: the father of utilitarianism, its most famous living heir, and its greatest critic argue about meat, money and body parts.
+    panel: [
+      { id: 'kant', seat: 'left' },
+      { id: 'singer', seat: 'back' },
+      { id: 'bentham', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Barbecue',
+        prompt:
+          'It\'s the Fourth of July, and your uncle is grilling burgers from a factory farm. Your cousin refuses to eat one and the whole family starts arguing. Who\'s right?',
+        options: [
+          { k: 'A', text: 'Eat. Animals aren\'t persons, but never be cruel to them, because cruelty to animals makes people cruel to each other' },
+          { k: 'B', text: 'Your cousin. An animal\'s suffering counts as much as yours, and factory farms cause it on a vast scale' },
+          { k: 'C', text: 'Eat, if the animal was killed quickly. The question is not whether animals can reason, but whether they suffer' },
+        ],
+        rulings: {
+          kant: {
+            answer: 'A',
+            why:
+              'Kant held that our duties to animals are indirect: animals are not persons, but "he who is cruel to animals becomes hard also in his dealings with men." A man who shoots his old dog wrongs his own humanity, not the dog.',
+            source: 'Lectures on Ethics (c. 1784)',
+          },
+          singer: {
+            answer: 'B',
+            why:
+              'Singer argues for "equal consideration of interests": an animal\'s pain matters as much as the same pain in a human, and ignoring it is "speciesism," like racism. Since factory farming causes enormous suffering, we should stop buying its products.',
+            source: 'Animal Liberation (1975)',
+          },
+          bentham: {
+            answer: 'C',
+            why:
+              '"The question is not, Can they reason? nor, Can they talk? but, Can they suffer?" wrote Bentham. Yet in the same footnote he allowed eating animals: "we are the better for it, and they are never the worse," as long as their death is quick.',
+            source: 'An Introduction to the Principles of Morals and Legislation, chapter 17 (1789)',
+          },
+        },
+      },
+      {
+        title: 'The Beggar',
+        prompt:
+          'A man asks for money outside your school every morning. Today you have $20 in your pocket. What should you do?',
+        options: [
+          { k: 'A', text: 'Give, but give where it does the most good. The same $20 can do far more through the best charities' },
+          { k: 'B', text: 'Give him something, and do it in a way that honors him rather than making him feel small' },
+          { k: 'C', text: 'Don\'t give to beggars. Society should give every poor person food and work in well-run houses of industry' },
+        ],
+        rulings: {
+          kant: {
+            answer: 'B',
+            why:
+              'Kant said helping others in need is a real duty, though we have room to judge how and when. He insisted that the giver must avoid any sign of looking down on the person helped, and should act as if honored that the gift was accepted.',
+            source: 'The Metaphysics of Morals, Doctrine of Virtue, sections 30–31 (1797)',
+          },
+          singer: {
+            answer: 'A',
+            why:
+              'Singer helped start "effective altruism": giving where your money does the most good. He argues that the same donation that makes a small difference to someone near you can save a life through the most effective charities, so distance shouldn\'t decide where you give.',
+            source: 'The Life You Can Save (2009) and The Most Good You Can Do (2015)',
+          },
+          bentham: {
+            answer: 'C',
+            why:
+              'Bentham proposed replacing begging and scattered charity with a national company running 250 "industry houses," where every poor person would be guaranteed food and shelter in return for work. He believed this would be more efficient and more humane.',
+            source: 'Pauper Management Improved (1797)',
+          },
+        },
+      },
+      {
+        title: 'The Kidney',
+        prompt:
+          'A stranger will die without a kidney transplant, and you\'re a match. Meanwhile, a clinic in another country, where it\'s legal, offers you $50,000 for the same kidney. What should you do?',
+        options: [
+          { k: 'A', text: 'Give it to the stranger for free. A small risk to you is nothing next to a human life' },
+          { k: 'B', text: 'It\'s your choice. No adult should be stopped from making any bargain he thinks fit' },
+          { k: 'C', text: 'Keep it. Giving away or selling a part of your body is a kind of partial self-murder' },
+        ],
+        rulings: {
+          kant: {
+            answer: 'C',
+            why:
+              'Kant wrote that to "give away or sell a tooth to be transplanted into another\'s mouth" is a way of "partially murdering oneself." Your body is part of you as a person, not property to be traded, even for a good cause.',
+            source: 'The Metaphysics of Morals, Doctrine of Virtue, section 6 (1797)',
+          },
+          singer: {
+            answer: 'A',
+            why:
+              '"If it is in our power to prevent something bad from happening, without thereby sacrificing anything of comparable moral importance, we ought, morally, to do it," Singer wrote. He has praised Zell Kravinsky, who gave a kidney to a stranger after working out that his risk of dying was about 1 in 4,000.',
+            source: 'Famine, Affluence, and Morality (1972) and "What Should a Billionaire Give?" (2006)',
+          },
+          bentham: {
+            answer: 'B',
+            why:
+              '"No man of ripe years and of sound mind, acting freely, and with his eyes open, ought to be hindered, with a view to his advantage, from making such bargain... as he thinks fit," Bentham argued. Adults are the best judges of their own interests.',
+            source: 'Defence of Usury (1787)',
           },
         },
       },

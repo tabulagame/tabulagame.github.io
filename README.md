@@ -32,7 +32,7 @@ There's nothing to build. Fonts load from Google Fonts.
 
 Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
 
-Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (37 so far).
+Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (40 so far).
 
 **Special editions:** a table can set `edition` (e.g. `'America'`) and `tagline` in `DAYS`. The home screen then stamps
 an edition tag on the logo, swaps in the tagline, and the share text names the edition. No. 29 is the America edition
