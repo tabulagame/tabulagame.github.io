@@ -26,11 +26,11 @@ There's nothing to build. Fonts load from Google Fonts.
 - `tools/`: `render_hd.py` draws every HD pose to a zoomed PNG for review; `preview_hd.py` draws the key poses of a few looks side by side; `hdtool.py` reads and tidies the HD data;
   `check_content.js` checks every day in `content.js` (run `node tools/check_content.js` after editing)
 - `og-image.png`: the 1200×630 link-preview picture (Open Graph tags in index.html point to it by its full URL)
-
-Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
 - `audio.js`: the soundtrack, sound effects and robot voices, all synthesised with the Web Audio API (no sound files)
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
 - `game.js`: daily logic, question flow, saving, results and share text
+
+Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
 
 Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (37 so far).
 
