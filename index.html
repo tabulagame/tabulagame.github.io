@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div id="app">
@@ -54,6 +54,9 @@
         </div>
       </section>
 
+      <button class="hud-btn room-corner" id="room-btn" title="Change the room" aria-label="Change the room">
+        <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path class="paint" d="M6 0h3v1H6zM5 1h4v1H5z"/><path d="M4 2h4v1H4zM4 3h3v1H4zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v1H1zM0 7h2v1H0zM0 8h1v1H0z"/></svg>
+      </button>
       <button class="hud-btn dev-corner" id="dev-btn" title="Dev" aria-label="Dev">Dev</button>
       <div class="hud" aria-label="Sound and screen">
         <button class="hud-btn" id="music-btn" title="Music" aria-label="Music">
@@ -73,12 +76,13 @@
     </div>
   </div>
 
-  <script src="content.js?v=19"></script>
-  <script src="audio.js?v=19"></script>
-  <script src="sprites-hd.js?v=19"></script>
-  <script src="sprites.js?v=19"></script>
-  <script src="scene.js?v=19"></script>
-  <script src="game.js?v=19"></script>
+  <script src="content.js?v=20"></script>
+  <script src="audio.js?v=20"></script>
+  <script src="sprites-hd.js?v=20"></script>
+  <script src="sprites.js?v=20"></script>
+  <script src="scene.js?v=20"></script>
+  <script src="rooms.js?v=20"></script>
+  <script src="game.js?v=20"></script>
   <!-- Visitor counts: https://tabula.goatcounter.com (does not count localhost) -->
   <script data-goatcounter="https://tabula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -28,6 +28,7 @@ There's nothing to build. Fonts load from Google Fonts.
 - `og-image.png`: the 1200×630 link-preview picture (Open Graph tags in index.html point to it by its full URL)
 - `audio.js`: the soundtrack, sound effects and robot voices, all synthesised with the Web Audio API (no sound files)
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
+- `rooms.js`: the other rooms (the Stoa and the Pavilion). Each keeps the library's layout and swaps its palette and pieces; the paintbrush in the top-left corner picks one, saved on the device
 - `game.js`: daily logic, question flow, saving, results and share text
 
 Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
@@ -42,7 +43,7 @@ an edition tag on the logo, swaps in the tagline, and the share text names the e
 change by date. To start daily tables, set `DAILY = true` and `LAUNCH` to the date of No. 1; tables then
 cycle through `DAYS` one per day.
 
-**Dev mode:** the Dev button in the top-left corner asks for a code (stored only as a SHA-256 hash in game.js).
+**Dev mode:** the Dev button in the top-left corner (next to the paintbrush) asks for a code (stored only as a SHA-256 hash in game.js).
 Once unlocked in a browser, it opens a picker for every table (`?table=N`). Dev plays are never saved.
 It is a convenience lock, not security: the tables are in content.js for anyone who reads the code.
 

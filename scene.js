@@ -25,7 +25,7 @@ const PX = {
   parchment: '#e8dcb8', parchmentShade: '#c9b98e',
   doorway: '#0e0a14',
 };
-const BOOKS = ['#7a2633', '#2e4a6b', '#3f6b3a', '#a07830', '#5a3d6b', '#6b4a2e', '#8a5a3a', '#2f5a5a'];
+let BOOKS = ['#7a2633', '#2e4a6b', '#3f6b3a', '#a07830', '#5a3d6b', '#6b4a2e', '#8a5a3a', '#2f5a5a'];
 
 function rng(seed) {
   return function () {
@@ -80,30 +80,34 @@ function buildBackground(VW, VH, OX, OY) {
   const g = c.getContext('2d');
   g.translate(OX, OY);
   const L = -OX, R = VW - OX, T = -OY, B = VH - OY;
+  const P = roomPart;
 
-  drawWall(g, L, R, T);
-  drawWainscot(g, L, R);
-  drawFloor(g, L, R, B);
+  P('wall')(g, L, R, T);
+  P('wainscot')(g, L, R);
+  P('floor')(g, L, R, B);
 
-  // stone pillars, sconces and more shelves just outside the core, seen on wide screens
-  [-16, 260].forEach((x) => { if (x + 12 > L && x < R) drawPillar(g, x); });
-  [-44, 296].forEach((x) => { if (x + 3 > L && x - 3 < R) drawSconce(g, x, 22); });
+  // pillars, lamps and more shelves just outside the core, seen on wide screens
+  [-16, 260].forEach((x) => { if (x + 12 > L && x < R) P('pillar')(g, x); });
+  [-44, 296].forEach((x) => { if (x + 3 > L && x - 3 < R) P('sconce')(g, x, 22); });
+  P('shelves')(g, L, R);
+  P('window')(g);
+  P('shelfProps')(g);
+  P('banner')(g, 37, 6);
+  P('chart')(g, 210, 14);
+  P('bust')(g, 233, 28);
+  P('doorFrame')(g);
+  P('sconce')(g, 98, 22);
+  P('sconce')(g, 158, 22);
+  P('rug')(g);
+  P('floorProps')(g);
+  return c;
+}
+
+function drawShelves(g, L, R) {
   if (L < -60) drawShelf(g, -110, 12, 46, 46, 31);
   if (R > 316) drawShelf(g, 320, 12, 46, 46, 53);
-
-  drawWindow(g);
   drawShelf(g, 48, 12, 46, 46, 7, [[0, 76, 92], [2, 51, 64]]);
   drawShelf(g, 162, 12, 46, 46, 19, [[1, 165, 176], [0, 192, 205], [2, 194, 205]]);
-  drawShelfProps(g);
-  drawBanner(g, 37, 6);
-  drawStarChart(g, 210, 14);
-  drawBust(g, 233, 28);
-  drawDoorFrame(g);
-  drawSconce(g, 98, 22);
-  drawSconce(g, 158, 22);
-  drawRug(g);
-  drawFloorProps(g);
-  return c;
 }
 
 function drawWall(g, L, R, T) {
@@ -514,6 +518,32 @@ function drawFloorProps(g) {
   rect(g, 230, 105, 17, 2, PX.wickerDark); rect(g, 230, 105, 17, 1, PX.wicker);
 }
 
+// ---------- rooms ----------
+// Every room shares one layout (door, window, two shelves, table, chairs); a room swaps the palette
+// and any of the drawing functions below. rooms.js adds the other rooms.
+const BASE_PX = { ...PX };
+const BASE_BOOKS = BOOKS.slice();
+const ROOMS = {
+  library: {
+    name: 'The Library', blurb: 'A candlelit castle library on a starry night.',
+    parts: {
+      wall: drawWall, wainscot: drawWainscot, floor: drawFloor, pillar: drawPillar, shelves: drawShelves,
+      window: drawWindow, shelfProps: drawShelfProps, banner: drawBanner, chart: drawStarChart, bust: drawBust,
+      doorFrame: drawDoorFrame, sconce: drawSconce, rug: drawRug, floorProps: drawFloorProps,
+      door: (g, open) => drawDoor(g, open), lamp: (g, x, y, t, seed) => drawFlame(g, x, y, t, seed),
+      starOk: () => true,
+    },
+    windowGlow: '70,100,190',
+  },
+};
+let ROOM = ROOMS.library;
+const roomPart = (name) => ROOM.parts[name] || ROOMS.library.parts[name];
+function useRoom(id) {
+  ROOM = ROOMS[id] || ROOMS.library;
+  Object.assign(PX, BASE_PX, ROOM.px || {});
+  BOOKS.length = 0; BOOKS.push(...(ROOM.books || BASE_BOOKS));
+}
+
 // ---------- dynamic pieces ----------
 function drawDoor(g, open) {
   // door panel swings inward: full width when closed, a thin sliver when open
@@ -839,6 +869,31 @@ const Scene = {
     this.spotMask = buildSpotMask(VW, VH, OX, OY);
   },
 
+  // Switch rooms and redraw the static background at the current size.
+  setRoom(id) {
+    useRoom(id);
+    const v = this.view;
+    if (this.canvas && this.bg) this.bg = buildBackground(v.VW, v.VH, v.OX, v.OY);
+  },
+
+  // A still picture of a room at the core size, for the room picker.
+  preview(id) {
+    const was = Object.keys(ROOMS).find((k) => ROOMS[k] === ROOM);
+    useRoom(id);
+    const c = buildBackground(W, H, 0, 0);
+    const g = c.getContext('2d');
+    roomPart('door')(g, 0);
+    drawBackChair(g);
+    drawTable(g, 0, true);
+    drawSideChair(g, 59, 'right'); drawSideChair(g, 196, 'left');
+    drawPlayerChair(g);
+    const lamp = roomPart('lamp');
+    lamp(g, 98, 22, 0, 1); lamp(g, 158, 22, 0, 2); drawFlame(g, 35, 105, 0, 5);
+    g.fillStyle = 'rgba(8,5,18,0.12)'; g.fillRect(0, 0, W, H);
+    useRoom(was);
+    return c;
+  },
+
   toScreen(x, y) {
     const v = this.view;
     return { x: v.left + (x + v.OX) * v.s, y: v.top + (y + v.OY) * v.s };
@@ -896,12 +951,14 @@ const Scene = {
     g.drawImage(this.bg, -v.OX, -v.OY);
 
     // twinkling stars
-    this.stars.forEach((s) => { if (Math.floor(t * 1.5 + s.p) % 5 !== 0) rect(g, s.x, s.y, 1, 1, PX.star); });
+    const starOk = roomPart('starOk');
+    this.stars.forEach((s) => { if (starOk(s) && Math.floor(t * 1.5 + s.p) % 5 !== 0) rect(g, s.x, s.y, 1, 1, PX.star); });
 
-    drawDoor(g, this.door);
+    roomPart('door')(g, this.door);
     if (lit) {
-      drawFlame(g, 98, 22, t, 1); drawFlame(g, 158, 22, t, 2); drawFlame(g, 35, 105, t, 5);
-      if (v.OX > 40) { drawFlame(g, -44, 22, t, 3); drawFlame(g, 296, 22, t, 4); }
+      const lamp = roomPart('lamp');
+      lamp(g, 98, 22, t, 1); lamp(g, 158, 22, t, 2); drawFlame(g, 35, 105, t, 5);
+      if (v.OX > 40) { lamp(g, -44, 22, t, 3); lamp(g, 296, 22, t, 4); }
     }
 
     const walkers = this.actors.filter((a) => a.state === 'walking');
@@ -973,7 +1030,7 @@ const Scene = {
       [[64, 30], [50, 23], [36, 16], [22, 10]].forEach(([rx, ry], i) => ellipse(g, 128, 82, rx + (flick === i % 3 ? 1 : 0), ry, `rgba(255,150,60,${a})`));
       [[16, 12], [9, 7]].forEach(([rx, ry]) => { ellipse(g, 98, 20, rx, ry, `rgba(255,150,60,${a})`); ellipse(g, 158, 20, rx, ry, `rgba(255,150,60,${a})`); ellipse(g, 35, 104, rx, ry, `rgba(255,150,60,${a})`); });
       // cool moonlight around the window
-      ellipse(g, 132, 20, 22, 18, `rgba(70,100,190,${(0.05 * this.light).toFixed(3)})`);
+      ellipse(g, 132, 20, 22, 18, `rgba(${ROOM.windowGlow || '70,100,190'},${(0.05 * this.light).toFixed(3)})`);
       // dust drifting through the candlelight
       for (let i = 0; i < 22; i++) {
         const h1 = hash(i, 1), h2 = hash(i, 2), h3 = hash(i, 3);

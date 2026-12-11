@@ -566,6 +566,7 @@ modal.addEventListener('click', (e) => {
   if (act === 'archive') openArchive();
   if (act === 'arch-close') { if (S.phase === 'results') showResults(true); else closeModal(); }
   if (act === 'arch-table') { const n = +b.dataset.n; location.href = location.pathname + (n === liveNo ? '' : `?no=${n}`); }
+  if (act === 'room') pickRoom(b.dataset.room);
   if (act === 'dev-unlock') devTryCode();
   if (act === 'dev-table') location.search = `?table=${b.dataset.n}`;
   if (act === 'dev-live') location.search = '';
@@ -599,6 +600,36 @@ function openArchive() {
       </button>`;
     }).join('')}
     </div>`, 'dev-card arch-card');
+}
+
+/* ============ ROOM PICKER ============ */
+// The paintbrush in the top-left corner repaints the room. The choice is kept on this device.
+const ROOM_KEY = 'tabula.room';
+const savedRoom = (() => { try { const r = localStorage.getItem(ROOM_KEY); return ROOMS[r] ? r : 'library'; } catch (e) { return 'library'; } })();
+let roomNow = savedRoom;
+const roomPics = {};
+function openRooms() {
+  openModal(`
+    <button class="x" data-act="close" aria-label="Close">✕</button>
+    <h2 class="howto-h">Choose a room</h2>
+    <p class="howto-p">Same table, same thinkers. Pick where tonight's debate happens.</p>
+    <div class="rooms">${Object.keys(ROOMS).map((id) => {
+      if (!roomPics[id]) roomPics[id] = Scene.preview(id).toDataURL();
+      const r = ROOMS[id];
+      return `
+      <button class="room-opt ${id === roomNow ? 'on' : ''}" data-act="room" data-room="${id}" aria-pressed="${id === roomNow}">
+        <img src="${roomPics[id]}" alt="">
+        <b>${esc(r.name)}</b><span>${esc(r.blurb)}</span>
+      </button>`;
+    }).join('')}
+    </div>`, 'dev-card room-card');
+}
+function pickRoom(id) {
+  if (!ROOMS[id]) return;
+  roomNow = id;
+  try { localStorage.setItem(ROOM_KEY, id); } catch (e) { /* ignore */ }
+  Scene.setRoom(id);
+  closeModal();
 }
 
 /* ============ DEV PANEL ============ */
@@ -824,6 +855,7 @@ $('#archive-btn').addEventListener('click', () => { Sound.play('click'); openArc
 // Dev button in the top-left corner: shows which table a dev session is playing.
 if (devTable) { $('#dev-btn').textContent = `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
+$('#room-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openRooms(); });
 $('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });
 $('#home-panel').addEventListener('pointerover', (e) => { const b = e.target.closest('[data-seat]'); hoverSeat(b && S.phase === 'home' ? b.dataset.seat : null); });
 $('#home-panel').addEventListener('pointerout', (e) => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-seat]')) hoverSeat(null); });
@@ -831,6 +863,7 @@ $('#home-panel').addEventListener('focusin', (e) => { const b = e.target.closest
 $('#home-panel').addEventListener('focusout', () => hoverSeat(null));
 
 Scene.sound = (name, arg) => Sound.play(name, arg);
+Scene.setRoom(savedRoom);
 Scene.init(canvas);
 Scene.setPanel(panel);
 layout();
