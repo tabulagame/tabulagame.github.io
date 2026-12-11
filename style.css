@@ -128,6 +128,34 @@ button { font: inherit; color: inherit; }
   animation: logo-bob 2.4s steps(2) infinite;
 }
 @keyframes logo-bob { 50% { transform: translateY(calc(var(--u) * -0.75)); } }
+.logo { display: inline-block; position: relative; }
+
+/* special edition tag: a little flag ribbon stamped over the end of the logo */
+.edition-tag {
+  position: absolute; right: -3.4em; bottom: -0.55em;
+  display: flex; align-items: center; gap: 0.7em;
+  padding: 0.55em 0.9em 0.65em 0.55em;
+  font-family: var(--head); font-size: max(10px, calc(var(--u) * 2.6)); letter-spacing: 0.1em;
+  color: #fbf6ec; background: #c8323c; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 2px 0 #6e1620;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 -4px 0 0 #96222c, inset 0 3px 0 0 #e8606a,
+    0 7px 0 0 rgba(0, 0, 0, 0.45);
+  transform: rotate(-7deg);
+  animation: edition-stamp 0.45s steps(4) 0.7s both;
+}
+.edition-tag[hidden] { display: none; }
+.et-star {
+  display: grid; place-items: center; width: 1.7em; height: 1.7em; background: #23408c;
+  box-shadow: inset 0 -3px 0 0 #172c66, inset 0 2px 0 0 #3a5cb0;
+}
+.et-star svg { width: 1em; height: 1em; fill: #fbf6ec; display: block; }
+@keyframes edition-stamp {
+  0% { opacity: 0; transform: rotate(-7deg) scale(2.4); }
+  60% { opacity: 1; transform: rotate(-7deg) scale(0.9); }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
 .logo-rule {
   display: flex; align-items: center; justify-content: center; gap: 0.8em;
   font-family: var(--head); font-size: max(9px, calc(var(--u) * 1.9)); color: var(--parch-d);
@@ -379,6 +407,8 @@ button { font: inherit; color: inherit; }
 body.stack .home-logo { top: 60px; }
 body.stack .logo-rule { margin-bottom: 8px; }
 body.stack .tagline { margin-top: 10px; font-size: 14px; padding: 0 16px; }
+body.stack .edition-tag { font-size: 8px; right: -3.4em; bottom: -1.7em; }
+body.stack .has-edition .tagline { margin-top: 22px; }
 body.stack .place-card { width: auto; min-width: 60px; padding: 0 6px 7px; }
 body.stack .pc-fold { margin: 0 -6px 6px; height: 5px; }
 body.stack .pc-title { display: none; }

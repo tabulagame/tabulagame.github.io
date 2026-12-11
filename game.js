@@ -241,6 +241,14 @@ function positionTags() {
 // chair, and the big button sits over your own chair.
 function renderHome() {
   $('#home-no').textContent = dayNo;
+  // Special editions (e.g. No. 29, America) stamp a tag on the logo and bring their own tagline.
+  const tag = $('#edition-tag');
+  tag.hidden = !day.edition;
+  $('.home-logo').classList.toggle('has-edition', !!day.edition);
+  if (day.edition) {
+    tag.innerHTML = `<i class="et-star"><svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M3 0h1v2H3zM0 2h7v1H0zM1 3h5v1H1zM2 4h3v1H2zM1 5h2v1H1zM4 5h2v1H4zM0 6h2v1H0zM5 6h2v1H5z"/></svg></i>${esc(day.edition)}`;
+  }
+  if (day.tagline) $('#tagline').textContent = day.tagline;
   const date = (archiveNo ? tableDate(dayNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#home-panel').innerHTML = panel.map((p, i) => `
     <button class="place-card" data-about="${p.id}" data-seat="${p.seat}" style="--c:${T(p.id).color};--i:${i}" title="About ${esc(T(p.id).name)}">
@@ -685,7 +693,7 @@ function openHowTo() {
 }
 
 function shareText() {
-  const lines = [`🏛️ TABULA No. ${dayNo}`];
+  const lines = [`🏛️ TABULA No. ${dayNo}${day.edition === 'America' ? ' · 🇺🇸 America' : day.edition ? ` · ${day.edition}` : ''}`];
   panel.forEach((p) => {
     const row = S.rounds.map((r) => (r.preds[p.id] === r.rulings[p.id] ? '🟩' : '🟥')).join('');
     lines.push(`${row} ${T(p.id).short}`);

@@ -29,7 +29,11 @@ There's nothing to build. Fonts load from Google Fonts.
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
 - `game.js`: daily logic, question flow, saving, results and share text
 
-Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (28 so far).
+Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (29 so far).
+
+**Special editions:** a table can set `edition` (e.g. `'America'`) and `tagline` in `DAYS`. The home screen then stamps
+an edition tag on the logo, swaps in the tagline, and the share text names the edition. No. 29 is the America edition
+(Gill, Massie, Withers).
 
 **Before launch** (`DAILY = false` at the top of game.js) every player gets table No. 1 and it does not
 change by date. To start daily tables, set `DAILY = true` and `LAUNCH` to the date of No. 1; tables then

@@ -1101,6 +1101,54 @@ const THINKERS = {
     tags: ['Victory', 'Duty', 'Honor'],
     sprite: { dress: 'coat', coat: '#8a7a58', hair: '#2a2426', beard: false },
   },
+  gill: {
+    name: 'Brandon Gill',
+    short: 'Gill',
+    years: 'born 1994',
+    place: 'Texas, United States',
+    title: 'The Young Gun',
+    color: '#e07068',
+    idea:
+      'Gill was raised on a ranch in Texas and ran the conservative Dartmouth Review in college. He worked as an investment banker in New York, then founded a pro-Trump news site, the D.C. Enquirer. He is married to the daughter of the filmmaker Dinesh D\'Souza. ' +
+      'Elected to Congress in 2024 with Trump\'s endorsement, he became the youngest Republican in the House. He joined the Freedom Caucus, filed a bill to put Trump\'s face on the $100 bill, and led a push to impeach a federal judge who ruled against the president, which drew a rare rebuke from Chief Justice John Roberts. ' +
+      'He has called for an end to Muslim immigration and told Zohran Mamdani, then running for mayor of New York, to "go back to the Third World." Many condemned the remarks as bigoted.',
+    asks: 'Does this put America first?',
+    work: 'His votes, bills and posts (2025– )',
+    tags: ['America First', 'Secure border', 'Loyalty'],
+    sprite: { dress: 'coat', coat: '#24304e', hair: '#3a2a22', beard: false },
+  },
+  massie: {
+    name: 'Thomas Massie',
+    short: 'Massie',
+    years: 'born 1971',
+    place: 'Kentucky, United States',
+    title: 'Mr. No',
+    color: '#a8c878',
+    idea:
+      'Massie grew up in a small Kentucky town and studied engineering at MIT, where he invented ways to let people "touch" objects inside a computer. He turned that into a company with 24 patents, sold it, and went home to Kentucky. ' +
+      'In Congress from 2012, he earned the nickname "Mr. No" by voting against bills, often alone, that he thought unconstitutional or unaffordable. He forced members back to Washington to vote on the 2020 pandemic relief bill, and teamed up with the Democrat Ro Khanna to force the release of the Epstein files. ' +
+      'Critics said his lone "no" votes, such as against sanctions on North Korea, put purity ahead of results. After he broke with President Trump, Trump backed a challenger who beat him in 2026 in the most expensive House primary ever.',
+    asks: 'Is it constitutional, and can we afford it?',
+    work: 'His votes, speeches and posts (2012–2027)',
+    tags: ['Constitution', 'Liberty', 'Debt hawk'],
+    sprite: { dress: 'coat', coat: '#4a5262', hair: '#7a6e64', beard: false },
+  },
+  withers: {
+    name: 'Dean Withers',
+    short: 'Withers',
+    years: 'born 2004',
+    place: 'Colorado, United States',
+    title: 'The Debater',
+    color: '#78b0e8',
+    idea:
+      'Withers grew up in Grand Junction, Colorado, went to Catholic school, and backed Donald Trump before he was old enough to vote. After moving to a public high school in 2018 he swung to the left, and he has called January 6 almost "the nail in the coffin." ' +
+      'He left the University of Colorado to stream full time before the 2024 election, and became known for taking on whole rooms of conservatives in Jubilee\'s "Surrounded" debates. He has millions of followers on TikTok and YouTube and writes a political newsletter. ' +
+      'Critics call him a partisan entertainer rather than a thinker. In 2024, racist and homophobic messages he had written as a teenager resurfaced; he confirmed they were real and apologized.',
+    asks: 'Who pays the price for this?',
+    work: 'His livestreams, TikToks and Substack newsletter (2023– )',
+    tags: ['Liberal', 'Debate', 'Gen Z'],
+    sprite: { dress: 'coat', coat: '#5a6070', hair: '#6a4a32', beard: false },
+  },
 };
 
 const DAYS = [
@@ -4147,6 +4195,117 @@ const DAYS = [
               'In his "Atoms for Peace" speech at the United Nations, Eisenhower proposed that nuclear powers give materials to an international agency, to be used for electricity, farming and medicine. ' +
               'The atom, he said, should be put "into the hands of those who will know how to strip its military casing and adapt it to the arts of peace."',
             source: 'Address to the UN General Assembly, Dec. 8, 1953',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // America edition: the home screen shows an "America" tag on the logo and its own tagline.
+    edition: 'America',
+    tagline: 'Three Americans. Three hard questions. One empty seat.',
+    panel: [
+      { id: 'gill', seat: 'left' },
+      { id: 'massie', seat: 'back' },
+      { id: 'withers', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Undeclared War',
+        prompt:
+          'The president has bombed a rival country\'s nuclear sites without asking Congress, and the two countries are now at war. Fuel prices are climbing. Where do you stand?',
+        options: [
+          { k: 'A', text: 'Nobody wins a war like this. Ordinary people on both sides pay for it, and it will only get worse' },
+          { k: 'B', text: 'Stand by the commander in chief. Higher fuel prices are a small, temporary price for stopping a nuclear threat' },
+          { k: 'C', text: 'Only Congress can take the country to war. Vote to bring the troops home, whoever is president' },
+        ],
+        rulings: {
+          gill: {
+            answer: 'B',
+            why:
+              'Gill voted against the resolutions to pull American forces out of the war with Iran in 2026. ' +
+              'Asked about the cost at home, he called the war "a temporary blip in fuel prices" and blamed Democrats for holding back American energy production.',
+            source: 'House votes on the Iran war powers resolutions (2026) and Fox News interview, Oct. 2026',
+          },
+          massie: {
+            answer: 'C',
+            why:
+              'Massie called the strikes "acts of war unauthorized by Congress." The Constitution gives Congress alone the power to declare war, he argued, whichever party holds the White House. ' +
+              'He was one of only a handful of Republicans to vote for the resolutions, passed by the House in June and July 2026, directing the president to end the hostilities.',
+            source: 'Statement, Feb. 28, 2026, and House votes of June 3 and July 23, 2026',
+          },
+          withers: {
+            answer: 'A',
+            why:
+              'When America bombed Iran\'s nuclear sites in June 2025, Withers titled his newsletter "Nobody Won the War on Iran," wrote about what the war did to the people of Tehran, and warned that "it\'s going to get a whole lot worse from here on out." ' +
+              'When the war widened in 2026, he told his followers to expect it to hurt them too.',
+            source: 'Substack, "Nobody Won the War on Iran," June 27, 2025, and TikTok, March 2026',
+          },
+        },
+      },
+      {
+        title: 'The Fourth of July Bill',
+        prompt:
+          'Congress has one enormous bill: tax cuts, record money for the border, new work rules for health care and food aid for the poor, and trillions of dollars in new borrowing. The president wants it signed by the Fourth of July. How do you vote?',
+        options: [
+          { k: 'A', text: 'Yes. It keeps the promises the voters elected us to keep' },
+          { k: 'B', text: 'No. It piles trillions onto a debt our children will have to pay' },
+          { k: 'C', text: 'No. It makes life harder and more expensive for poorer Americans' },
+        ],
+        rulings: {
+          gill: {
+            answer: 'A',
+            why:
+              'Gill voted for the One Big Beautiful Bill Act when it passed the House 218–214 on July 3, 2025. ' +
+              'He said it delivered what voters had asked for in November, including record funding for the border wall, more deportations and tax relief.',
+            source: 'Press release on his vote, July 3, 2025',
+          },
+          massie: {
+            answer: 'B',
+            why:
+              'Massie called the bill a "debt bomb ticking": it raised the government\'s borrowing limit by trillions of dollars. ' +
+              'He was one of only two Republicans to vote against the final version in the House, putting him at odds with the president and nearly his whole party.',
+            source: 'Remarks reported by The Hill, May 22, 2025, and House vote, July 3, 2025',
+          },
+          withers: {
+            answer: 'C',
+            why:
+              'On the day it became law, Withers wrote that with its cuts to Medicaid and food aid, "things are about to get more expensive, more dire, and more downright annoying." ' +
+              'When conservatives floated a second bill, he called it "the last bill, but worse," one that would "make America worse for lower income Americans and students."',
+            source: 'Substack, "Big, Ugly, and Becoming the Law," July 4, 2025, and "do we really need a sequel to this," Aug. 20, 2025',
+          },
+        },
+      },
+      {
+        title: 'Liberation Day',
+        prompt:
+          'The president announces steep taxes on goods from abroad, even from close allies like Canada, to bring factories home. Stock markets plunge and prices start to rise. What should happen now?',
+        options: [
+          { k: 'A', text: 'Make Congress vote. Tariffs are taxes on Americans, and only Congress can raise taxes' },
+          { k: 'B', text: 'Admit it was a mistake. The whole rollout is a fiasco' },
+          { k: 'C', text: 'Hold steady. Bringing jobs home is worth some short-term pain, so don\'t panic' },
+        ],
+        rulings: {
+          gill: {
+            answer: 'C',
+            why:
+              'Gill argued that factory jobs had been moving overseas for decades and that bringing them home was worth some turbulence. Trump had warned of "short-term economic disruptions," he told listeners, and his advice was "don\'t panic." ' +
+              'When Canada hit back with its own tariffs, he pointed out that its whole economy is smaller than Texas\'s.',
+            source: 'Radio interview on the tariffs (2025) and posts on X',
+          },
+          massie: {
+            answer: 'A',
+            why:
+              '"Tariffs are a tax on American consumers," Massie said. When House leaders used procedural tricks to block votes on the president\'s tariff emergencies, he called it a "total and complete retreat of our constitutional duty to vote on taxes." ' +
+              'In February 2026 he joined Democrats to defeat the maneuver, and the House voted to end the emergency behind the tariffs on Canada.',
+            source: 'Remarks, Sept. 2025, and House votes of Feb. 10–11, 2026',
+          },
+          withers: {
+            answer: 'B',
+            why:
+              'As the "Liberation Day" tariffs sent markets tumbling in April 2025, Withers covered them in back-to-back newsletters, the second titled "The Trump Tariff Fiasco." ' +
+              'He treated them not as a bold plan with growing pains but as a blunder.',
+            source: 'Substack, "Liberation Day Tariffs" and "The Trump Tariff Fiasco," Apr. 11 and 14, 2025',
           },
         },
       },
