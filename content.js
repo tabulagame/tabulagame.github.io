@@ -831,6 +831,276 @@ const THINKERS = {
     tags: ['Science', 'Persistence', 'Service'],
     sprite: { dress: 'coat', coat: '#24222a', hair: '#8a7a6a', beard: false },
   },
+  suntzu: {
+    name: 'Sun Tzu',
+    short: 'Sun Tzu',
+    years: 'c. 544–496 BCE',
+    place: 'China',
+    title: 'The Tactician',
+    color: '#b8a060',
+    idea:
+      'By tradition, Sun Tzu was a general who served the king of Wu while China\'s states fought each other for power. Historians aren\'t sure he existed, and his followers may have finished the book credited to him. ' +
+      'The Art of War treats war as a matter of life and death for the state, to be studied coldly: know the enemy and know yourself, win by deception and timing, and, best of all, win without fighting. ' +
+      'Generals, and later business leaders, still read it 2,500 years on.',
+    asks: 'How do I win at the least cost?',
+    work: 'The Art of War (c. 5th century BCE)',
+    tags: ['Strategy', 'Deception', 'Know your enemy'],
+    sprite: { dress: 'robe', coat: '#5a4a38', hair: '#1e1a1a', beard: true },
+  },
+  ashoka: {
+    name: 'Ashoka',
+    short: 'Ashoka',
+    years: 'c. 304–232 BCE',
+    place: 'India',
+    title: 'The Repentant Emperor',
+    color: '#e0c890',
+    idea:
+      'Ashoka ruled the Maurya Empire, which covered most of India. Early in his reign he conquered the kingdom of Kalinga in a war that killed 100,000 people. ' +
+      'Horrified by what he had done, he turned to Buddhism and to what he called dhamma: honesty, kindness and respect for every faith. He had his laws, and his regret, carved on rocks and pillars across the empire, and he built wells, rest houses and hospitals for people and animals. ' +
+      'But he kept his army, and he warned the peoples on his borders that he could still use it.',
+    asks: 'Is this righteous, and does it serve the people?',
+    work: 'His rock and pillar edicts',
+    tags: ['Dhamma', 'Nonviolence', 'Welfare'],
+    sprite: { dress: 'robe', coat: '#c89a48', hair: '#1e1a1a', beard: false, skin: '#a8724c' },
+  },
+  paine: {
+    name: 'Thomas Paine',
+    short: 'Paine',
+    years: '1737–1809',
+    place: 'England, America and France',
+    title: 'The Pamphleteer',
+    color: '#d07a50',
+    idea:
+      'Paine was the son of an English corset-maker and was sacked as a tax collector before he sailed to America in 1774. His pamphlet Common Sense (1776) sold in huge numbers and turned colonists toward independence. ' +
+      'In Rights of Man he defended the French Revolution and argued that every government must rest on the consent of the living. He was elected to France\'s revolutionary assembly, then imprisoned during the Terror. ' +
+      'He attacked organized religion in The Age of Reason, which cost him most of his friends; only a handful of people came to his funeral.',
+    asks: 'Does this respect the rights of every person alive today?',
+    work: 'Common Sense (1776) and Rights of Man (1791)',
+    tags: ['Natural rights', 'Republic', 'Common people'],
+    sprite: { dress: 'coat', coat: '#5a4030', hair: '#c8c4bc', beard: false },
+  },
+  robespierre: {
+    name: 'Maximilien Robespierre',
+    short: 'Robespierre',
+    years: '1758–1794',
+    place: 'France',
+    title: 'The Incorruptible',
+    color: '#7090c8',
+    idea:
+      'Robespierre was a lawyer from Arras who became the most famous leader of the French Revolution. Called "the Incorruptible" for his honesty, he spoke for the vote for poor men, against slavery in the colonies and, at first, against the death penalty. ' +
+      'As France faced foreign and civil war, he became a leader of the Committee of Public Safety and defended the Terror, in which some 17,000 people were officially executed, many after sham trials. ' +
+      'In 1794 his colleagues turned on him, and he was guillotined.',
+    asks: 'Does this serve the people and protect the revolution?',
+    work: 'His speeches to the Convention and the Jacobin Club',
+    tags: ['Virtue', 'Popular sovereignty', 'Revolution'],
+    sprite: { dress: 'coat', coat: '#3a5a8a', hair: '#e8e4dc', beard: false },
+  },
+  fdr: {
+    name: 'Franklin D. Roosevelt',
+    short: 'FDR',
+    years: '1882–1945',
+    place: 'United States',
+    title: 'The New Dealer',
+    color: '#88a8d0',
+    idea:
+      'Roosevelt was elected president in 1932, in the depths of the Great Depression, and went on to win four elections, more than any other American president. His New Deal brought in insurance for bank deposits, Social Security, huge public works programs and new rights for unions, and he led the country through most of the Second World War. ' +
+      'Polio had left him unable to walk unaided, which he kept hidden from the public. ' +
+      'He also ordered 120,000 Japanese Americans into camps, kept America\'s doors largely closed to Jewish refugees, and tried to pack the Supreme Court when it struck down his programs.',
+    asks: 'Will this put people back to work and restore their confidence?',
+    work: 'His speeches and fireside chats',
+    tags: ['New Deal', 'Experimentation', 'Security'],
+    sprite: { dress: 'coat', coat: '#3a4050', hair: '#b8b0a8', beard: false },
+  },
+  keynes: {
+    name: 'John Maynard Keynes',
+    short: 'Keynes',
+    years: '1883–1946',
+    place: 'England',
+    title: 'The Economist',
+    color: '#b89ad8',
+    idea:
+      'Keynes was a Cambridge economist who changed how governments fight slumps. In The General Theory (1936) he argued that an economy can get stuck with mass unemployment: when people stop spending, nobody\'s income comes back to them. The cure is for governments to borrow and spend in bad times. ' +
+      'He mocked the idea that things always sort themselves out eventually: "In the long run we are all dead." He helped design the postwar world economy at Bretton Woods. ' +
+      'Critics say his ideas gave governments an excuse to run up debts even in good times, and for years he was a leading member of Britain\'s Eugenics Society.',
+    asks: 'Is there enough spending to put everyone to work?',
+    work: 'The General Theory of Employment, Interest and Money (1936)',
+    tags: ['Demand', 'Public works', 'Full employment'],
+    sprite: { dress: 'coat', coat: '#3a3840', hair: '#4a3a30', beard: false },
+  },
+  hayek: {
+    name: 'Friedrich Hayek',
+    short: 'Hayek',
+    years: '1899–1992',
+    place: 'Austria and Britain',
+    title: 'The Critic of Planning',
+    color: '#90b890',
+    idea:
+      'Hayek grew up in Vienna, fought in the First World War, and spent much of his life arguing with Keynes. He believed that prices carry knowledge no planner could ever gather, and that free markets coordinate millions of people far better than governments can. ' +
+      'The Road to Serfdom (1944), which warned that central planning leads to tyranny, became a bestseller; he won the Nobel Prize in 1974 and inspired Thatcher and Reagan. He also supported a guaranteed minimum income for everyone. ' +
+      'Critics fault his advice in the Depression, which would have let it deepen, and his praise for General Pinochet\'s dictatorship in Chile.',
+    asks: 'Who really has the knowledge to decide this?',
+    work: 'The Road to Serfdom (1944)',
+    tags: ['Free markets', 'Spontaneous order', 'Rule of law'],
+    sprite: { dress: 'coat', coat: '#40444a', hair: '#d8d4cc', beard: false },
+  },
+  lky: {
+    name: 'Lee Kuan Yew',
+    short: 'Lee',
+    years: '1923–2015',
+    place: 'Singapore',
+    title: 'The Nation Builder',
+    color: '#d86868',
+    idea:
+      'Lee led Singapore from 1959 to 1990. When the tiny island was thrown out of Malaysia in 1965, few thought it could survive; by the time he stepped down it was one of the richest countries in Asia. ' +
+      'He housed most citizens in public flats, made English the language of work, and was ruthless about corruption. ' +
+      'He was just as ruthless with opponents: critics were sued into bankruptcy or detained without trial, and the press was kept on a tight leash.',
+    asks: 'Will this make the country strong enough to survive?',
+    work: 'From Third World to First (2000)',
+    tags: ['Meritocracy', 'Discipline', 'Clean government'],
+    sprite: { dress: 'coat', coat: '#e8e4dc', hair: '#2a2426', beard: false },
+  },
+  deng: {
+    name: 'Deng Xiaoping',
+    short: 'Deng',
+    years: '1904–1997',
+    place: 'China',
+    title: 'The Survivor',
+    color: '#a0b8a0',
+    idea:
+      'Deng joined the Communist revolution as a young man, was purged twice by Mao, and came back to lead China from 1978. ' +
+      'He let farmers sell their own crops and opened China to foreign trade and investment, beginning the fastest escape from poverty in history. It doesn\'t matter whether a cat is black or white, he liked to say, as long as it catches mice. ' +
+      'But he kept the Communist Party\'s monopoly on power, and in 1989 he backed the army\'s crushing of the Tiananmen Square protests, which killed hundreds and perhaps thousands of people.',
+    asks: 'Will this make the country richer without shaking its stability?',
+    work: 'Selected Works of Deng Xiaoping',
+    tags: ['Reform and opening', 'Pragmatism', 'Stability'],
+    sprite: { dress: 'coat', coat: '#4a4e4a', hair: '#1e1a1a', beard: false },
+  },
+  nehru: {
+    name: 'Jawaharlal Nehru',
+    short: 'Nehru',
+    years: '1889–1964',
+    place: 'India',
+    title: 'The Visionary',
+    color: '#f0b060',
+    idea:
+      'Nehru, a Cambridge-educated lawyer, joined Gandhi\'s independence movement and spent nearly nine years in British prisons. When India became independent in 1947 he became its first prime minister, and he served until his death. ' +
+      'He built India as a secular democracy, launched state-led five-year plans, and founded its leading institutes of science and technology. ' +
+      'Critics blame his planning and licensing for decades of slow growth, and his misjudgment of China for India\'s defeat in the 1962 border war.',
+    asks: 'Does this keep a free and varied country united?',
+    work: 'The Discovery of India (1946) and his speeches',
+    tags: ['Democracy', 'Planning', 'Non-alignment'],
+    sprite: { dress: 'coat', coat: '#d8ccb0', hair: '#f2efe6', beard: false, skin: '#c08a66' },
+  },
+  ford: {
+    name: 'Henry Ford',
+    short: 'Ford',
+    years: '1863–1947',
+    place: 'United States',
+    title: 'The Industrialist',
+    color: '#8890a8',
+    idea:
+      'Ford, a Michigan farm boy who loved machines, founded the Ford Motor Company in 1903. His Model T and moving assembly line made the car affordable for ordinary families and changed how the world makes things. He paid his workers twice the going rate, so that they could buy what they built. ' +
+      'He also published a newspaper that spread vicious antisemitic lies, later praised by Hitler, had company inspectors pry into his workers\' private lives, and used violence to fight unions.',
+    asks: 'Does this make things better and cheaper for everyone?',
+    work: 'My Life and Work (1922)',
+    tags: ['Mass production', 'High wages', 'Self-reliance'],
+    sprite: { dress: 'coat', coat: '#3a3e48', hair: '#c8c0b8', beard: false },
+  },
+  carnegie: {
+    name: 'Andrew Carnegie',
+    short: 'Carnegie',
+    years: '1835–1919',
+    place: 'Scotland and United States',
+    title: 'The Philanthropist',
+    color: '#c8a080',
+    idea:
+      'Carnegie came to America from Scotland as a poor boy of 12 and went to work in a cotton mill. He built the biggest steel company in the world, sold it in 1901 for $480 million, and then gave away most of his fortune, paying for libraries, universities and peace foundations. ' +
+      'He preached that the rich must spend their wealth for the public good. ' +
+      'Yet for much of his career his steelworkers labored twelve hours a day, seven days a week, and the deadly Homestead strike of 1892 broke out at his plant.',
+    asks: 'Does this help people help themselves?',
+    work: '"Wealth," known as The Gospel of Wealth (1889)',
+    tags: ['Philanthropy', 'Self-help', 'Competition'],
+    sprite: { dress: 'coat', coat: '#2a2a30', hair: '#e8e4e0', beard: true },
+  },
+  troosevelt: {
+    name: 'Theodore Roosevelt',
+    short: 'T. Roosevelt',
+    years: '1858–1919',
+    place: 'United States',
+    title: 'The Rough Rider',
+    color: '#c09860',
+    idea:
+      'A sickly child who built himself up through boxing and ranching, Roosevelt led the "Rough Riders" in the Spanish-American War and became, at 42, the youngest president. ' +
+      'He took on the giant corporations, protected about 230 million acres of land, built the Panama Canal and won the Nobel Peace Prize for ending a war between Russia and Japan. His rule in foreign affairs: "Speak softly and carry a big stick." ' +
+      'He was also an eager imperialist who held racist views of nonwhite peoples, and he dishonorably discharged 167 Black soldiers after the Brownsville affair without a trial.',
+    asks: 'Does this give everyone a square deal?',
+    work: 'His speeches, including "The New Nationalism" (1910)',
+    tags: ['Square Deal', 'Conservation', 'Big stick'],
+    sprite: { dress: 'coat', coat: '#5a4a38', hair: '#6a5040', beard: false },
+  },
+  wilson: {
+    name: 'Woodrow Wilson',
+    short: 'Wilson',
+    years: '1856–1924',
+    place: 'United States',
+    title: 'The Idealist',
+    color: '#a8b8e0',
+    idea:
+      'Wilson was a professor and president of Princeton University before he became president in 1913. He created the Federal Reserve, led America into the First World War "to make the world safe for democracy," and proposed the League of Nations, for which he won the Nobel Peace Prize, though the Senate refused to join it. ' +
+      'He also segregated much of the federal government, screened the pro-Klan film The Birth of a Nation at the White House, and jailed critics of the war.',
+    asks: 'Is this right, and will it make the world safer for democracy?',
+    work: 'The New Freedom (1913) and his Fourteen Points (1918)',
+    tags: ['Idealism', 'Competition', 'Self-determination'],
+    sprite: { dress: 'coat', coat: '#2a2a34', hair: '#b8b0a8', beard: false },
+  },
+  debs: {
+    name: 'Eugene V. Debs',
+    short: 'Debs',
+    years: '1855–1926',
+    place: 'United States',
+    title: 'The Union Man',
+    color: '#e06850',
+    idea:
+      'Debs left school at 14 to work on the railroads in Terre Haute, Indiana, and rose to lead a national railway union. Jailed for his part in the great Pullman strike of 1894, he read his way to socialism in his cell. ' +
+      'He ran for president five times as a Socialist, and was admired even by opponents for his kindness. He was jailed again for speaking against the First World War. ' +
+      'Critics thought his faith in a coming socialist commonwealth naive, and he had little to say about how industries owned by the public would actually be run.',
+    asks: 'Who does the work, and who gets the wealth?',
+    work: 'His speeches, including the Canton speech (1918)',
+    tags: ['Socialism', 'Labor', 'Antiwar'],
+    sprite: { dress: 'coat', coat: '#3a3a40', hair: '#c8b8a0', beard: false },
+  },
+  truman: {
+    name: 'Harry S. Truman',
+    short: 'Truman',
+    years: '1884–1972',
+    place: 'United States',
+    title: 'The Plain Speaker',
+    color: '#98b0c8',
+    idea:
+      'Truman, a Missouri farmer whose clothing shop went bust, fought in the First World War and became president when Roosevelt died in April 1945. ' +
+      'Within months he ordered the atomic bombs dropped on Hiroshima and Nagasaki, which killed well over 100,000 people, most of them civilians. He launched the Marshall Plan and NATO, desegregated the armed forces, and fired the country\'s most famous general for defying him. A sign on his desk read "The buck stops here." ' +
+      'He left office deeply unpopular, and his loyalty checks on government workers helped feed the anti-communist witch hunts.',
+    asks: 'Can I stand behind this decision?',
+    work: 'His speeches and Memoirs (1955–56)',
+    tags: ['Containment', 'Responsibility', 'Plain speaking'],
+    sprite: { dress: 'coat', coat: '#3a4048', hair: '#a8a098', beard: false },
+  },
+  macarthur: {
+    name: 'Douglas MacArthur',
+    short: 'MacArthur',
+    years: '1880–1964',
+    place: 'United States',
+    title: 'The Old Soldier',
+    color: '#c8b070',
+    idea:
+      'MacArthur graduated first in his class at West Point and became one of the most decorated American soldiers. He led the war against Japan in the Pacific, then governed occupied Japan, giving it a democratic constitution, votes for women and land reform. ' +
+      'In Korea his landing at Inchon turned the war, but he ignored warnings that China would join in. When he publicly challenged President Truman\'s policy, Truman fired him. ' +
+      'In 1932 he had used tanks and tear gas to drive protesting veterans and their families out of Washington, going further than the president had ordered.',
+    asks: 'What will it take to win?',
+    work: 'His speeches and Reminiscences (1964)',
+    tags: ['Victory', 'Duty', 'Honor'],
+    sprite: { dress: 'coat', coat: '#8a7a58', hair: '#2a2426', beard: false },
+  },
 };
 
 const DAYS = [
@@ -3114,6 +3384,769 @@ const DAYS = [
               'After the First World War, Curie served on the League of Nations\' International Committee on Intellectual Cooperation, which worked to connect the world\'s scientists, universities and libraries. ' +
               'Shared science, she believed, could build understanding between nations.',
             source: 'League of Nations Committee on Intellectual Cooperation, 1922–1934',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 22 ----
+  {
+    panel: [
+      { id: 'churchill', seat: 'left' },
+      { id: 'suntzu', seat: 'back' },
+      { id: 'ashoka', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Border Grab',
+        prompt:
+          'A neighboring country has seized a strip of your land. Your army is stronger than theirs. What do you do?',
+        options: [
+          { k: 'A', text: 'Win without a battle: wreck their plans and break up their alliances until they have to back down' },
+          { k: 'B', text: 'Forgive what can be forgiven and offer friendship, while letting them know you still have the strength to punish' },
+          { k: 'C', text: 'Stand firm and be ready to fight. Giving way to an aggressor only invites the next demand' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'C',
+            why:
+              'When Britain and France let Hitler take part of Czechoslovakia at Munich in 1938, Churchill told Parliament: "We have sustained a total and unmitigated defeat." ' +
+              'Every concession to an aggressor, he warned, only fed the next demand; peace would come from strength and the will to use it.',
+            source: 'Speech in the House of Commons on the Munich Agreement, Oct. 5, 1938',
+          },
+          suntzu: {
+            answer: 'A',
+            why:
+              '"Supreme excellence consists in breaking the enemy\'s resistance without fighting," Sun Tzu wrote. ' +
+              'The best general attacks the enemy\'s plans, and next his alliances. Fighting his army in the field comes after that, and besieging walled cities is worst of all.',
+            source: 'The Art of War, ch. 3, "Attack by Stratagem"',
+          },
+          ashoka: {
+            answer: 'B',
+            why:
+              'After his conquest of Kalinga, Ashoka had his remorse carved in stone. He declared that he would forgive wrongdoers as far as they could be forgiven, and that the best conquest is won by dhamma (righteousness), not by arms. ' +
+              'But in the same edict he reminded the forest peoples on his borders that, for all his remorse, he still had the power to punish.',
+            source: 'Rock Edict XIII (c. 256 BCE)',
+          },
+        },
+      },
+      {
+        title: 'The Spy Budget',
+        prompt:
+          'Your government can greatly expand its intelligence service. Where should the effort go?',
+        options: [
+          { k: 'A', text: 'Turn it toward your own people\'s needs: have officials bring you their problems at any hour' },
+          { k: 'B', text: 'Put your best minds to breaking the enemy\'s codes, and give them everything they ask for' },
+          { k: 'C', text: 'Pay generously for agents inside the enemy\'s camp. Nothing in war is cheaper than good information' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'B',
+            why:
+              'When the codebreakers at Bletchley Park wrote to Churchill in 1941 that they were short of staff, he ordered: "Make sure they have all they want on extreme priority and report to me that this has been done." ' +
+              'He headed the note "Action this day." Their work reading German codes helped win the war.',
+            source: 'Minute to General Ismay, Oct. 21, 1941',
+          },
+          suntzu: {
+            answer: 'C',
+            why:
+              'Sun Tzu\'s last chapter is about spies. War costs a fortune every day, so a ruler who stays ignorant of the enemy because he grudges "a hundred ounces of silver" for spies shows "the height of inhumanity." ' +
+              'Foreknowledge, he wrote, can\'t come from spirits; it must come from people.',
+            source: 'The Art of War, ch. 13, "The Use of Spies"',
+          },
+          ashoka: {
+            answer: 'A',
+            why:
+              'Ashoka ordered that his reporters bring him news of the people\'s affairs at all times, whether he was eating, in his private rooms or in his garden, so that he could deal with it at once. ' +
+              'Working for the welfare of the whole world, he wrote, was his duty, and he was never satisfied with how much he had done.',
+            source: 'Rock Edict VI (c. 256 BCE)',
+          },
+        },
+      },
+      {
+        title: 'The Bad News',
+        prompt:
+          'Your country is at war, and the fighting has gone badly. Many soldiers have died. What should the people be told?',
+        options: [
+          { k: 'A', text: 'The hard truth, plainly. Then ask them for the courage to see it through' },
+          { k: 'B', text: 'As little as possible, even within the army. In war, secrecy and deception win battles' },
+          { k: 'C', text: 'Admit openly how much suffering the war has caused, and your own regret for it' },
+        ],
+        rulings: {
+          churchill: {
+            answer: 'A',
+            why:
+              'Taking office in May 1940 as France was falling, Churchill told Parliament: "I have nothing to offer but blood, toil, tears and sweat." ' +
+              'After the rescue at Dunkirk he warned that "wars are not won by evacuations." He trusted people to bear the truth, and asked them to fight on.',
+            source: 'Speeches in the House of Commons, May 13 and June 4, 1940',
+          },
+          suntzu: {
+            answer: 'B',
+            why:
+              '"All warfare is based on deception," Sun Tzu wrote, and a general "must be able to mystify his officers and men by false reports and appearances, and thus keep them in total ignorance." ' +
+              'What your own side doesn\'t know, it can\'t give away.',
+            source: 'The Art of War, ch. 1 and ch. 11',
+          },
+          ashoka: {
+            answer: 'C',
+            why:
+              'Ashoka did what almost no conqueror has done: he had his own guilt carved on rocks across his empire. The killing and deportations in Kalinga, he wrote, were "a matter of profound sorrow and regret" to him. ' +
+              'He had it inscribed so that his descendants would not seek new conquests.',
+            source: 'Rock Edict XIII (c. 256 BCE)',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 23 ----
+  {
+    panel: [
+      { id: 'robespierre', seat: 'left' },
+      { id: 'paine', seat: 'back' },
+      { id: 'burke', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Deposed King',
+        prompt:
+          'A revolution has overthrown the king. He is in prison, and the new government must decide what to do with him.',
+        options: [
+          { k: 'A', text: 'Free him and restore him. A throne handed down by law can\'t be taken by a revolution' },
+          { k: 'B', text: 'Spare his life and send him into exile abroad' },
+          { k: 'C', text: 'Execute him. While he lives, the revolution is not safe' },
+        ],
+        rulings: {
+          robespierre: {
+            answer: 'C',
+            why:
+              '"Louis must die, because the country must live," Robespierre told the Convention. A trial was pointless, he argued: if Louis could be found innocent, the revolution itself would be guilty. ' +
+              'The people had already judged him by rising up.',
+            source: 'Speech to the National Convention, Dec. 3, 1792',
+          },
+          paine: {
+            answer: 'B',
+            why:
+              'Paine, an elected member of France\'s Convention, spoke against killing Louis XVI. He proposed instead that Louis be banished to the United States, where he could see what free government looked like. ' +
+              'He opposed the death penalty in general, and he was shouted down.',
+            source: 'Speeches to the National Convention, Jan. 1793',
+          },
+          burke: {
+            answer: 'A',
+            why:
+              'Burke denied that a people has any right to "cashier" its rulers because it dislikes them. A crown, like the laws, is an inheritance handed down through the generations, and the French king, however weak, was still the lawful king. ' +
+              'He was horrified by the mob that dragged the royal family from Versailles, and later urged Europe to restore the French monarchy.',
+            source: 'Reflections on the Revolution in France (1790)',
+          },
+        },
+      },
+      {
+        title: 'The Price of Bread',
+        prompt:
+          'Many families are poor, and the price of bread keeps rising. What should the government do?',
+        options: [
+          { k: 'A', text: 'Food is a right. Stop merchants hoarding grain to push up prices, even if it means controlling the market' },
+          { k: 'B', text: 'Leave the grain trade free. Helping the poor is a duty of charity, not a job for the state' },
+          { k: 'C', text: 'Pay every citizen a sum of money at 21 and a pension from 50, funded by a tax on inheritances' },
+        ],
+        rulings: {
+          robespierre: {
+            answer: 'A',
+            why:
+              'The first of the rights of man, Robespierre told the Convention during a grain crisis, is "the right to exist." The food people need to stay alive belongs to society as a whole; only the surplus belongs to merchants. ' +
+              'So the law may stop them hoarding grain to drive up its price.',
+            source: 'Speech on subsistence to the National Convention, Dec. 2, 1792',
+          },
+          paine: {
+            answer: 'C',
+            why:
+              'The earth was once "the common property of the human race," Paine argued, so landowners owe the community a rent for it. He proposed a national fund, paid for by a tax on inheritances, giving every citizen £15 at age 21 and £10 a year from age 50. ' +
+              '"It is not charity but a right, not bounty but justice, that I am pleading for."',
+            source: 'Agrarian Justice (1797)',
+          },
+          burke: {
+            answer: 'B',
+            why:
+              'During the food shortage of 1795, Burke warned Prime Minister Pitt that the government must not fix prices or wages. Meddling with "the laws of commerce, which are the laws of nature, and consequently the laws of God" would only make scarcity worse. ' +
+              'Relieving the poor was a real duty, he wrote, but a Christian duty of charity.',
+            source: 'Thoughts and Details on Scarcity (written 1795)',
+          },
+        },
+      },
+      {
+        title: 'The Revolution Next Door',
+        prompt:
+          'A revolution has broken out in a neighboring country, and it is calling on other peoples to rise up too. What should your country do?',
+        options: [
+          { k: 'A', text: 'Welcome it, and support the cause of liberty wherever it rises' },
+          { k: 'B', text: 'Join with other nations to defeat it before its ideas spread' },
+          { k: 'C', text: 'Don\'t send armies either way. Nobody loves armed missionaries: each people must win its own freedom' },
+        ],
+        rulings: {
+          robespierre: {
+            answer: 'C',
+            why:
+              'When France\'s leaders wanted war in 1792 to carry the revolution abroad, Robespierre opposed them: "No one loves armed missionaries." ' +
+              'Foreign peoples would see French soldiers as invaders, not liberators, and war would hand power to ambitious generals.',
+            source: 'Speech to the Jacobin Club, Jan. 2, 1792',
+          },
+          paine: {
+            answer: 'A',
+            why:
+              'Paine had already helped one revolution, in America, and he crossed to France to join another. "The cause of America is in a great measure the cause of all mankind," he had written. ' +
+              'In Rights of Man he predicted that revolutions would spread across Europe and sweep away its monarchies.',
+            source: 'Common Sense (1776) and Rights of Man (1791–92)',
+          },
+          burke: {
+            answer: 'B',
+            why:
+              'Burke saw revolutionary France as an "armed doctrine" that would spread unless it was defeated. ' +
+              'He urged Britain and its allies to fight on until the regime fell, and opposed making any peace with it.',
+            source: 'Letters on a Regicide Peace (1796–97)',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 24 ----
+  {
+    panel: [
+      { id: 'keynes', seat: 'left' },
+      { id: 'fdr', seat: 'back' },
+      { id: 'hayek', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Crash',
+        prompt:
+          'The stock market has crashed, banks are failing and one worker in four has no job. What should the government do first?',
+        options: [
+          { k: 'A', text: 'Stop the panic: close the banks for a few days, check them, and explain to the public why their money is safe' },
+          { k: 'B', text: 'Borrow and spend on public works. When private spending collapses, the government must make up the gap' },
+          { k: 'C', text: 'Don\'t prop things up. The boom was built on cheap credit, and its mistakes must be cleared out' },
+        ],
+        rulings: {
+          keynes: {
+            answer: 'B',
+            why:
+              'Keynes argued that in a slump, private spending collapses and can stay low for years; nothing guarantees the economy will recover on its own. ' +
+              'The government should borrow and spend on public works to put people back to work, and each wage paid would be spent again, multiplying the effect.',
+            source: 'The Means to Prosperity (1933) and The General Theory (1936)',
+          },
+          fdr: {
+            answer: 'A',
+            why:
+              'Two days after taking office in March 1933, Roosevelt closed every bank in the country. A week later, in his first radio "fireside chat," he explained how the banks were being checked before reopening, and promised that "it is safer to keep your money in a reopened bank than under the mattress." ' +
+              'Deposits flowed back.',
+            source: 'First Fireside Chat, Mar. 12, 1933',
+          },
+          hayek: {
+            answer: 'C',
+            why:
+              'Hayek argued that slumps are caused by booms: cheap credit lures businesses into projects that can\'t last. ' +
+              'Pumping in more credit to end the slump, he wrote, only repeats the mistake; the economy has to be allowed to adjust.',
+            source: 'Prices and Production (1931)',
+          },
+        },
+      },
+      {
+        title: 'The National Plan',
+        prompt:
+          'Some say the economy is too important to be left to chance, and the government should plan it. Should it?',
+        options: [
+          { k: 'A', text: 'No. No planner can know what millions of people know, and central planning leads to serfdom' },
+          { k: 'B', text: 'Not in detail. Let markets decide what gets made, but have the state keep total spending high enough to employ everyone' },
+          { k: 'C', text: 'Yes, where markets have failed: plan whole regions, and keep experimenting until something works' },
+        ],
+        rulings: {
+          keynes: {
+            answer: 'B',
+            why:
+              'Keynes saw "no reason to suppose" that markets badly misuse the workers and machines they do employ. Where they fail is in how many they employ. ' +
+              'So the state should steer total spending and investment, and otherwise leave private enterprise alone.',
+            source: 'The General Theory, ch. 24 (1936)',
+          },
+          fdr: {
+            answer: 'C',
+            why:
+              '"The country demands bold, persistent experimentation," Roosevelt said in 1932. "Take a method and try it. If it fails, admit it frankly and try another. But above all, try something." ' +
+              'As president he created the Tennessee Valley Authority to plan dams, electricity and farming for a whole river basin.',
+            source: 'Address at Oglethorpe University, May 22, 1932',
+          },
+          hayek: {
+            answer: 'A',
+            why:
+              'Hayek argued that no planner could gather the knowledge scattered among millions of people, which prices bring together. ' +
+              'To make a single plan work, the state has to override people\'s own choices, and step by step a planned economy becomes an unfree society.',
+            source: 'The Road to Serfdom (1944)',
+          },
+        },
+      },
+      {
+        title: 'The Wartime Prices',
+        prompt:
+          'A war has sent prices soaring. Wages can\'t keep up, and families are struggling. What should be done?',
+        options: [
+          { k: 'A', text: 'Put legal limits on prices and rents, and ration scarce goods' },
+          { k: 'B', text: 'Stop creating money to pay for the war. Price controls only hide inflation and cause shortages' },
+          { k: 'C', text: 'Hold back part of everyone\'s pay as compulsory savings, to be paid back after the war' },
+        ],
+        rulings: {
+          keynes: {
+            answer: 'C',
+            why:
+              'Keynes proposed "deferred pay": a share of every worker\'s wages would go into savings accounts during the war and be repaid afterward, when the economy would need the spending. ' +
+              'That way prices wouldn\'t be bid up, and workers, not profiteers, would own the savings.',
+            source: 'How to Pay for the War (1940)',
+          },
+          fdr: {
+            answer: 'A',
+            why:
+              'In April 1942 Roosevelt asked Congress for a seven-point plan against wartime inflation, including ceilings on prices and rents, heavy taxes and the rationing of scarce goods. ' +
+              'Everyone, he told the nation, must share in the sacrifice.',
+            source: 'Message to Congress, Apr. 27, 1942',
+          },
+          hayek: {
+            answer: 'B',
+            why:
+              'Hayek blamed inflation on governments creating too much money, and warned that price controls can\'t cure it: they cause shortages, and enforcing them means officials deciding who gets what. ' +
+              'The only real cure is to stop the inflation at its source.',
+            source: 'The Constitution of Liberty (1960), chs. 15 and 21',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 25 ----
+  {
+    panel: [
+      { id: 'nehru', seat: 'left' },
+      { id: 'lky', seat: 'back' },
+      { id: 'deng', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Foreign Factories',
+        prompt:
+          'Your country is poor. Foreign companies offer to build factories, but they would take their profits home. What do you do?',
+        options: [
+          { k: 'A', text: 'Welcome them across the country, and make it easy, safe and clean for them to invest' },
+          { k: 'B', text: 'Try it in a few special zones first, then spread whatever works' },
+          { k: 'C', text: 'Build your own industries, with the state owning the most important ones' },
+        ],
+        rulings: {
+          nehru: {
+            answer: 'C',
+            why:
+              'After two centuries of foreign rule, Nehru wanted India to stand on its own feet. Under his five-year plans the state built steel mills, dams and power plants, which he called the "temples of modern India," ' +
+              'and key industries were kept in public hands.',
+            source: 'Industrial Policy Resolution (1956) and his speeches',
+          },
+          lky: {
+            answer: 'A',
+            why:
+              'Singapore had no natural resources and no hinterland, so Lee set out to "leapfrog" its neighbors by inviting multinational companies, at a time when many new nations saw them as exploiters. ' +
+              'His government offered them a clean, efficient, English-speaking country with reliable workers and no corruption.',
+            source: 'From Third World to First (2000)',
+          },
+          deng: {
+            answer: 'B',
+            why:
+              'In 1980 Deng\'s government opened "special economic zones," starting with Shenzhen, then a small town near Hong Kong, where foreign companies could invest under looser rules. ' +
+              'When they worked, the model spread across China. On a famous tour of the south in 1992, he urged officials to be bolder and to dare to experiment.',
+            source: 'Talks in Wuchang, Shenzhen, Zhuhai and Shanghai (1992)',
+          },
+        },
+      },
+      {
+        title: 'Growth or Freedom',
+        prompt:
+          'Your country is poor and divided. Should full political freedom come first, or development?',
+        options: [
+          { k: 'A', text: 'Open up the economy, but keep the ruling party\'s leadership beyond challenge' },
+          { k: 'B', text: 'Development needs discipline more than democracy: keep elections, but rule firmly and keep order' },
+          { k: 'C', text: 'Give every adult the vote from the start, even those who can\'t read. The poor must have their say' },
+        ],
+        rulings: {
+          nehru: {
+            answer: 'C',
+            why:
+              'India\'s first general election, in 1951–52, gave the vote to every adult at a time when most Indians could not read; parties were given picture symbols on the ballot. ' +
+              'Nehru believed democracy was the only way to hold such a varied country together, and he campaigned across India to make it work.',
+            source: 'His speeches, and India\'s first general election (1951–52)',
+          },
+          lky: {
+            answer: 'B',
+            why:
+              '"I believe what a country needs to develop is discipline more than democracy," Lee told an audience in Manila. ' +
+              '"The exuberance of democracy leads to undisciplined and disorderly conditions which are inimical to development."',
+            source: 'Speech in Manila, Nov. 18, 1992',
+          },
+          deng: {
+            answer: 'A',
+            why:
+              'In 1979, as he began opening China\'s economy, Deng laid down "Four Cardinal Principles" that could not be questioned, among them the leadership of the Communist Party. ' +
+              'Economic reform could go as far as it worked; a political challenge to the party would not be allowed.',
+            source: 'Speech "Uphold the Four Cardinal Principles," Mar. 30, 1979',
+          },
+        },
+      },
+      {
+        title: 'The Two Giants',
+        prompt:
+          'Two rival superpowers each want your country on their side. What do you do?',
+        options: [
+          { k: 'A', text: 'Join neither side. Stay independent, and speak up for peace between them' },
+          { k: 'B', text: 'Quietly back the power that keeps your region stable, and use the time it buys to grow' },
+          { k: 'C', text: 'Keep a low profile: hide your strength, bide your time, and never take the lead' },
+        ],
+        rulings: {
+          nehru: {
+            answer: 'A',
+            why:
+              '"We propose, as far as possible, to keep away from the power politics of groups, aligned against one another," Nehru said in 1946, a year before independence. ' +
+              'He became a founder of the Non-Aligned Movement, which refused to join either the American or the Soviet side in the Cold War.',
+            source: 'Radio broadcast, Sept. 7, 1946',
+          },
+          lky: {
+            answer: 'B',
+            why:
+              'Lee argued that America\'s stand in Vietnam, whatever its failures, "bought time" for the rest of Southeast Asia to grow strong. ' +
+              'Singapore stayed formally non-aligned, but he welcomed America\'s presence in the region as the balance that kept the peace.',
+            source: 'From Third World to First (2000)',
+          },
+          deng: {
+            answer: 'C',
+            why:
+              'After 1989, with the Soviet bloc collapsing and China isolated, Deng told his colleagues to observe calmly, keep a low profile and "never take the lead." ' +
+              'The advice, later summed up as "hide your strength and bide your time," guided China\'s foreign policy for two decades.',
+            source: 'Talks with leaders of the Central Committee, 1989–90',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 26 ----
+  {
+    panel: [
+      { id: 'carnegie', seat: 'left' },
+      { id: 'ford', seat: 'back' },
+      { id: 'gandhi', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Billionaire',
+        prompt:
+          'You have built a giant company and made an enormous fortune. What should you do with it?',
+        options: [
+          { k: 'A', text: 'Keep it working: put it back into the business, pay higher wages and cut prices' },
+          { k: 'B', text: 'Live simply, and hold the rest as a trustee for society, to be used for the good of all' },
+          { k: 'C', text: 'Give it away during your life, to things like libraries that help people help themselves' },
+        ],
+        rulings: {
+          carnegie: {
+            answer: 'C',
+            why:
+              '"The man who dies thus rich dies disgraced," Carnegie wrote. The rich should give away their fortunes in their own lifetimes, but not as handouts, which he thought did more harm than good. ' +
+              'He paid for more than 2,500 public libraries, because they helped people who wanted to rise.',
+            source: '"Wealth" (The Gospel of Wealth), 1889',
+          },
+          ford: {
+            answer: 'A',
+            why:
+              'Ford had little time for charity, which he thought made people dependent. Profits, he believed, should go back into the business, to make better products more cheaply and to pay workers well. ' +
+              'In 1914 he doubled his workers\' pay to $5 a day, and he kept cutting the price of the Model T.',
+            source: 'My Life and Work (1922)',
+          },
+          gandhi: {
+            answer: 'B',
+            why:
+              'Gandhi didn\'t ask the rich to give up their property, but to act as its trustees. "What belongs to me is the right to an honourable livelihood," he wrote; ' +
+              'the rest of a person\'s wealth "belongs to the community and must be used for the welfare of the community."',
+            source: 'Harijan, June 3, 1939',
+          },
+        },
+      },
+      {
+        title: 'The Strike',
+        prompt:
+          'Workers at a big factory go on strike for higher pay. The owners could hire replacements. What should happen?',
+        options: [
+          { k: 'A', text: 'Strike peacefully for a fair demand, and let an impartial arbitrator settle it' },
+          { k: 'B', text: 'Don\'t deal with the union. Pay workers so well that they never need one' },
+          { k: 'C', text: 'Respect the strike, and don\'t bring in replacements. No one should take a striker\'s job' },
+        ],
+        rulings: {
+          carnegie: {
+            answer: 'C',
+            why:
+              'In 1886 Carnegie wrote that workers had as much right to organize as employers, and that owners should not hire strikebreakers: "Thou shalt not take thy neighbor\'s job." ' +
+              'Six years later, at his Homestead steelworks, his partner Henry Clay Frick did just that, and a battle with hired guards left at least ten dead.',
+            source: '"Results of the Labor Struggle," The Forum, Aug. 1886',
+          },
+          ford: {
+            answer: 'B',
+            why:
+              'Ford believed good management made unions unnecessary: high wages and steady work would win workers\' loyalty better than any union. ' +
+              'For years he refused to recognize the autoworkers\' union, and in 1937 his company\'s security men beat union organizers outside his River Rouge plant.',
+            source: 'My Life and Work (1922)',
+          },
+          gandhi: {
+            answer: 'A',
+            why:
+              'In 1918 Gandhi led a strike of mill workers in Ahmedabad. He made them pledge to stay peaceful and to stick to a fair demand, and when they began to waver he fasted until both sides agreed to arbitration. ' +
+              'He urged that disputes between workers and owners always be settled that way.',
+            source: 'An Autobiography: The Story of My Experiments with Truth, Part V (1927–29)',
+          },
+        },
+      },
+      {
+        title: 'The New Machine',
+        prompt:
+          'A new machine could do the work of thousands of people in your industry. Should it be brought in?',
+        options: [
+          { k: 'A', text: 'Yes. Competition and progress are hard on some, but best for everyone in the end' },
+          { k: 'B', text: 'Not if it throws people out of work. Machines should lighten people\'s work, not replace them' },
+          { k: 'C', text: 'Yes, and pass on the savings: cheaper goods and better pay create more jobs than machines destroy' },
+        ],
+        rulings: {
+          carnegie: {
+            answer: 'A',
+            why:
+              'The "law of competition," Carnegie admitted, can be hard on the individual, "but it is best for the race, because it insures the survival of the fittest in every department." ' +
+              'The progress it drives, he argued, gives the poor comforts that even the rich once lacked.',
+            source: '"Wealth" (The Gospel of Wealth), 1889',
+          },
+          ford: {
+            answer: 'C',
+            why:
+              'Ford\'s moving assembly line made cars so cheap that millions could buy them, and his company grew to employ well over 100,000 people. ' +
+              'Machines, he argued, free people from drudgery; the savings should go to the public as lower prices and to workers as higher wages, which in turn create more work.',
+            source: 'My Life and Work (1922)',
+          },
+          gandhi: {
+            answer: 'B',
+            why:
+              '"What I object to is the craze for machinery, not machinery as such," Gandhi said. People go on "saving labour" until "thousands are without work and thrown on the open streets to die of starvation." ' +
+              'He welcomed machines that lighten people\'s work, like the sewing machine, but not ones that take it away.',
+            source: 'Young India, Nov. 13, 1924',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 27 ----
+  {
+    panel: [
+      { id: 'wilson', seat: 'left' },
+      { id: 'troosevelt', seat: 'back' },
+      { id: 'debs', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Giants',
+        prompt:
+          'A handful of giant companies now dominate the economy. What should the government do?',
+        options: [
+          { k: 'A', text: 'Break them up and restore fair competition, so that small businesses can rise again' },
+          { k: 'B', text: 'Take them into public ownership, and run them for the people rather than for profit' },
+          { k: 'C', text: 'Let them stay big, since size can be efficient, but have a strong national agency regulate them' },
+        ],
+        rulings: {
+          wilson: {
+            answer: 'A',
+            why:
+              'Wilson\'s "New Freedom" promised to break up monopolies and restore competition. "I am for big business, and I am against the trusts," he said: ' +
+              'a business that grew big by being efficient was fine, but combinations that crushed their rivals had to be broken up, so that new men could rise.',
+            source: 'The New Freedom (1913)',
+          },
+          troosevelt: {
+            answer: 'C',
+            why:
+              '"Combinations in industry are the result of an imperative economic law which cannot be repealed by political legislation," Roosevelt said. ' +
+              'Instead of breaking up big business, he wanted a strong national government to supervise it, because every man "holds his property subject to the general right of the community to regulate its use."',
+            source: '"The New Nationalism," speech at Osawatomie, Kansas, Aug. 31, 1910',
+          },
+          debs: {
+            answer: 'B',
+            why:
+              'Debs ran for president five times as a Socialist. He argued that the great industries should be owned collectively and run democratically, ' +
+              'so that the wealth workers created went to everyone instead of to a few owners.',
+            source: '"How I Became a Socialist" (1902) and his campaign speeches',
+          },
+        },
+      },
+      {
+        title: 'The Great War',
+        prompt:
+          'A huge war breaks out across the ocean. Neither side has attacked your country yet. What should it do?',
+        options: [
+          { k: 'A', text: 'Refuse any part in it. Such wars are declared by the rich and fought by the poor' },
+          { k: 'B', text: 'Stay neutral, in thought as well as in action, and offer to help make peace' },
+          { k: 'C', text: 'Build up the army and navy now, and be ready to fight on the side of right' },
+        ],
+        rulings: {
+          wilson: {
+            answer: 'B',
+            why:
+              'When war broke out in Europe in 1914, Wilson asked Americans to be "impartial in thought as well as in action," and he spent years trying to broker a peace. ' +
+              'He took the country into the war only in 1917, after Germany began sinking American ships without warning.',
+            source: 'Message to the Senate on neutrality, Aug. 19, 1914',
+          },
+          troosevelt: {
+            answer: 'C',
+            why:
+              'From 1914 Roosevelt attacked Wilson\'s neutrality as weakness. He demanded "preparedness," a much bigger army and navy, and after a German submarine sank the Lusitania, killing 128 Americans, he called for war. ' +
+              'A nation that would not fight for the right, he believed, would not keep it.',
+            source: 'Fear God and Take Your Own Part (1916)',
+          },
+          debs: {
+            answer: 'A',
+            why:
+              '"The master class has always declared the wars; the subject class has always fought the battles," Debs told a crowd in 1918. ' +
+              'For that speech he was sentenced to ten years in prison.',
+            source: 'Speech at Canton, Ohio, June 16, 1918',
+          },
+        },
+      },
+      {
+        title: 'Wartime Speech',
+        prompt:
+          'Your country is at war. Some people are making speeches against it and urging young men to resist the draft. Should that be a crime?',
+        options: [
+          { k: 'A', text: 'No. Jailing people for their speeches is exactly what freedom is meant to prevent' },
+          { k: 'B', text: 'Disloyalty to the nation, yes. But criticizing the president must stay free: he is a servant, not a master' },
+          { k: 'C', text: 'Yes. In wartime, disloyalty that undermines the war effort must be put down' },
+        ],
+        rulings: {
+          wilson: {
+            answer: 'C',
+            why:
+              'Wilson had already warned Congress that "creatures of passion, disloyalty, and anarchy must be crushed out." ' +
+              'In wartime he signed the Espionage and Sedition Acts, under which about 2,000 people were prosecuted, Debs among them.',
+            source: 'Annual Message to Congress, Dec. 7, 1915',
+          },
+          troosevelt: {
+            answer: 'B',
+            why:
+              '"To announce that there must be no criticism of the President, or that we are to stand by the President, right or wrong, is not only unpatriotic and servile, but is morally treasonable to the American public," Roosevelt wrote in 1918. ' +
+              'Yet he also demanded harsh treatment for anyone he thought disloyal to the country itself.',
+            source: 'Editorial in the Kansas City Star, May 7, 1918',
+          },
+          debs: {
+            answer: 'A',
+            why:
+              'Convicted for his antiwar speech, Debs told the court: "While there is a lower class, I am in it; while there is a criminal element, I am of it; while there is a soul in prison, I am not free." ' +
+              'He ran for president from his cell in 1920 and won nearly a million votes.',
+            source: 'Statement to the court, Sept. 18, 1918',
+          },
+        },
+      },
+    ],
+  },
+  // ---- No. 28 ----
+  {
+    panel: [
+      { id: 'macarthur', seat: 'left' },
+      { id: 'truman', seat: 'back' },
+      { id: 'eisenhower', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Stalemate',
+        prompt:
+          'Your country is fighting a war on a faraway peninsula. After huge losses on both sides, the front line has stalled. What now?',
+        options: [
+          { k: 'A', text: 'Go and see it for yourself, then negotiate a truce, backed by the threat of greater force' },
+          { k: 'B', text: 'Keep the war limited and hold the line, to avoid setting off a world war' },
+          { k: 'C', text: 'Widen the war: strike the enemy\'s bases across the border. There is no substitute for victory' },
+        ],
+        rulings: {
+          macarthur: {
+            answer: 'C',
+            why:
+              '"In war there is no substitute for victory," MacArthur told Congress after Truman fired him. He had wanted to bomb bases in China and blockade its coast; ' +
+              'fighting a war without trying to win it, he argued, only wasted soldiers\' lives.',
+            source: 'Address to Congress, Apr. 19, 1951',
+          },
+          truman: {
+            answer: 'B',
+            why:
+              '"We are trying to prevent a third world war," Truman told the nation as he explained why he had fired MacArthur. ' +
+              'Carrying the war into China could draw in the Soviet Union; the aim was to stop aggression in Korea, not to start a bigger war.',
+            source: 'Radio address, Apr. 11, 1951',
+          },
+          eisenhower: {
+            answer: 'A',
+            why:
+              '"I shall go to Korea," Eisenhower promised during the 1952 campaign, and he went. As president he pressed for an armistice, while letting it be known that America might use greater force, even atomic weapons, if the talks failed. ' +
+              'The fighting stopped in July 1953.',
+            source: 'Campaign speech in Detroit, Oct. 24, 1952, and Mandate for Change (1963)',
+          },
+        },
+      },
+      {
+        title: 'The Defeated Enemy',
+        prompt:
+          'You have won a terrible war and now occupy the country that started it. How do you make sure it never happens again?',
+        options: [
+          { k: 'A', text: 'Write into its new constitution that it gives up war and armed forces forever' },
+          { k: 'B', text: 'Rebuild its economy with aid, so that it becomes a prosperous partner instead of a desperate enemy' },
+          { k: 'C', text: 'Make its people see their government\'s crimes, and record the evidence so no one can deny it later' },
+        ],
+        rulings: {
+          macarthur: {
+            answer: 'A',
+            why:
+              'In charge of occupied Japan, MacArthur gave his staff three principles for a new constitution. One was that war "as a sovereign right of the nation is abolished," and that Japan would never again have an army, navy or air force. ' +
+              'It became Article 9, and Japan\'s constitution has never been amended.',
+            source: 'The "MacArthur Notes," Feb. 3, 1946',
+          },
+          truman: {
+            answer: 'B',
+            why:
+              '"The seeds of totalitarian regimes are nurtured by misery and want," Truman told Congress. ' +
+              'He backed the Marshall Plan, which sent billions of dollars to rebuild Western Europe, the western zones of Germany included, so that hunger and despair would not breed another tyranny.',
+            source: 'Address to Congress, Mar. 12, 1947, and message on the Marshall Plan, Dec. 19, 1947',
+          },
+          eisenhower: {
+            answer: 'C',
+            why:
+              'After seeing a newly liberated concentration camp in April 1945, Eisenhower wrote that he had gone there to be able "to give first-hand evidence of these things if ever, in the future, there develops a tendency to charge these allegations merely to propaganda." ' +
+              'He brought in reporters and members of Congress to see the camps, and German civilians were made to walk through them.',
+            source: 'Letter to General George C. Marshall, Apr. 15, 1945',
+          },
+        },
+      },
+      {
+        title: 'The Super Bomb',
+        prompt:
+          'Scientists say they can build a bomb hundreds of times more powerful than the one that destroyed Hiroshima. Your rival may be building one too. What should you do?',
+        options: [
+          { k: 'A', text: 'Build it. If your rival has one and you don\'t, you are at its mercy' },
+          { k: 'B', text: 'Work to abolish war itself. Weapons like this have made it suicide for winner and loser alike' },
+          { k: 'C', text: 'Turn the atom to peace: share nuclear materials through an international agency, for power and medicine' },
+        ],
+        rulings: {
+          macarthur: {
+            answer: 'B',
+            why:
+              'By 1955 the old soldier had concluded that nuclear weapons had made war useless for settling quarrels, since it would destroy both sides. ' +
+              'In a speech that year he argued that abolishing war was no longer a dreamer\'s fantasy but a practical necessity.',
+            source: 'Speech to the American Legion, Los Angeles, Jan. 26, 1955',
+          },
+          truman: {
+            answer: 'A',
+            why:
+              'In January 1950, months after the Soviet Union tested its first atomic bomb, Truman overruled many of his scientific advisers and announced that work would go ahead on "all forms of atomic weapons, including the so-called hydrogen or super-bomb." ' +
+              'He believed America could not let its rival get there first.',
+            source: 'Statement on the hydrogen bomb, Jan. 31, 1950',
+          },
+          eisenhower: {
+            answer: 'C',
+            why:
+              'In his "Atoms for Peace" speech at the United Nations, Eisenhower proposed that nuclear powers give materials to an international agency, to be used for electricity, farming and medicine. ' +
+              'The atom, he said, should be put "into the hands of those who will know how to strip its military casing and adapt it to the arts of peace."',
+            source: 'Address to the UN General Assembly, Dec. 8, 1953',
           },
         },
       },

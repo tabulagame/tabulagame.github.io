@@ -29,7 +29,7 @@ There's nothing to build. Fonts load from Google Fonts.
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
 - `game.js`: daily logic, question flow, saving, results and share text
 
-Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (7 so far).
+Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (28 so far).
 
 **Before launch** (`DAILY = false` at the top of game.js) every player gets table No. 1 and it does not
 change by date. To start daily tables, set `DAILY = true` and `LAUNCH` to the date of No. 1; tables then
