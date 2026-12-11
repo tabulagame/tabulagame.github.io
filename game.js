@@ -34,6 +34,16 @@ const dayNo = devTable || archiveNo || liveNo;
 // Every result is saved under its table number, so each table is played once.
 const todayKey = devTable ? `dev-${devTable}` : `table-${dayNo}`;
 const tableFor = (no) => DAYS[(no - 1) % DAYS.length];
+
+// Counts a started or finished table on the GoatCounter dashboard (tabula.goatcounter.com).
+// Dev-mode tables are never counted, and nothing breaks if an ad blocker stops the counter.
+function track(what) {
+  if (devTable) return;
+  const name = (archiveNo ? 'archive-' : '') + what;
+  try {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: `Tabula No. ${dayNo}`, event: true });
+  } catch (e) { /* ignore */ }
+}
 const day = tableFor(dayNo);
 const panel = SEAT_ORDER.map((s) => day.panel.find((p) => p.seat === s)).filter(Boolean);
 
@@ -334,6 +344,7 @@ function begin() {
   if (S.phase !== 'home') return;
   stopTyping();
   S.phase = 'walkin';
+  if (!save.days[todayKey]) track('started');
   Sound.unlock();
   Sound.play('begin');
   Sound.enterRoom();
@@ -509,6 +520,7 @@ dialog.addEventListener('click', (e) => {
       save.days[todayKey] = { no: dayNo, date: dateKey(today), rounds: S.rounds };
       if (archiveNo) save.days[todayKey].archive = true;
       writeSave();
+      track('finished');
       S.phase = 'results';
       stopTyping();
       dialog.classList.add('hidden');
