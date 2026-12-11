@@ -701,6 +701,8 @@ function shareText() {
   const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
   const twin = twinStats()[0];
   lines.push(`${score}/${S.rounds.length * panel.length}${twin ? ` · My twin: ${T(twin.id).short}` : ''}`);
+  // The link back to the game, so anyone who sees a shared result can play (no ?table / ?no).
+  lines.push(location.origin + location.pathname);
   return lines.join('\n');
 }
 
