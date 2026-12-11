@@ -4552,6 +4552,828 @@ const HD_LOOKS = /*JSON*/{
         "......|....X.|.X....|......"
       ] }
     }
+  },
+  "jesus": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#d4a07a", "G": "#e1bca2", "s": "#b68a69",
+      "d": "#947055", "p": "#d38c6c", "H": "#4a3224", "h": "#322218", "k": "#725f54", "b": "#322218",
+      "B": "#4a3224", "n": "#2e1e14", "M": "#6a2a22", "m": "#4a3224", "R": "#e6dcc8", "q": "#eae1d0",
+      "r": "#bdb4a4", "v": "#8f887c", "T": "#a8402e", "t": "#863325", "W": "#e6dcc8", "w": "#b8b0a0",
+      "Z": "#8a3428", "z": "#61241c", "J": "#c8904a", "j": "#8c6534", "y": "#6e4f29", "F": "#7a5232",
+      "f": "#8e6c51"
+    },
+    "base": "_robe",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#b68a69", "e": "#b68a69"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHHkk|o....",
+        "...ok|HHHHk|kHHHH|ko...",
+        "..okH|HHHkS|SkHHH|Hko..",
+        "..oHH|HkSSG|GSSkH|HHo..",
+        ".oHHH|bbbSS|SSbbb|HHHo.",
+        ".oHHS|eESSS|SSSEe|SHHo.",
+        "oHHHS|ssSSS|SSSss|SHHHo",
+        "oHHhS|SSSSs|dSSSS|ShHHo",
+        "oHHBS|pSSSS|SSSSp|SBHHo",
+        "oHhBB|nBBBB|BBBBn|BBhHo",
+        "oHhBB|BBBMM|MMBBB|BBhHo",
+        "oHhoB|BBBmm|mmBBB|BohHo",
+        ".ohho|BkBBB|BBBkB|ohho.",
+        ".ohho|oBBBB|BBBBo|ohho.",
+        "..oo.|.oBBB|BBBo.|.oo..",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHHkk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HHHHH|HHHHH|HSo..",
+        "..oHH|HHHHH|HHSSG|GSSo.",
+        ".oHHH|HHHHh|SSSSb|bbSo.",
+        ".oHHH|Hhsds|SSSSS|SeEo.",
+        "oHHHH|hssdd|SSSSS|SSSSo",
+        "oHHHh|hssSS|SSSSS|SSdso",
+        "oHHHh|BsSSS|SSSSB|BBo..",
+        "oHHhh|BBSSS|SSBBB|BMo..",
+        ".oHhh|BBBBS|SBBBB|mo...",
+        ".oHho|BBkBB|BBBkB|o....",
+        "..oho|oBBBB|kBBno|.....",
+        "...o.|.onBB|BBno.|.....",
+        ".....|..ooo|oo...|....."
+      ] }
+    }
+  },
+  "buddha": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#d8a878", "G": "#e4c2a0", "s": "#ba9067",
+      "d": "#977654", "p": "#d6926a", "H": "#2a2228", "h": "#1a1418", "k": "#4a4048", "b": "#2a2228",
+      "M": "#9a5048", "m": "#d8a878", "R": "#d8822a", "q": "#dd9448", "r": "#b16b22", "v": "#86511a",
+      "T": "#b8641c", "t": "#935016", "W": "#e8a048", "w": "#ba803a", "Z": "#a0441a", "z": "#703012",
+      "J": "#4a3a30", "j": "#342922", "y": "#29201a", "F": "#d8a878", "f": "#deb58c"
+    },
+    "base": "_robe",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#b88a5c"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|...oo|oo...|.....",
+        ".....|..okH|kHo..|.....",
+        ".....|ookHk|HkHoo|.....",
+        "....o|kHkHk|HkHkH|o....",
+        "...oH|kHkHk|HkHkH|ko...",
+        "..okH|kHkHk|HkHkH|kHo..",
+        "..oHk|SSSGG|GGSSS|kHo..",
+        ".osHS|bbSSS|SSSbb|SHso.",
+        "osSSS|SSSSS|SSSSS|SSSso",
+        "osSsS|sEESS|SSEEs|SsSso",
+        "osSsS|SSSSs|dSSSS|SsSso",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        ".osSS|SSMSS|SSMSS|SSso.",
+        "..osS|SSSMM|MMSSS|Sso..",
+        "...os|SSSSS|SSSSS|so...",
+        "....o|ossss|sssso|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|...oo|o....|.....",
+        ".....|..okH|ko...|.....",
+        ".....|ookHk|Hkoo.|.....",
+        "....o|kHkHk|HkHko|.....",
+        "...ok|HkHkH|kHkHk|o....",
+        "..okH|kHkHk|HkHSG|So...",
+        "..oHk|HkHkH|kSSSS|GSo..",
+        "..okH|kHkHh|SSSSb|bSo..",
+        "..osS|ssSSs|SSSSS|SSSo.",
+        "..osS|sdsSS|SSSSE|ESSSo",
+        "..osS|sdsSS|SSSSS|SSdso",
+        "...os|sssSS|SSSSS|SSSo.",
+        "...os|sSSSS|SSSSS|SMo..",
+        "....o|sSSSS|SSSSM|So...",
+        ".....|osSSS|SSSSS|o....",
+        ".....|.ossS|SSSso|.....",
+        ".....|..ooo|ooo..|....."
+      ] }
+    }
+  },
+  "seneca": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#e0b090", "G": "#e9c8b1", "s": "#c1977c",
+      "d": "#9d7b65", "p": "#dc987c", "H": "#3a3028", "h": "#27211b", "k": "#655e57", "b": "#27211b",
+      "M": "#8a4a3e", "m": "#e0b090", "R": "#e8e0cc", "q": "#ebe4d3", "r": "#beb8a7", "v": "#908b7e",
+      "T": "#6a2a5a", "t": "#552248", "W": "#eae3d1", "w": "#bbb6a7", "Z": "#6a2a5a", "z": "#4a1d3f",
+      "J": "#e8d8a8", "j": "#a29776", "y": "#80775c", "F": "#6a4a30", "f": "#80654f"
+    },
+    "base": "_robe",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c1977c", "e": "#c1977c"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSGG|GSSoo|.....",
+        "....o|SSGGS|SSSSS|o....",
+        "...oS|GGSSS|SSSSS|so...",
+        "..okS|SSSSS|SSSSS|sko..",
+        "..oHk|SSSSS|SSSSS|kHo..",
+        ".oHHS|bbbSS|SSbbb|SHHo.",
+        "oSHHS|eESSS|SSSEe|SHHSo",
+        "osSHS|ssSSS|SSSss|SHSso",
+        "osSSS|SSSSs|dSSSS|SSSso",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        ".osSS|SSSMM|MMSSS|SSso.",
+        ".osSs|SSSmm|mmSSS|sSso.",
+        "..osS|sSSSS|SSSSs|Sso..",
+        "...os|SssSS|SSssS|so...",
+        "....o|ossss|sssso|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSSG|GGSoo|.....",
+        "....o|SSSSS|GGGSS|o....",
+        "...oS|SSSSS|SGGSS|So...",
+        "..okS|SSSSS|SSSSS|SSo..",
+        "..oHk|SSSSS|SSSSS|SSo..",
+        ".oHHH|SSSSS|SSSSb|bbSo.",
+        ".oHHH|Hsdss|SSSSS|SeEo.",
+        ".ohHH|ssddS|SSSSS|SSSSo",
+        "..ohH|hssSS|SSSSS|SSdso",
+        "..ohs|SSSSS|SSSSS|SSso.",
+        "...os|SSSSS|SSSSS|MMo..",
+        "...os|SSSSS|SSSSS|sSo..",
+        "....o|sSSSS|SSSSs|So...",
+        ".....|ossSS|SSSss|o....",
+        ".....|.oooo|ooooo|....."
+      ] }
+    }
+  },
+  "leo": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#e6b898", "G": "#eecdb7", "s": "#c69e83",
+      "d": "#a1816a", "p": "#e09e82", "H": "#8a8078", "h": "#5e5752", "k": "#a49c96", "b": "#5e5752",
+      "M": "#9a5048", "m": "#e6b898", "C": "#fbfaf5", "c": "#d6d2c6", "X": "#e0b848", "x": "#a8822a",
+      "R": "#f2efe6", "q": "#f4f1ea", "r": "#c6c4bd", "v": "#96948f", "T": "#e2ded2", "t": "#b5b2a8",
+      "W": "#f2efe6", "w": "#c2bfb8", "Z": "#e8e4d8", "z": "#a2a097", "J": "#e0b848", "j": "#9d8132",
+      "y": "#7b6528", "F": "#6a2a2a", "f": "#804a4a"
+    },
+    "base": "_robe",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c69e83", "e": "#c69e83"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooCCC|CCCoo|.....",
+        "....o|CCCCC|CCCCc|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HSSSG|GSSSH|Hko..",
+        "..oHS|SSSGG|GGSSS|SHo..",
+        ".ohHS|bbbSS|SSbbb|SHho.",
+        "osSHS|eESSS|SSSEe|SHSso",
+        "osSSS|ssSSS|SSSss|SSSso",
+        ".osSS|SSSSs|dSSSS|SSso.",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        "..osS|SSMSS|SSMSS|Sso..",
+        "..osS|SSSMM|MMSSS|Sso..",
+        "...os|SSSSS|SSSSS|so...",
+        "....o|ossss|sssso|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooCCC|CCCoo|.....",
+        "....o|CCCCC|CCCCc|o....",
+        "...ok|HHHHH|HHHSS|So...",
+        "..okH|HHHHH|HHSSS|SSo..",
+        "..oHH|HHHHH|HhSSG|GSSo.",
+        ".okHH|HHHHh|SSSSS|bbSo.",
+        ".okHH|Hhsds|SSSSS|SeEo.",
+        ".ohHH|hssdd|SSSSS|SSSSo",
+        "..ohH|hssSS|SSSSS|SSdso",
+        "...oh|hsSSS|SSSSS|SSo..",
+        "...oh|sSSSS|SSSSS|MSo..",
+        "....o|sSSSS|SSSSM|So...",
+        ".....|osSSS|SSSSS|o....",
+        ".....|.ossS|SSSso|.....",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "frontUpper": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|ooTTWW|WWTToo|......",
+        "....oo|qqTTWo|oWTTRr|oo....",
+        "...oqq|qRRTTX|XTTRRr|rro...",
+        "..oqqq|RRRRXX|XXRRRR|rrro..",
+        "..oqqR|RRRRRX|XRRRRR|Rrro..",
+        ".oqqRR|oRRRRx|xRRRRo|RRrro.",
+        ".oqqRR|oZZZZZ|ZZZZZo|RRrro.",
+        ".oqRRR|ozzzzz|zzzzzo|RRRro.",
+        "oqqRRR|RoRRRR|RRRRoR|RRRrro",
+        "oqqqqq|qqqqqT|TqqqqR|RRRrro",
+        "oqRRRR|RRRRTT|TTRRRR|RRRrro",
+        "oqRRRR|RRRRtT|TtRRRR|RRrrro",
+        "oqRRRR|RRRRRo|oRRRRR|Rrrrro",
+        ".oqRRR|RRRRoy|voRRRR|rrrro.",
+        ".oqqRR|RRRoyv|voRRRR|Rrro..",
+        "..oqRR|RRrojJ|vorRRR|rro...",
+        "...ooq|RRrojj|vorRRR|roo...",
+        "....oq|RRrRoo|ooRrRR|ro....",
+        "....oq|RRrRRR|RRRrRR|ro...."
+      ] },
+      "frontUpperGesture": { "rows": [
+        "......|...oTT|TTo...|......",
+        "......|ooTTWW|WWTToo|......",
+        "....oo|qqTTWo|oWTTRr|oo....",
+        "...oqq|qRRTTX|XTTRRr|rro...",
+        "..oqqq|RRRRXX|XXRRRR|rrro..",
+        "..oqqR|RRRRRX|XRRRRR|Rrro..",
+        ".oqqRR|oRRRRx|xRRRRo|RRrro.",
+        ".oqqRR|oZZZZZ|ZZZZZo|RRrro.",
+        ".oqRRR|ozzzzz|zzzzzo|RRRro.",
+        "oqqRRR|RoRRRR|RRRRoR|RRRrro",
+        ".oqRRR|RRRRRo|TqqqqR|RRRrro",
+        ".oqRRR|RRRRRo|TTRRRR|RRRrro",
+        ".oqRRR|RRRRRo|TtRRRR|RRrrro",
+        ".oqRRR|RRRRRR|oRRRRR|Rrrrro",
+        ".oqRRR|RRRRoy|voRRRR|rrrro.",
+        ".oqqRR|RRRoyv|voRRRR|Rrro..",
+        "..oqRR|RRrojJ|vorRRR|rro...",
+        "...ooq|RRrojj|vorRRR|roo...",
+        "....oq|RRrRoo|ooRrRR|ro....",
+        "....oq|RRrRRR|RRRrRR|ro...."
+      ] }
+    }
+  },
+  "kirk": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#ecc0a0", "G": "#f2d3bc", "s": "#cba58a",
+      "d": "#a58670", "p": "#e5a488", "H": "#6a4a34", "h": "#483223", "k": "#8b7261", "b": "#483223",
+      "M": "#a05a54", "m": "#ecc0a0", "R": "#262e46", "q": "#444b60", "r": "#1c2234", "v": "#131723",
+      "T": "#22293f", "t": "#1c2234", "W": "#f2efe6", "K": "#e0b090", "U": "#444b60", "L": "#262e46",
+      "N": "#1c2234", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#cba58a", "e": "#cba58a"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkkkk|kkHHk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HHHHH|HHhHH|Hko..",
+        "..oHH|HHSSG|GGSSS|HHo..",
+        ".ohHS|bbbSS|SSbbb|SHho.",
+        "osSHS|eESSS|SSSEe|SHSso",
+        "osSSS|ssSSS|SSSss|SSSso",
+        ".osSS|SSSSs|dSSSS|SSso.",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        "..osS|SSSMM|MMSSS|Sso..",
+        "..osS|SSSmm|mmSSS|Sso..",
+        "...os|SSSSS|SSSSS|so...",
+        "....o|sSSSS|SSSSs|o....",
+        ".....|oosss|sssoo|.....",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHkkk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HHHHH|HHHHH|HSo..",
+        "..oHH|HHHHH|HhSSG|GSSo.",
+        ".okHH|HHHHh|SSSSS|bbSo.",
+        ".okHH|Hhsds|SSSSS|SeEo.",
+        ".ohHH|hssdd|SSSSS|SSSSo",
+        "..ohH|hssSS|SSSSS|SSdso",
+        "...oh|hsSSS|SSSSS|SSo..",
+        "...oh|sSSSS|SSSSS|MSo..",
+        "....o|sSSSS|SSSSm|So...",
+        ".....|osSSS|SSSSS|o....",
+        ".....|.ossS|SSSso|.....",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|...oWW|WWo...|......",
+        "......|....oW|Wo....|......"
+      ] }
+    }
+  },
+  "oppy": {
+    "colors": {
+      "o": "#1a1420", "E": "#3a5a84", "e": "#efe8dc", "S": "#e8b49a", "G": "#efcab8", "s": "#c89b84",
+      "d": "#a27e6c", "p": "#e29b84", "H": "#a8a49e", "h": "#72706b", "k": "#bbb8b3", "b": "#8a8680",
+      "B": "#d8d4cc", "n": "#a8a49e", "M": "#8a4a44", "m": "#d8d4cc", "R": "#5a5e58", "q": "#71756f",
+      "r": "#444642", "v": "#2d2f2c", "T": "#51554f", "t": "#444642", "W": "#a8c0d8", "K": "#7a98b8",
+      "U": "#71756f", "L": "#3a3a40", "N": "#2c2c30", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c89b84", "e": "#c89b84"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSGG|SSSoo|.....",
+        "....o|kSGGS|SSSSk|o....",
+        "...ok|HSSSS|SSSSH|ko...",
+        "..okH|HSSSS|SSSSH|Hko..",
+        "..oHH|SSSGG|GGSSS|HHo..",
+        ".oHHS|bbbSS|SSbbb|SHHo.",
+        "osHHS|eESSS|SSSEe|SHHso",
+        "osSHS|ssSSS|SSSss|SHSso",
+        ".osBS|SSSSs|dSSSS|SBso.",
+        ".oBBS|nBBBB|BBBBn|SBBo.",
+        ".oBBB|BBBMM|MMBBB|BBBo.",
+        "..oBB|BBBmm|mmBBB|BBo..",
+        "..oBn|BBBBB|BBBBB|nBo..",
+        "...oB|BnBBB|BBBnB|Bo...",
+        "....o|BBBBB|BBBBB|o....",
+        ".....|ooooo|ooooo|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkS|SGGoo|.....",
+        "....o|kHHSS|SSGGG|o....",
+        "...ok|HHHSS|SSSSG|So...",
+        "..okH|HHHSS|SSSSS|SSo..",
+        "..oHH|HHHHh|SSSSG|GSSo.",
+        ".okHH|HHHHh|SSSSb|bbSo.",
+        ".okHH|Hhsds|SSSSS|SeEo.",
+        ".ohHH|hssdd|SSSSS|SSSSo",
+        "..okH|BssSS|SSSSS|SSdso",
+        "..oBB|BsSSS|SSSSS|BBo..",
+        "..oBn|BBSSS|SSSBB|BMo..",
+        "..oBB|BnBSS|SSBBB|mo...",
+        "...oB|nBBBn|BBBnB|o....",
+        "....o|BBnBB|nBBno|.....",
+        ".....|onBBB|BBno.|.....",
+        ".....|.oooo|oo...|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|...oWW|WWo...|......",
+        "......|....oW|Wo....|......"
+      ] }
+    }
+  },
+  "chesterton": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#eabca0", "G": "#f0d0bc", "s": "#c9a28a",
+      "d": "#a48470", "p": "#e4a188", "H": "#6a5446", "h": "#483930", "k": "#8b7a6f", "b": "#483930",
+      "B": "#5a463a", "n": "#3e3028", "g": "#5a4a3a", "M": "#8a4a44", "R": "#3a3430", "q": "#56504d",
+      "r": "#2c2724", "v": "#1d1a18", "T": "#342f2b", "t": "#2c2724", "W": "#f2efe6", "K": "#7a2a2a",
+      "U": "#56504d", "L": "#3a3430", "N": "#2c2724", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c9a28a", "e": "#c9a28a"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "....o|okkkk|kkkko|o....",
+        "...ok|HkHHk|HHkHH|ko...",
+        "..okH|HHkHH|HkHHk|Hko..",
+        "..oHk|HHHHH|HHHHH|kHo..",
+        ".oHHH|SSSGG|GGSSS|HHHo.",
+        ".oHHS|bbbSS|SSbbb|SHHo.",
+        "oHHSg|eEggg|gggEe|gSHHo",
+        "oHSSS|ssSSS|SSSss|SSSHo",
+        "oSSSS|SSSSs|dSSSS|SSSSo",
+        "oSSpS|SnBBB|BBBnS|SpSSo",
+        "osSSS|BBBBn|nBBBB|SSSso",
+        "osSSS|SSSMM|MMSSS|SSSso",
+        ".osSS|SSSSS|SSSSS|SSso.",
+        ".osSs|SSSSS|SSSSS|sSso.",
+        "..oss|sSSSS|SSSSs|sso..",
+        "...oo|ossss|sssso|oo...",
+        ".....|ooooo|ooooo|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        "....o|okkkk|kkkoo|.....",
+        "...ok|HkHHk|HHkHk|o....",
+        "..okH|HHkHH|kHHkH|Ho...",
+        "..oHk|HHHHk|HHHHS|SSo..",
+        ".oHHH|HHHHH|HhSSG|GSSo.",
+        ".oHkH|HHHHh|SSSSS|bbSo.",
+        ".oHHH|Hhsds|ggggg|gEgo.",
+        ".okHH|hssdd|SSSSS|SSSSo",
+        ".oHHh|hssSS|SSSSS|SSdso",
+        "..oHh|sSSSS|SSSSn|BBBo.",
+        "..osS|SSSSS|SSSSB|BBo..",
+        "..osS|SSSSS|SSSSS|MSo..",
+        "...os|SSSSS|SSSSS|So...",
+        "....o|ssSSS|SSSSS|o....",
+        ".....|ossSS|SSsso|.....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "collarFront": { "off": [0, 17], "rows": [
+        "......|...oKK|KKo...|......",
+        "......|....oK|Ko....|......"
+      ] }
+    }
+  },
+  "kierkegaard": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#ecc4a8", "G": "#f2d6c2", "s": "#cba990",
+      "d": "#a58976", "p": "#e5a78e", "H": "#7a5a40", "h": "#533d2c", "k": "#977e6a", "b": "#533d2c",
+      "M": "#9a5a4a", "m": "#ecc4a8", "R": "#2a2a34", "q": "#484850", "r": "#202027", "v": "#15151a",
+      "T": "#26262f", "t": "#202027", "W": "#f2efe6", "K": "#141218", "U": "#484850", "L": "#2a2a34",
+      "N": "#202027", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#cba990", "e": "#cba990"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|.oooo|ooo..|.....",
+        "....o|okkkk|kkkoo|.....",
+        "...ok|kkHHH|HHkkk|o....",
+        "..okH|HHHHH|HHHHH|ko...",
+        "..oHH|HHHHH|HHHHH|Hko..",
+        "..oHH|HHSSG|GSSHH|HHo..",
+        "..ohH|SSSGG|GSSSS|Hho..",
+        "..ohS|bbbSS|SSbbb|Sho..",
+        "..osS|eESSS|SSSEe|Sso..",
+        "..osS|ssSSS|SSSss|Sso..",
+        "...os|SSSSs|dSSSS|so...",
+        "...os|SSSSS|SSSSS|so...",
+        "...os|SSSMM|MMSSS|so...",
+        "....o|sSSSm|mSSSs|o....",
+        "....o|ssSSS|SSSss|o....",
+        ".....|ooosS|Ssooo|.....",
+        ".....|...oo|oo...|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|...oo|ooo..|.....",
+        "....o|okkkk|kkkoo|.....",
+        "...ok|kHHHH|Hkkkk|o....",
+        "..okH|HHHHH|HHHHH|ko...",
+        "..oHH|HHHHH|HHHHH|Ho...",
+        "..oHH|HHHHH|HHSSG|So...",
+        "..ohH|HHHHh|SSSSS|GSo..",
+        "..ohH|HHHhS|SSSSb|bbSo.",
+        "...oH|Hhsds|SSSSS|SeEo.",
+        "...oh|hssdd|SSSSS|SSSSo",
+        "....o|hssSS|SSSSS|SSdso",
+        "....o|ssSSS|SSSSS|SSo..",
+        "....o|sSSSS|SSSSS|MSo..",
+        ".....|osSSS|SSSSm|So...",
+        ".....|.osSS|SSSSS|o....",
+        ".....|..oss|SSSso|.....",
+        ".....|...oo|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 15], "rows": [
+        "......|..oWWo|oWWo..|......",
+        "......|..oWKK|KKWo..|......",
+        "......|...oKK|KKo...|......"
+      ] },
+      "collarSide": { "off": [0, 15], "rows": [
+        "......|....oW|Wo....|......",
+        "......|.....o|WKo...|......"
+      ] }
+    }
+  },
+  "gaines": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#ece4d8", "S": "#b07a54", "G": "#c8a287", "s": "#976948",
+      "d": "#7b553b", "p": "#b8704f", "H": "#1e1a1a", "h": "#141010", "k": "#c89068", "b": "#1e1a1a",
+      "B": "#1e1a1a", "n": "#3a3030", "M": "#5a2a22", "m": "#1e1a1a", "Y": "#e0b848", "R": "#1e1e22",
+      "q": "#3e3e41", "r": "#16161a", "v": "#0f0f11", "T": "#1b1b1f", "t": "#16161a", "W": "#2a2a30",
+      "K": "#2a2a30", "U": "#3e3e41", "L": "#1e1e22", "N": "#16161a", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#976948", "e": "#976948"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSGG|GSSoo|.....",
+        "....o|SSGGG|SSSSS|o....",
+        "...oS|SGGSS|SSSSS|so...",
+        "..oSS|SSSSS|SSSSS|sso..",
+        "..oSS|SSSSS|SSSSS|sso..",
+        ".osSS|bbbSS|SSbbb|Ssso.",
+        "osSSS|eESSS|SSSEe|SSsso",
+        "osSSS|ssSSS|SSSss|SSsso",
+        ".oBSS|SSSSs|dSSSS|SSBo.",
+        ".oBBS|nBBBB|BBBBn|SBBo.",
+        ".oBBB|BBBMM|MMBBB|BBBo.",
+        "..oBB|BBBmm|mmBBB|BBo..",
+        "..oBn|BBBBB|BBBBB|nBo..",
+        "...oB|BBnBB|BBnBB|Bo...",
+        "....o|oBBBB|BBBBo|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ooSSG|GGSoo|.....",
+        "....o|SSSSS|GGGSS|o....",
+        "...oS|SSSSS|SGGSS|So...",
+        "..oSS|SSSSS|SSSSS|SSo..",
+        "..osS|SSSSS|SSSSS|SSo..",
+        ".ossS|SSSSS|SSSSb|bbSo.",
+        ".ossS|Ssdss|SSSSS|SeEo.",
+        ".osSS|ssddS|SSSSS|SSSSo",
+        "..osS|BssSS|SSSSS|SSdso",
+        "..oBB|BsSSS|SSSSS|BBo..",
+        "..oBB|BBSSS|SSSBB|BMo..",
+        "..oBB|BBBSS|SSBBB|mo...",
+        "...oB|BBBBB|BBBBB|o....",
+        "....o|BBnBB|BBBno|.....",
+        ".....|onBBB|BBno.|.....",
+        ".....|.oooo|oo...|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|...YWW|WWY...|......",
+        "......|....YW|WY....|......",
+        "......|.....Y|Y.....|......"
+      ] }
+    }
+  },
+  "camus": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#e4b08c", "G": "#ecc8ae", "s": "#c49778",
+      "d": "#a07b62", "p": "#df9879", "H": "#2a2220", "h": "#1d1716", "k": "#595351", "b": "#1d1716",
+      "M": "#8a4a40", "m": "#e4b08c", "R": "#a8946a", "q": "#b4a37f", "r": "#7e6f50", "v": "#544a35",
+      "T": "#97855f", "t": "#7e6f50", "W": "#f2efe6", "K": "#2a2a2e", "U": "#b4a37f", "L": "#3a3a40",
+      "N": "#2c2c30", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c49778", "e": "#c49778"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHkk|HkkHk|o....",
+        "...ok|HHkHH|kHHkH|ko...",
+        "..okH|HHHHH|HHHHH|Hko..",
+        "..oHH|SSSGG|GGSSS|HHo..",
+        ".ohHS|bbbSS|SSbbb|SHho.",
+        "osSHS|eESSS|SSSEe|SHSso",
+        "osSSS|ssSSS|SSSss|SSSso",
+        ".osSS|SSSSs|dSSSS|SSso.",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        "..osS|SSSMM|MMSSS|Sso..",
+        "..osS|SSSmm|mmSSS|Sso..",
+        "...os|SSSSS|SSSSS|so...",
+        "....o|ossss|sssso|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHkkk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HHHHH|HHHHH|HSo..",
+        "..oHH|HHHHH|HhSSG|GSSo.",
+        ".okHH|HHHHh|SSSSS|bbSo.",
+        ".okHH|Hhsds|SSSSS|SeEo.",
+        ".ohHH|hssdd|SSSSS|SSSSo",
+        "..ohH|hssSS|SSSSS|SSdso",
+        "...oh|hsSSS|SSSSS|SSo..",
+        "...oh|sSSSS|SSSSS|MSo..",
+        "....o|sSSSS|SSSSm|So...",
+        ".....|osSSS|SSSSS|o....",
+        ".....|.ossS|SSSso|.....",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|.....K|K.....|......",
+        "......|.....K|K.....|......"
+      ] }
+    }
+  },
+  "sartre": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#e8bc9c", "G": "#efd0ba", "s": "#c8a286",
+      "d": "#a2846d", "p": "#e2a185", "H": "#3a3430", "h": "#272321", "k": "#65615e", "b": "#272321",
+      "g": "#1e1a1e", "P": "#6a4a30", "Q": "#3e2a1c", "M": "#8a4a44", "m": "#e8bc9c", "R": "#4a4a50",
+      "q": "#636368", "r": "#38383c", "v": "#252528", "T": "#434348", "t": "#38383c", "W": "#f2efe6",
+      "K": "#1e1e22", "U": "#636368", "L": "#3a3a40", "N": "#2c2c30", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c8a286", "e": "#c8a286"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHHkk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HSSGG|GGSSH|Hko..",
+        "..oHS|bbbSS|SSbbb|SHo..",
+        ".ohHg|ggggS|Sgggg|gHho.",
+        "osSSg|EeegS|SgeEe|gSSso",
+        "osSSg|ggggs|dgggg|gSSso",
+        ".osSS|SSSSs|dSSSS|SSso.",
+        ".osSp|SSSSS|SSSSS|pSso.",
+        "..osS|SSSMM|MMSSS|Sso..",
+        "..osS|SSSmm|mPPPP|QQo..",
+        "...os|SSSSS|SSSSo|QQo..",
+        "....o|ossss|sssso|oo...",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHH|HHkkk|o....",
+        "...ok|HHHHH|HHHHH|ko...",
+        "..okH|HHHHH|HHHHS|SSo..",
+        "..oHH|HHHHH|HhSSG|GSSo.",
+        ".okHH|HHHHh|SSSSb|bbSo.",
+        ".okHH|Hhsds|ggggg|gEgo.",
+        ".ohHH|hssdd|SSSSS|SSSSo",
+        "..ohH|hssSS|SSSSS|SSdso",
+        "...oh|hsSSS|SSSSS|SSo..",
+        "...oh|sSSSS|SSSSS|MPPQo",
+        "....o|sSSSS|SSSSm|SoQQo",
+        ".....|osSSS|SSSSS|o.oo.",
+        ".....|.ossS|SSSso|.....",
+        ".....|..ooo|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|.....K|K.....|......",
+        "......|.....K|K.....|......"
+      ] }
+    }
+  },
+  "hume": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#ecbca0", "G": "#f2d0bc", "s": "#cba28a",
+      "d": "#a58470", "p": "#e5a188", "H": "#e8e4dc", "h": "#bcb6ac", "k": "#fbf9f4", "b": "#8a7a6a",
+      "M": "#9a5048", "m": "#d89a88", "R": "#b8323a", "q": "#c24f56", "r": "#8a262c", "v": "#5c191d",
+      "T": "#d8b048", "t": "#a88028", "W": "#f2efe6", "K": "#f6f2ea", "U": "#e8c860", "L": "#b8323a",
+      "N": "#8a262c", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#cba28a", "e": "#cba28a"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kkHHS|SHHkk|o....",
+        "...ok|HHSSG|GSSHH|ko...",
+        "..okH|SSSGG|GGSSS|Hko..",
+        "..oHH|SSSSS|SSSSS|HHo..",
+        ".okhS|bbbSS|SSbbb|Shko.",
+        "okHkS|eESSS|SSSEe|SkHko",
+        "ohHhS|ssSSS|SSSss|ShHho",
+        "okHkS|SSSSs|dSSSS|SkHko",
+        "ohHhp|SSSSS|SSSSS|phHho",
+        ".ohSS|SSSMM|MMSSS|SSho.",
+        ".osSS|SSSmm|mmSSS|SSso.",
+        ".osSS|SSSSS|SSSSS|SSso.",
+        "..osS|sSSSS|SSSSs|Sso..",
+        "...os|SssSS|SSssS|so...",
+        "....o|ossss|sssso|o....",
+        ".....|.oooo|oooo.|....."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkSoo|.....",
+        "....o|kkHHH|SSGGS|o....",
+        "...ok|HHHHS|SSSSG|So...",
+        "..okH|HHHHS|SSSSS|SSo..",
+        "..oHk|HHHhS|SSSSG|GSSo.",
+        ".okHk|HkhSS|SSSSb|bbSo.",
+        ".ohHh|kHsds|SSSSS|SeEo.",
+        ".okHk|hssdd|SSSSS|SSSSo",
+        ".ohHh|kssSS|SSSSS|SSdso",
+        "..okH|ssSSS|SSSSS|SSSo.",
+        "..ohH|sSSSS|SSSSS|MSo..",
+        "...oh|sSSSS|SSSSm|So...",
+        "...os|SSSSS|SSSSS|So...",
+        "....o|ssSSS|SSSSs|o....",
+        ".....|ossss|ssso.|.....",
+        ".....|.oooo|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 16], "rows": [
+        "......|....KK|KK....|......",
+        "......|....KK|KK....|......",
+        "......|.....K|K.....|......"
+      ] }
+    }
+  },
+  "spinoza": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#dcae8c", "G": "#e6c6ae", "s": "#bd9678",
+      "d": "#9a7a62", "p": "#d99679", "H": "#3a2a24", "h": "#271d18", "k": "#655954", "b": "#271d18",
+      "n": "#2a1e1a", "M": "#8a4a40", "m": "#c88a78", "R": "#24242a", "q": "#434348", "r": "#1b1b20",
+      "v": "#121215", "T": "#202026", "t": "#1b1b20", "W": "#f2efe6", "K": "#f2efe6", "U": "#434348",
+      "L": "#24242a", "N": "#1b1b20", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#bd9678", "e": "#bd9678"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kHkHH|HHkHk|o....",
+        "...ok|HHHkH|HkHHH|ko...",
+        "..okH|HkHHH|HHHkH|Hko..",
+        "..oHH|HSSGG|GGSSH|HHo..",
+        ".oHkH|bbbSS|SSbbb|HkHo.",
+        ".oHHS|eESSS|SSSEe|SHHo.",
+        "oHkHS|ssSSS|SSSss|SHkHo",
+        "oHHkS|SSSSs|dSSSS|SkHHo",
+        "oHkHS|SSnnn|nnnSS|SHkHo",
+        "oHHkS|SSSMM|MMSSS|SkHHo",
+        "oHkho|sSSmm|mmSSs|ohkHo",
+        "oHHkH|osSSS|SSSso|HkHHo",
+        ".oHkH|Hoooo|ooooH|HkHo.",
+        "..ooo|o....|....o|ooo.."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkkoo|.....",
+        "....o|kHkHk|HkHkk|o....",
+        "...ok|HHkHH|kHHkH|Ho...",
+        "..okH|HkHHk|HHHkS|SSo..",
+        "..oHk|HHkHH|HHSSG|GSSo.",
+        ".oHHk|HkHHh|SSSSS|bbSo.",
+        ".oHkH|Hhsds|SSSSS|SeEo.",
+        "oHHHk|hssdd|SSSSS|SSSSo",
+        "oHkHH|hssSS|SSSSS|SSdso",
+        "oHHkH|hsSSS|SSSSn|nnSo.",
+        "oHkHH|HsSSS|SSSSS|MSo..",
+        "oHHkH|HosSS|SSSSm|So...",
+        ".oHHk|HHosS|SSSSS|o....",
+        "..oHH|HHoos|SSsso|.....",
+        "...oo|ooo.o|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 15], "rows": [
+        "......|..oKKK|KKKo..|......",
+        "......|..oKKK|KKKo..|......",
+        "......|...oKK|KKo...|......"
+      ] },
+      "collarSide": { "off": [0, 15], "rows": [
+        "......|....oK|Ko....|......",
+        "......|.....o|KKo...|......"
+      ] }
+    }
+  },
+  "descartes": {
+    "colors": {
+      "o": "#1a1420", "E": "#2a2020", "e": "#efe8dc", "S": "#e4b494", "G": "#eccab4", "s": "#c49b7f",
+      "d": "#a07e68", "p": "#df9b7f", "H": "#241c1c", "h": "#181313", "k": "#544e4e", "b": "#181313",
+      "B": "#2a2020", "n": "#1a1414", "M": "#7a3a34", "m": "#e4b494", "R": "#1e1e24", "q": "#3e3e43",
+      "r": "#16161b", "v": "#0f0f12", "T": "#1b1b20", "t": "#16161b", "W": "#f2efe6", "K": "#f2efe6",
+      "U": "#3e3e43", "L": "#1e1e24", "N": "#16161b", "F": "#1a1214", "f": "#352e30"
+    },
+    "base": "_coat",
+    "talk": {"M": "#3a1a18", "m": "#5a2a26"},
+    "blink": {"E": "#c49b7f", "e": "#c49b7f"},
+    "parts": {
+      "headFront": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookHk|kHkoo|.....",
+        "....o|kHHHS|SHHHk|o....",
+        "...ok|HHHSG|GSHHH|ko...",
+        "..okH|HHSSG|GSSHH|Hko..",
+        "..oHH|SSSSS|SSSSS|HHo..",
+        ".oHHb|bbbbS|Sbbbb|bHHo.",
+        ".oHHS|eESSS|SSSEe|SHHo.",
+        "oHHhS|ssSSS|SSSss|ShHHo",
+        "oHkHS|SSSSs|dSSSS|SHkHo",
+        "oHHhS|SnBBB|BBBnS|ShHHo",
+        "oHkhS|SBSMM|MMSBS|ShkHo",
+        "oHHho|sSSSB|BSSSs|ohHHo",
+        "oHkHH|osSSB|BSSso|HHkHo",
+        ".oHHH|Hoooo|ooooH|HHHo.",
+        "..ooo|o....|....o|ooo.."
+      ] },
+      "headSide": { "rows": [
+        ".....|..ooo|ooo..|.....",
+        ".....|ookkk|kkSoo|.....",
+        "....o|kHHHH|HSSGo|.....",
+        "...ok|HHHHH|HSSSG|o....",
+        "..okH|HHHHH|HSSSS|So...",
+        "..oHk|HHHHH|HhSSG|GSo..",
+        ".oHHk|HHHHh|SSSSb|bbSo.",
+        ".oHkH|Hhsds|SSSSS|SeEo.",
+        "oHHHk|hssdd|SSSSS|SSSSo",
+        "oHkHH|hssSS|SSSSS|SSdso",
+        "oHHkH|hsSSS|SSSSn|BBSo.",
+        "oHkHH|HsSSS|SSSSS|BMo..",
+        "oHHkH|HosSS|SSSSB|So...",
+        ".oHHk|HHosS|SSSSB|o....",
+        "..oHH|HHoos|SSsso|.....",
+        "...oo|ooo.o|ooo..|....."
+      ] },
+      "collarFront": { "off": [0, 15], "rows": [
+        "......|.oKKKK|KKKKo.|......",
+        "......|.oKKKK|KKKKo.|......",
+        "......|..oKKK|KKKo..|......"
+      ] },
+      "collarSide": { "off": [0, 15], "rows": [
+        "......|....oK|KKo...|......",
+        "......|.....o|KKKo..|......"
+      ] }
+    }
   }
 }/*END*/;
 

@@ -1149,6 +1149,230 @@ const THINKERS = {
     tags: ['Liberal', 'Debate', 'Gen Z'],
     sprite: { dress: 'coat', coat: '#5a6070', hair: '#6a4a32', beard: false },
   },
+  jesus: {
+    name: 'Jesus of Nazareth',
+    short: 'Jesus',
+    years: 'c. 4 BC – c. AD 30',
+    place: 'Galilee and Judea',
+    title: 'The Teacher from Nazareth',
+    color: '#e8d8a0',
+    idea:
+      'Jesus grew up in the village of Nazareth, probably working as a builder, and in his thirties began wandering Galilee as a teacher and healer. ' +
+      'He ate with outcasts, told stories about lost sheep and prodigal sons, and taught his followers to love their enemies and to forgive without limit. The authorities in Jerusalem saw him as a threat, and the Roman governor Pontius Pilate had him crucified. ' +
+      'Christians believe he rose from the dead and is the Son of God. Nearly all historians agree he lived, but almost everything we know about him comes from the Gospels, written by his followers decades after his death.',
+    asks: 'What does love ask of me here?',
+    work: 'His teachings in the Gospels (written c. AD 65–100)',
+    tags: ['Love of enemies', 'Forgiveness', 'The Kingdom of God'],
+    sprite: { dress: 'robe', coat: '#e8e0d0', hair: '#4a3224', beard: true },
+  },
+  buddha: {
+    name: 'Siddhartha Gautama, the Buddha',
+    short: 'Buddha',
+    years: 'c. 5th century BC',
+    place: 'India and Nepal',
+    title: 'The Awakened One',
+    color: '#f0b850',
+    idea:
+      'Siddhartha was born a prince in the foothills of the Himalayas. At 29, after seeing old age, sickness and death for the first time, he left his palace, his wife and his newborn son to find an end to suffering. ' +
+      'After years of starving himself, he rejected both luxury and harsh self-denial for a "Middle Way," and while meditating under a fig tree he "awoke." For the next 45 years he taught that suffering comes from craving and can end, and founded an order of monks and nuns. ' +
+      'His teachings were passed down by memory for centuries before being written down. Critics, ancient and modern, have asked whether a man should abandon his family, even to seek enlightenment.',
+    asks: 'Does this lead to the end of suffering?',
+    work: 'His discourses in the Pali Canon (written down c. 1st century BC)',
+    tags: ['Middle Way', 'Compassion', 'Letting go'],
+    sprite: { dress: 'robe', coat: '#d87a2a', hair: '#1e1a1e', beard: false },
+  },
+  kirk: {
+    name: 'Charlie Kirk',
+    short: 'Kirk',
+    years: '1993–2025',
+    place: 'United States',
+    title: 'The Activist',
+    color: '#d85a4a',
+    idea:
+      'Kirk grew up in the Chicago suburbs and, at 18, skipped college to found Turning Point USA, which grew into one of the largest conservative youth groups in America. ' +
+      'He became famous for his "Prove Me Wrong" tables, where he sat on college campuses and invited students who disagreed with him to argue on camera, and for a daily radio show. He urged young people to marry young, have children and go to church, and was a close ally of Donald Trump. ' +
+      'Critics said his campus debates were staged for online clips; he spread false claims that the 2020 election was stolen and called the Civil Rights Act "a huge mistake." On September 10, 2025, he was shot and killed while speaking at Utah Valley University.',
+    asks: 'Can you prove me wrong?',
+    work: 'His campus debates, books and The Charlie Kirk Show (2012–2025)',
+    tags: ['Conservatism', 'Campus debate', 'Faith and family'],
+    sprite: { dress: 'coat', coat: '#2a3048', hair: '#4a3428', beard: false },
+  },
+  oppy: {
+    name: 'Graham Oppy',
+    short: 'Oppy',
+    years: 'born 1960',
+    place: 'Australia',
+    title: 'The Friendly Atheist',
+    color: '#7ac0b0',
+    idea:
+      'Oppy is a philosopher at Monash University in Melbourne and one of the world\'s leading experts on arguments about God. He is an atheist and a naturalist: he thinks the natural world is all there is. ' +
+      'But he is famous for his fairness. He has spent decades taking believers\' best arguments seriously, debating them warmly in public, and arguing that no argument on either side is strong enough to win over every reasonable person, so thoughtful theists and atheists can both be rational. ' +
+      'Critics reply that his test for a "successful" argument is so demanding that almost no argument about anything could pass it.',
+    asks: 'Which view of the world fits the evidence best?',
+    work: 'Arguing about Gods (2006) and The Best Argument against God (2013)',
+    tags: ['Naturalism', 'Fair debate', 'Atheism'],
+    sprite: { dress: 'coat', coat: '#5a5a52', hair: '#c8c4bc', beard: true },
+  },
+  chesterton: {
+    name: 'G. K. Chesterton',
+    short: 'Chesterton',
+    years: '1874–1936',
+    place: 'England',
+    title: 'The Prince of Paradox',
+    color: '#c89868',
+    idea:
+      'Chesterton was a huge man in a cape and a crumpled hat who wrote around 80 books, hundreds of poems and the Father Brown detective stories, and who loved to win arguments with jokes and paradoxes. ' +
+      'In Orthodoxy (1908) he argued that Christianity was the great adventure that made sense of the world\'s strangeness. He defended tradition, ordinary people and common sense against the fashionable ideas of his day, and became a Catholic at 48. His friendly debates with atheists like George Bernard Shaw filled lecture halls. ' +
+      'His writing also contains antisemitic passages, which critics have long condemned.',
+    asks: 'What is this fence for, and have we forgotten?',
+    work: 'Orthodoxy (1908), The Everlasting Man (1925) and The Thing (1929)',
+    tags: ['Paradox', 'Tradition', 'Wonder'],
+    sprite: { dress: 'coat', coat: '#3a3430', hair: '#5a4a40', beard: false },
+  },
+  kierkegaard: {
+    name: 'Søren Kierkegaard',
+    short: 'Kierkegaard',
+    years: '1813–1855',
+    place: 'Denmark',
+    title: 'The Knight of Faith',
+    color: '#a8a0d8',
+    idea:
+      'Kierkegaard was a thin, sharp-tongued Copenhagen writer who broke off his engagement to the woman he loved, Regine Olsen, and spent the rest of his short life writing about what it means to become a real self. ' +
+      'He argued that the deepest truths can\'t be proved but must be lived, that faith is a "leap" made with passion and risk, and that "the crowd is untruth." He saved his fiercest attacks for the comfortable state church of Denmark, where, he said, everyone was called a Christian and so almost no one was. ' +
+      'Many found him gloomy and self-absorbed, and he was mocked all over Copenhagen in his lifetime. He is now seen as the father of existentialism.',
+    asks: 'How must I live, as this single person?',
+    work: 'Fear and Trembling (1843), Philosophical Fragments (1844) and his attack on Christendom (1854–55)',
+    tags: ['Leap of faith', 'The individual', 'Anxiety'],
+    sprite: { dress: 'coat', coat: '#2a2a34', hair: '#7a5a40', beard: false },
+  },
+  gaines: {
+    name: 'Myron Gaines',
+    short: 'Gaines',
+    years: 'born c. 1989',
+    place: 'United States',
+    title: 'The Red-Pill Coach',
+    color: '#d8a040',
+    idea:
+      'Gaines co-hosts Fresh & Fit, a hugely popular podcast that coaches young men to become "high-value men" through money, fitness and dating strategy, and wrote the 2023 book Why Women Deserve Less. ' +
+      'He tells young men that modern dating is rigged against them, that they should build wealth and status before anything else, and that men and women are not equal. In Louis Theroux\'s 2026 Netflix documentary on the "manosphere," he described his relationship as "one-way monogamy" and said he planned to take multiple wives. ' +
+      'The Southern Poverty Law Center designates Fresh & Fit a hate group, and he has been widely condemned for misogynistic, racist and antisemitic remarks. YouTube demonetized the show in 2023 after an episode with the white nationalist Nick Fuentes.',
+    asks: 'Is this what a high-value man would do?',
+    work: 'Fresh & Fit (podcast) and Why Women Deserve Less (2023)',
+    tags: ['Manosphere', 'Self-improvement', 'Red pill'],
+    sprite: { dress: 'coat', coat: '#1e1e22', hair: '#1e1a1a', beard: true },
+  },
+  leo: {
+    name: 'Pope Leo XIV',
+    short: 'Pope Leo',
+    years: 'born 1955',
+    place: 'Chicago and Vatican City',
+    title: 'The First American Pope',
+    color: '#f0e8d0',
+    idea:
+      'Robert Prevost grew up in the Chicago suburbs, studied mathematics, and joined the Augustinian order of friars. He spent much of his life as a missionary and then a bishop in Peru, where he became a citizen. ' +
+      'In May 2025 he was elected pope, the first from the United States. He took the name Leo after Leo XIII, the pope who defended workers during the Industrial Revolution, saying today\'s church must face a new revolution: artificial intelligence. He has made peace, the poor and human dignity the themes of his papacy. ' +
+      'Abuse survivors\' groups have criticized how some abuse allegations against priests were handled while he was in charge, which his defenders dispute.',
+    asks: 'Does this protect the dignity of every person?',
+    work: 'His addresses and his exhortation Dilexi te (2025)',
+    tags: ['Human dignity', 'Peace', 'The poor'],
+    sprite: { dress: 'robe', coat: '#f2efe6', hair: '#8a8078', beard: false },
+  },
+  camus: {
+    name: 'Albert Camus',
+    short: 'Camus',
+    years: '1913–1960',
+    place: 'Algeria and France',
+    title: 'The Rebel',
+    color: '#e0c070',
+    idea:
+      'Camus grew up poor in Algiers, raised by a mother who was nearly deaf and could not read. He played goalkeeper, edited an underground Resistance newspaper in Nazi-occupied Paris, and won the Nobel Prize at 44. ' +
+      'He believed life has no built-in meaning, which he called "the absurd," but that this is a reason to live fully and to revolt against injustice, not to despair. His novels The Stranger and The Plague made him the voice of a generation. He died in a car crash at 46. ' +
+      'His refusal to back Algerian independence, and his call for a compromise instead, angered many on the left.',
+    asks: 'How do we live, and stay decent, in an absurd world?',
+    work: 'The Myth of Sisyphus (1942) and The Plague (1947)',
+    tags: ['The absurd', 'Revolt', 'Decency'],
+    sprite: { dress: 'coat', coat: '#7a6a50', hair: '#2a2220', beard: false },
+  },
+  sartre: {
+    name: 'Jean-Paul Sartre',
+    short: 'Sartre',
+    years: '1905–1980',
+    place: 'France',
+    title: 'The Existentialist',
+    color: '#90a8c0',
+    idea:
+      'Sartre was a short, cross-eyed, pipe-smoking Parisian who wrote philosophy, novels and plays in cafés, and with his lifelong partner Simone de Beauvoir became the most famous intellectual couple of the 20th century. ' +
+      'His big idea: "existence precedes essence." There is no human nature or God-given purpose; we are "condemned to be free" and must invent ourselves through our choices. Pretending we have no choice is "bad faith." ' +
+      'For years he defended the Soviet Union and Mao\'s China, staying silent about their crimes, which even friends found hard to forgive.',
+    asks: 'What will you choose, and who will you become?',
+    work: 'Being and Nothingness (1943) and Existentialism Is a Humanism (1946)',
+    tags: ['Freedom', 'Choice', 'Bad faith'],
+    sprite: { dress: 'coat', coat: '#3a3a3e', hair: '#3a3430', beard: false },
+  },
+  hume: {
+    name: 'David Hume',
+    short: 'Hume',
+    years: '1711–1776',
+    place: 'Scotland',
+    title: 'The Great Skeptic',
+    color: '#b8c890',
+    idea:
+      'Hume was a cheerful, heavy-set Scot whose first book, he said, "fell dead-born from the press." He went on to become a famous historian and the leading figure of the Scottish Enlightenment, and was Adam Smith\'s closest friend. ' +
+      'He argued that we can never prove that the future will be like the past, that reason alone can\'t move us to act, and that morality rests on feeling, not logic. He doubted miracles and the arguments for God, which cost him two university jobs. ' +
+      'He also wrote a footnote claiming that non-white peoples were naturally inferior, a view his own philosophy of evidence should have made him question.',
+    asks: 'What does experience actually show?',
+    work: 'A Treatise of Human Nature (1739–40) and Dialogues Concerning Natural Religion (1779)',
+    tags: ['Skepticism', 'Experience', 'Sentiment'],
+    sprite: { dress: 'coat', coat: '#5a6a48', hair: '#e8e4dc', beard: false },
+  },
+  spinoza: {
+    name: 'Baruch Spinoza',
+    short: 'Spinoza',
+    years: '1632–1677',
+    place: 'Netherlands',
+    title: 'The Lens Grinder',
+    color: '#9ad0d8',
+    idea:
+      'Spinoza was born into Amsterdam\'s Portuguese Jewish community, which at 23 expelled him for his "abominable heresies." He moved to a rented room, earned his living grinding lenses for microscopes and telescopes, and turned down a professorship to keep his freedom to think. ' +
+      'In his Ethics he argued that God and Nature are one and the same, that everything happens by necessity, and that freedom and joy come from understanding the causes of things, including our own emotions. ' +
+      'Both Jews and Christians condemned his books as atheism, and he died of a lung disease at 44, possibly from the glass dust he breathed.',
+    asks: 'Do I understand the causes of this?',
+    work: 'Theological-Political Treatise (1670) and Ethics (1677)',
+    tags: ['God or Nature', 'Understanding', 'Freedom of thought'],
+    sprite: { dress: 'coat', coat: '#2a2a30', hair: '#2a2020', beard: false },
+  },
+  descartes: {
+    name: 'René Descartes',
+    short: 'Descartes',
+    years: '1596–1650',
+    place: 'France and the Netherlands',
+    title: 'The Doubter',
+    color: '#c0a0d0',
+    idea:
+      'Descartes was a soldier, mathematician and late riser who invented the graph (x and y axes) and set out to rebuild all knowledge from scratch. ' +
+      'He resolved to doubt everything that could possibly be doubted, even whether an evil demon was deceiving him, until he reached the one thing he couldn\'t doubt: "I think, therefore I am." From there he tried to prove God and the outside world, and argued that mind and body are two different kinds of thing. ' +
+      'Critics have never agreed on how a non-physical mind could move a physical body, and he regarded animals as mere machines that feel no pain.',
+    asks: 'What can I know for certain?',
+    work: 'Discourse on the Method (1637), Meditations (1641) and The Passions of the Soul (1649)',
+    tags: ['Doubt', 'Reason', 'Mind and body'],
+    sprite: { dress: 'coat', coat: '#1e1e24', hair: '#2a2020', beard: false },
+  },
+  seneca: {
+    name: 'Seneca',
+    short: 'Seneca',
+    years: 'c. 4 BC – AD 65',
+    place: 'Rome',
+    title: 'The Stoic Statesman',
+    color: '#d0b080',
+    idea:
+      'Seneca was a Roman senator, playwright and Stoic philosopher who became tutor and then chief adviser to the young emperor Nero. ' +
+      'His letters on how to face anger, grief, money and death are among the most readable works of philosophy ever written: live simply, master your passions, and remember that every day you are dying a little. ' +
+      'But he preached simplicity while becoming one of the richest men in Rome, and stayed at Nero\'s side as the emperor turned murderous, even helping to explain away the killing of Nero\'s mother. In the end Nero ordered him to kill himself, and he did.',
+    asks: 'Is this in my power, and does it make me better?',
+    work: 'On Mercy (c. 55), On the Happy Life (c. 58) and Letters to Lucilius (c. 63–65)',
+    tags: ['Stoicism', 'Self-mastery', 'Mortality'],
+    sprite: { dress: 'robe', coat: '#e8e0cc', hair: '#3a3028', beard: false },
+  },
 };
 
 const DAYS = [
@@ -4306,6 +4530,806 @@ const DAYS = [
               'As the "Liberation Day" tariffs sent markets tumbling in April 2025, Withers covered them in back-to-back newsletters, the second titled "The Trump Tariff Fiasco." ' +
               'He treated them not as a bold plan with growing pains but as a blunder.',
             source: 'Substack, "Liberation Day Tariffs" and "The Trump Tariff Fiasco," Apr. 11 and 14, 2025',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 30: three teachers whose followers changed the world, and the philosopher who argued with both of them.
+    panel: [
+      { id: 'buddha', seat: 'left' },
+      { id: 'jesus', seat: 'back' },
+      { id: 'nietzsche', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Insult',
+        prompt:
+          'You are walking through the market when a man blocks your path and screams insults at you in front of the whole town. Everyone turns to see what you will do.',
+        options: [
+          { k: 'A', text: 'Love him. If he strikes you on one cheek, offer him the other, and pray for him tonight' },
+          { k: 'B', text: 'Refuse the gift. An insult you don\'t accept stays with the one who brought it' },
+          { k: 'C', text: 'Don\'t shame him by being saintly. A small revenge is more human than none at all' },
+        ],
+        rulings: {
+          buddha: {
+            answer: 'B',
+            why:
+              'When an angry Brahmin hurled abuse at him, the Buddha asked: if you serve food to guests and they don\'t eat it, whose food is it? "It\'s yours," the man admitted. In the same way, said the Buddha, I don\'t accept your abuse, so it all remains with you.',
+            source: 'Akkosa Sutta, Samyutta Nikaya 7.2',
+          },
+          jesus: {
+            answer: 'A',
+            why:
+              '"If anyone slaps you on the right cheek, turn to them the other cheek also," Jesus taught, and: "Love your enemies and pray for those who persecute you." Answering hate with love, he said, is what makes people children of a Father who sends rain on the just and the unjust alike.',
+            source: 'The Sermon on the Mount, Matthew 5:38–45',
+          },
+          nietzsche: {
+            answer: 'C',
+            why:
+              'Nietzsche\'s Zarathustra warns against repaying an enemy\'s evil with good, "for that would put him to shame." Better to show him he did you some good, or to get angry openly. "A small revenge is more human than no revenge at all." Meek forgiveness, Nietzsche suspected, often hides resentment.',
+            source: 'Thus Spoke Zarathustra, "On the Adder\'s Bite" (1883)',
+          },
+        },
+      },
+      {
+        title: 'The Grieving Mother',
+        prompt:
+          'A young mother arrives at your door carrying the body of her little son. She has gone from house to house begging for a medicine to bring him back. Now she begs you.',
+        options: [
+          { k: 'A', text: 'Teach her to say yes even to this: to love her fate, every moment of it, and to want it all again' },
+          { k: 'B', text: 'Let your heart break with hers. Tell her not to weep, because death does not have the last word' },
+          { k: 'C', text: 'Send her for a mustard seed from any house where no one has ever died. She will find none, and understand' },
+        ],
+        rulings: {
+          buddha: {
+            answer: 'C',
+            why:
+              'When Kisa Gotami brought her dead child to the Buddha, he asked her for a mustard seed from a house where no one had died. Door after door, every family had lost someone. She understood that death comes to all, buried her son, and became a nun.',
+            source: 'The story of Kisa Gotami, in the commentaries on the Therigatha and Dhammapada',
+          },
+          jesus: {
+            answer: 'B',
+            why:
+              'Near the town of Nain, Jesus met a widow following her only son\'s coffin. "His heart went out to her and he said, \'Don\'t cry,\'" and he raised the boy to life. At his friend Lazarus\'s tomb, "Jesus wept," then said: "I am the resurrection and the life."',
+            source: 'Luke 7:11–15 and John 11:25–35',
+          },
+          nietzsche: {
+            answer: 'A',
+            why:
+              '"Amor fati," love of fate, was Nietzsche\'s formula for greatness: "not merely to bear what is necessary, but to love it." He imagined a demon offering to make you relive your life, every pain included, forever, and asked whether you could answer: never have I heard anything more divine.',
+            source: 'The Gay Science, sections 276 and 341 (1882), and Ecce Homo (1888)',
+          },
+        },
+      },
+      {
+        title: 'The Betrayal',
+        prompt:
+          'One of your closest followers is about to turn against you. He has been seen meeting your enemies, and tonight he will sit at your table for supper.',
+        options: [
+          { k: 'A', text: 'Meet his hatred with goodwill. Hatred has never once been ended by more hatred' },
+          { k: 'B', text: 'Let him go. A teacher is badly repaid by students who stay students forever' },
+          { k: 'C', text: 'Share your bread with him, wash his feet, and tell him: what you are going to do, do quickly' },
+        ],
+        rulings: {
+          buddha: {
+            answer: 'A',
+            why:
+              'The Buddha\'s cousin Devadatta tried to split his order and even to kill him, sending a maddened elephant down his path. The Buddha calmed the elephant with loving-kindness and never retaliated. "Hatred is never appeased by hatred in this world," he taught. "By non-hatred alone is hatred appeased."',
+            source: 'Dhammapada, verse 5, and the story of Devadatta in the Vinaya (Cullavagga VII)',
+          },
+          jesus: {
+            answer: 'C',
+            why:
+              'At his last supper, knowing Judas would betray him, Jesus washed his disciples\' feet, Judas\'s included. Then he handed Judas a piece of bread and said: "What you are about to do, do quickly." That night Judas led the guards to arrest him.',
+            source: 'John 13:1–30',
+          },
+          nietzsche: {
+            answer: 'B',
+            why:
+              '"One repays a teacher badly if one always remains nothing but a pupil," says Zarathustra, sending his disciples away. "Now I bid you lose me and find yourselves." For Nietzsche, followers who rebel are healthier than followers who merely believe.',
+            source: 'Thus Spoke Zarathustra, "On the Gift-Giving Virtue" (1883)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 31: two philosophers who were famous for arguing in public, and the activist who took debate to the campus quad.
+    panel: [
+      { id: 'mill', seat: 'left' },
+      { id: 'socrates', seat: 'back' },
+      { id: 'kirk', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Folding Table',
+        prompt:
+          'You set up a folding table in the middle of a college quad. Within minutes a crowd forms, and a furious student pushes to the front, phone held high to film you. How do you run your table?',
+        options: [
+          { k: 'A', text: 'Put your boldest claim on a sign and invite anyone who disagrees to the front of the line' },
+          { k: 'B', text: 'Don\'t argue your own view. Keep asking questions until you both see what neither of you knows' },
+          { k: 'C', text: 'Ask him to make the strongest case against you. If you only know your own side, you barely know that' },
+        ],
+        rulings: {
+          mill: {
+            answer: 'C',
+            why:
+              '"He who knows only his own side of the case knows little of that," wrote Mill. You must hear the opposing arguments "from persons who actually believe them" and defend them in earnest, or your own beliefs become "dead dogma."',
+            source: 'On Liberty, chapter 2 (1859)',
+          },
+          socrates: {
+            answer: 'B',
+            why:
+              'Socrates questioned the people of Athens one by one about justice, courage and piety, and nearly always showed that they didn\'t know what they claimed to. He concluded he was wiser only in one way: "I do not think I know what I do not know."',
+            source: 'Plato, Apology 21b–23b',
+          },
+          kirk: {
+            answer: 'A',
+            why:
+              'Kirk\'s "Prove Me Wrong" tables put a provocative claim on a sign in the middle of campus. He told students who disagreed to come to the front of the line, and argued with them on camera. Millions watched the clips.',
+            source: 'His "Prove Me Wrong" campus tour (2010s–2025)',
+          },
+        },
+      },
+      {
+        title: 'The Tuition Bill',
+        prompt:
+          'An 18-year-old has been accepted to a famous university. It will cost $100,000 in loans. Her parents ask what she should do.',
+        options: [
+          { k: 'A', text: 'Go. A university\'s job is to make her a thoughtful human being, and a better worker follows' },
+          { k: 'B', text: 'Skip it. Learn a trade, get a job, and don\'t pay to be lectured into debt' },
+          { k: 'C', text: 'Be wary of anyone who sells wisdom for a fee. The best education is free, in conversation' },
+        ],
+        rulings: {
+          mill: {
+            answer: 'A',
+            why:
+              '"Men are men before they are lawyers, or physicians, or merchants, or manufacturers," Mill told students in Scotland, "and if you make them capable and sensible men, they will make themselves capable and sensible lawyers or physicians." A university should cultivate the whole person, not train for a job.',
+            source: 'Inaugural Address at the University of St Andrews (1867)',
+          },
+          socrates: {
+            answer: 'C',
+            why:
+              'Socrates pointedly refused to charge for his teaching, unlike the traveling sophists who sold lessons in wisdom for high fees. He talked with anyone in the marketplace, rich or poor, and called his own poverty proof that he taught for the city\'s good, not for money.',
+            source: 'Plato, Apology 19d–20c and 31b–c',
+          },
+          kirk: {
+            answer: 'B',
+            why:
+              'In The College Scam, Kirk argued that universities were "bankrupting and brainwashing" young Americans, and urged many of them to skip the four-year degree for a trade school, an apprenticeship or a job, and to find mentors instead of professors.',
+            source: 'The College Scam (2022)',
+          },
+        },
+      },
+      {
+        title: 'The Life Plan',
+        prompt:
+          'A 22-year-old graduate tells you he feels lost. He has no idea what to do with his life, and asks for one piece of advice.',
+        options: [
+          { k: 'A', text: 'Care for your soul before your career. Excellence doesn\'t come from wealth; wealth comes from excellence' },
+          { k: 'B', text: 'Design your own life. Your own way of living is best, not because it is perfect, but because it is yours' },
+          { k: 'C', text: 'Get married, have children and build something that lasts. You won\'t regret it' },
+        ],
+        rulings: {
+          mill: {
+            answer: 'B',
+            why:
+              '"If a person possesses any tolerable amount of common sense and experience, his own mode of laying out his existence is the best," Mill wrote, "not because it is the best in itself, but because it is his own mode." Society needs "experiments of living."',
+            source: 'On Liberty, chapter 3 (1859)',
+          },
+          socrates: {
+            answer: 'A',
+            why:
+              'At his trial Socrates said his whole mission was to persuade the young and old "not to care for your body or your wealth" before "the best possible state of your soul," because "wealth does not bring about excellence, but excellence makes wealth and everything else good."',
+            source: 'Plato, Apology 30a–b',
+          },
+          kirk: {
+            answer: 'C',
+            why:
+              '"Get married. Have children. Build a legacy. Pass down your values. Pursue the eternal," Kirk posted. He told young people again and again that family was the path to real joy, and that more people "should get married young and have more kids than they can afford."',
+            source: 'Posts on X (2024 and July 2025)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 32: the friendliest atheist in philosophy against the two great Christian writers of paradox.
+    panel: [
+      { id: 'kierkegaard', seat: 'left' },
+      { id: 'oppy', seat: 'back' },
+      { id: 'chesterton', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Big Debate',
+        prompt:
+          'You\'re invited to debate "Does God exist?" in a sold-out arena of 10,000 people, streamed live around the world. Do you go, and what will you try to do?',
+        options: [
+          { k: 'A', text: 'Go, but don\'t expect to win. No argument either way should persuade every reasonable person' },
+          { k: 'B', text: 'Decline. Trying to prove that God exists is a kind of folly: faith is a leap, not a conclusion' },
+          { k: 'C', text: 'Go and enjoy it. Show the crowd that a skeptic can lose everything except his reason' },
+        ],
+        rulings: {
+          kierkegaard: {
+            answer: 'B',
+            why:
+              '"If God does not exist it would of course be impossible to prove it," Kierkegaard wrote, "and if he does exist it would be folly to attempt it." Faith isn\'t the end of a proof but a passionate, risky leap made by a single person.',
+            source: 'Philosophical Fragments, chapter 3 (1844)',
+          },
+          oppy: {
+            answer: 'A',
+            why:
+              'Oppy\'s major book examines every famous argument for and against God and concludes that none is strong enough to change the mind of a reasonable person on the other side. Debates are still worth having, he thinks, to understand each other better, but nobody should expect a knockout.',
+            source: 'Arguing about Gods (2006)',
+          },
+          chesterton: {
+            answer: 'C',
+            why:
+              'Chesterton loved public debate with skeptics, and his most famous line turned their weapon around: "The madman is not the man who has lost his reason. The madman is the man who has lost everything except his reason." Pure logic, cut off from common sense, can argue itself into anything.',
+            source: 'Orthodoxy, chapter 2 (1908)',
+          },
+        },
+      },
+      {
+        title: 'The Miracle',
+        prompt:
+          'A video goes viral: at a small mountain shrine, a woman who has used a wheelchair for 20 years stands up and walks. Doctors confirm her records. Millions are asking what you think.',
+        options: [
+          { k: 'A', text: 'Take the witnesses seriously. Rejecting a miracle because of a theory, not the evidence, is dogma' },
+          { k: 'B', text: 'Weigh it like any other claim. A natural explanation fits better with everything else we know' },
+          { k: 'C', text: 'It doesn\'t matter either way. No amount of evidence could ever produce faith' },
+        ],
+        rulings: {
+          kierkegaard: {
+            answer: 'C',
+            why:
+              'Kierkegaard insisted that historical evidence can only ever give "an approximation," while faith is an infinite, personal passion. Even the people who saw Jesus with their own eyes, he argued, had no advantage: faith had to be chosen, not proven.',
+            source: 'Philosophical Fragments (1844) and Concluding Unscientific Postscript (1846)',
+          },
+          oppy: {
+            answer: 'B',
+            why:
+              'Oppy compares worldviews the way scientists compare theories: which explains the evidence with the fewest extra assumptions? He argues that naturalism, the view that nature is all there is, does at least as well as theism with less, so it should be preferred.',
+            source: 'The Best Argument against God (2013)',
+          },
+          chesterton: {
+            answer: 'A',
+            why:
+              '"The believers in miracles accept them (rightly or wrongly) because they have evidence for them," Chesterton wrote. "The disbelievers in miracles deny them (rightly or wrongly) because they have a doctrine against them." The open-minded one, he argued, is the believer.',
+            source: 'Orthodoxy, chapter 9 (1908)',
+          },
+        },
+      },
+      {
+        title: 'The Conversion',
+        prompt:
+          'Your best friend, an atheist all his life, calls you at midnight. He has just decided to become a Christian, and wants to know what you think.',
+        options: [
+          { k: 'A', text: 'Warn him: becoming a real Christian is the hardest thing there is. Joining a church is the easy part' },
+          { k: 'B', text: 'Welcome him home. Once you stop pulling against the Church, you feel it pulling you in' },
+          { k: 'C', text: 'Respect it. Thoughtful people disagree about God, and neither of you has to be irrational' },
+        ],
+        rulings: {
+          kierkegaard: {
+            answer: 'A',
+            why:
+              'In his final years Kierkegaard attacked the Danish church for making faith too comfortable: in "Christendom," everyone was a Christian by birth, so almost no one really was. To become a Christian meant imitating Christ, at great cost, as a single individual.',
+            source: 'The Point of View for My Work as an Author (written 1848) and his attack on Christendom (1854–55)',
+          },
+          oppy: {
+            answer: 'C',
+            why:
+              'Oppy argues that the evidence about God is such that reasonable, well-informed people can end up on either side. Disagreeing with your friend doesn\'t mean thinking him a fool; it means you weigh the same world differently.',
+            source: 'Arguing about Gods (2006)',
+          },
+          chesterton: {
+            answer: 'B',
+            why:
+              'Chesterton described his own conversion at 48 as a kind of homecoming: "It is impossible to be just to the Catholic Church. The moment men cease to pull against it they feel a tug towards it."',
+            source: 'The Catholic Church and Conversion (1926)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 33: the manosphere meets the first great feminist and the philosopher of the quiet garden.
+    panel: [
+      { id: 'wollstonecraft', seat: 'left' },
+      { id: 'gaines', seat: 'back' },
+      { id: 'epicurus', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Glow-Up',
+        prompt:
+          'A shy 19-year-old says he\'s tired of being ignored. He wants a total transformation in one year. What should he work on?',
+        options: [
+          { k: 'A', text: 'Money, muscles and status. Become a high-value man, and everything else follows' },
+          { k: 'B', text: 'Strength of body and mind together, so that he can stand on his own and needs no one\'s approval' },
+          { k: 'C', text: 'Wanting less. To make a man rich, don\'t add to his money; take away from his desires' },
+        ],
+        rulings: {
+          wollstonecraft: {
+            answer: 'B',
+            why:
+              '"The most perfect education," Wollstonecraft wrote, "is such an exercise of the understanding as is best calculated to strengthen the body and form the heart," so that a person forms habits of virtue that "render it independent." She thought both sexes were ruined by living for others\' admiration.',
+            source: 'A Vindication of the Rights of Woman, chapter 2 (1792)',
+          },
+          gaines: {
+            answer: 'A',
+            why:
+              'Fresh & Fit built its audience by telling young men to make themselves "high-value": earn money, build muscle, dress well and raise their status, because, the hosts argue, that is what women and the world respond to.',
+            source: 'Fresh & Fit (podcast)',
+          },
+          epicurus: {
+            answer: 'C',
+            why:
+              '"If you wish to make Pythocles rich," Epicurus advised, "do not add to his money, but subtract from his desires." He lived on bread, water and a little cheese, and taught that a calm mind and good friends matter more than any status.',
+            source: 'Fragment preserved by Stobaeus, and Letter to Menoeceus',
+          },
+        },
+      },
+      {
+        title: 'The Second Wife',
+        prompt:
+          'A rich friend tells you he has decided to take several wives. His girlfriend, he says, will just have to accept it. He wants your blessing.',
+        options: [
+          { k: 'A', text: 'Talk him out of the whole chase. More romance only means more turmoil for a peaceful mind' },
+          { k: 'B', text: 'Give it. If he can provide for them, a man should be free to build the family he wants' },
+          { k: 'C', text: 'Refuse. A marriage should be a friendship between equals, not a man collecting women' },
+        ],
+        rulings: {
+          wollstonecraft: {
+            answer: 'C',
+            why:
+              'Wollstonecraft wanted marriage built on friendship, which she called "the most sublime of all affections, because it is founded on principle, and cemented by time." Of women she wrote: "I do not wish them to have power over men; but over themselves."',
+            source: 'A Vindication of the Rights of Woman (1792)',
+          },
+          gaines: {
+            answer: 'B',
+            why:
+              'In Louis Theroux\'s documentary, Gaines described his relationship as "one-way monogamy," in which he may see other women but his girlfriend may not, and said he planned to take multiple wives in the future.',
+            source: 'Louis Theroux: Inside the Manosphere (Netflix, 2026)',
+          },
+          epicurus: {
+            answer: 'A',
+            why:
+              'Epicurus warned that passionate love brings far more pain than pleasure: "Sexual intercourse has never done a man good, and he is lucky if it has not harmed him." The wise man, his followers reported, would rarely marry at all, and would put friendship above romance.',
+            source: 'Vatican Sayings 51, and Diogenes Laertius, Lives X.118–119',
+          },
+        },
+      },
+      {
+        title: 'The Academy',
+        prompt:
+          'You are opening a school of philosophy in a beautiful old house with a garden. Your first decision: who gets to study there?',
+        options: [
+          { k: 'A', text: 'Everyone, educated side by side on exactly the same terms. Reason has no sex' },
+          { k: 'B', text: 'Anyone who wants to live wisely: women, servants, anyone. Friendship is for all' },
+          { k: 'C', text: 'Men. Men and women aren\'t equal, and pretending they are only hurts men' },
+        ],
+        rulings: {
+          wollstonecraft: {
+            answer: 'A',
+            why:
+              'Wollstonecraft proposed free national day schools where "boys and girls, the rich and poor, should meet together" and be taught the same subjects. Women only seemed less rational, she argued, because they had been denied the same education.',
+            source: 'A Vindication of the Rights of Woman, chapter 12 (1792)',
+          },
+          gaines: {
+            answer: 'C',
+            why:
+              'In his book and the campus talks named after it, Gaines argued that women already benefit unfairly at men\'s expense, and that men and women are not equal.',
+            source: 'Why Women Deserve Less (2023) and his campus tour, as reported by the SPLC',
+          },
+          epicurus: {
+            answer: 'B',
+            why:
+              'Unlike almost every school in ancient Athens, Epicurus\'s Garden welcomed women, including the philosophers Leontion and Themista, and even enslaved people such as his student Mys. What mattered was the shared pursuit of a calm and happy life among friends.',
+            source: 'Diogenes Laertius, Lives of the Eminent Philosophers, book X',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 34: the pope who named himself after the robots, with the two economists the robots would have fascinated.
+    panel: [
+      { id: 'smith', seat: 'left' },
+      { id: 'leo', seat: 'back' },
+      { id: 'marx', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Robot Factory',
+        prompt:
+          'The biggest factory in your city announces it will replace 10,000 workers with AI-driven robots. Production will double. The workers gather outside the gates. What should happen?',
+        options: [
+          { k: 'A', text: 'The workers must own the machines. Otherwise every new machine will be used against them' },
+          { k: 'B', text: 'Let the factory change, but have the government educate the workers whom the new jobs would dull' },
+          { k: 'C', text: 'Put human dignity first. Work is not just a cost to be cut, and people are not replaceable parts' },
+        ],
+        rulings: {
+          smith: {
+            answer: 'B',
+            why:
+              'Smith celebrated the productivity of new methods, but warned that a man who spends his life on a few simple tasks "generally becomes as stupid and ignorant as it is possible for a human creature to become." So the public should pay for schools for working people.',
+            source: 'The Wealth of Nations, book V, chapter 1 (1776)',
+          },
+          leo: {
+            answer: 'C',
+            why:
+              'Leo XIV explained that he chose his name because Leo XIII defended workers during the first Industrial Revolution, and today the church faces "another industrial revolution" in artificial intelligence, which "poses new challenges for the defence of human dignity, justice and labour."',
+            source: 'Address to the College of Cardinals, May 10, 2025',
+          },
+          marx: {
+            answer: 'A',
+            why:
+              '"The instrument of labour, when it takes the form of a machine, immediately becomes a competitor of the workman himself," Marx wrote. Under capitalism machines throw workers out of jobs and drive down wages; only when workers own the means of production will machines lighten their lives.',
+            source: 'Capital, volume 1, chapter 15 (1867)',
+          },
+        },
+      },
+      {
+        title: 'The Billionaire\'s Will',
+        prompt:
+          'The richest man in the country is dying and asks you to help write his will. His fortune is bigger than some nations\' budgets. Where should it go?',
+        options: [
+          { k: 'A', text: 'Give a great part of it to the poor. Love for the poor sits at the very heart of the Gospel' },
+          { k: 'B', text: 'Nowhere private. Inheritance itself should be abolished' },
+          { k: 'C', text: 'Let him leave it as he likes, but never tie it up so future generations can\'t sell or spend it' },
+        ],
+        rulings: {
+          smith: {
+            answer: 'C',
+            why:
+              'Smith attacked laws that tied great estates to one family forever. They rested, he wrote, on "the most absurd of all suppositions," that each generation does not have "an equal right to the earth," but must obey "the fancy of those who died perhaps five hundred years ago."',
+            source: 'The Wealth of Nations, book III, chapter 2 (1776)',
+          },
+          leo: {
+            answer: 'A',
+            why:
+              'In Dilexi te ("I have loved you"), the first major document of his papacy, Leo XIV wrote that love for the poor is at the heart of the Christian faith, and called Jesus the "poor Messiah" who has a special love for those the world rejects.',
+            source: 'Dilexi te (2025)',
+          },
+          marx: {
+            answer: 'B',
+            why:
+              'Among the first measures of a workers\' government, Marx and Engels listed "abolition of all rights of inheritance." Great fortunes passed down through families, they argued, keep wealth and power with one class forever.',
+            source: 'The Communist Manifesto (1848)',
+          },
+        },
+      },
+      {
+        title: 'The Call to Arms',
+        prompt:
+          'Your country is drifting toward war with a powerful rival. Arms makers are hiring, recruiters are in every high school, and the president wants a huge new military budget. What do you say?',
+        options: [
+          { k: 'A', text: 'Pay for it. Defending the country is the very first duty of any government' },
+          { k: 'B', text: 'Seek a peace that is unarmed and disarming, humble and persevering' },
+          { k: 'C', text: 'Refuse. Working people have no country, and should not die in their bosses\' war' },
+        ],
+        rulings: {
+          smith: {
+            answer: 'A',
+            why:
+              '"The first duty of the sovereign," Smith wrote, is "that of protecting the society from the violence and invasion of other independent societies," and in a modern commercial nation that requires a well-funded, professional army.',
+            source: 'The Wealth of Nations, book V, chapter 1 (1776)',
+          },
+          leo: {
+            answer: 'B',
+            why:
+              'In his very first words from the balcony of St. Peter\'s, Leo XIV offered the world "a peace that is unarmed and disarming, humble and persevering," and he has returned to the phrase again and again in his calls for an end to war.',
+            source: 'First blessing as pope, May 8, 2025',
+          },
+          marx: {
+            answer: 'C',
+            why:
+              '"The working men have no country," declared the Communist Manifesto, which ended: "Workers of the world, unite!" Marx saw national wars as rulers\' quarrels fought with workers\' lives.',
+            source: 'The Communist Manifesto (1848)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 35: two Paris rivals who fell out over freedom, and the emperor who wrote to himself about duty.
+    panel: [
+      { id: 'marcus', seat: 'left' },
+      { id: 'camus', seat: 'back' },
+      { id: 'sartre', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Boulder',
+        prompt:
+          'You have a job that is the same every single day: the same desk, the same tasks, forever. One morning you can\'t face getting out of bed. What do you tell yourself?',
+        options: [
+          { k: 'A', text: 'Get up. You were made to do the work of a human being, not to lie under the blankets' },
+          { k: 'B', text: 'Stop pretending you\'re trapped. You are always free to choose a different life' },
+          { k: 'C', text: 'Push the rock again, and find your joy in the pushing itself' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'A',
+            why:
+              '"At dawn, when you have trouble getting out of bed, tell yourself: \'I have to go to work, as a human being,\'" Marcus Aurelius wrote in his private notebook. "Or is this what I was created for? To huddle under the blankets and stay warm?"',
+            source: 'Meditations, book 5.1 (c. AD 170–180)',
+          },
+          camus: {
+            answer: 'C',
+            why:
+              'The gods condemned Sisyphus to roll a boulder up a hill forever. Camus saw him as the hero of the absurd: knowing it\'s pointless and pushing anyway. "The struggle itself toward the heights is enough to fill a man\'s heart. One must imagine Sisyphus happy."',
+            source: 'The Myth of Sisyphus (1942)',
+          },
+          sartre: {
+            answer: 'B',
+            why:
+              'For Sartre we are "condemned to be free." Telling yourself you have no choice, like a waiter who plays the role of waiter so completely he forgets he\'s a person, is "bad faith," a lie we tell ourselves to escape the weight of freedom.',
+            source: 'Being and Nothingness (1943) and Existentialism Is a Humanism (1946)',
+          },
+        },
+      },
+      {
+        title: 'The Student',
+        prompt:
+          'War has come. A young man\'s brother has been killed by the invaders, and he wants to join the resistance. But his mother is alone, and he is all she has left to live for. What should he do?',
+        options: [
+          { k: 'A', text: 'Stay with his mother. If that is what justice demands, he should choose his mother' },
+          { k: 'B', text: 'Join the fight. What is not good for the hive is not good for the bee' },
+          { k: 'C', text: 'No rule can decide it. He is free, so he must choose, and in choosing, invent himself' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'B',
+            why:
+              '"What is not good for the hive is not good for the bee," wrote Marcus Aurelius, who spent most of his reign on the frontier fighting invaders. We are made for one another, like hands and feet, and our duty is to serve the common good.',
+            source: 'Meditations, books 2.1 and 6.54',
+          },
+          camus: {
+            answer: 'A',
+            why:
+              'During the Algerian war, a student in Stockholm challenged Camus about violence there. He answered: "People are now planting bombs in the tramways of Algiers. My mother might be on one of those tramways. If that is justice, then I prefer my mother."',
+            source: 'Remarks to students in Stockholm, December 1957',
+          },
+          sartre: {
+            answer: 'C',
+            why:
+              'This was Sartre\'s own example: a student who came to him with exactly this choice. Sartre\'s advice: "You are free, therefore choose, that is to say, invent." No moral rule, Christian or Kantian, could tell him which duty was greater.',
+            source: 'Existentialism Is a Humanism (1946)',
+          },
+        },
+      },
+      {
+        title: 'The Prize',
+        prompt:
+          'You\'ve just been told you\'ll receive the world\'s most famous prize. Cameras are waiting outside your door. What do you do?',
+        options: [
+          { k: 'A', text: 'Refuse it. A writer must not let himself be turned into an institution' },
+          { k: 'B', text: 'Accept it humbly, and dedicate it to those who suffer history rather than make it' },
+          { k: 'C', text: 'Shrug. Soon you will have forgotten everything, and everyone will have forgotten you' },
+        ],
+        rulings: {
+          marcus: {
+            answer: 'C',
+            why:
+              'The most powerful man in the world wrote reminders to himself that fame is nothing: "Soon you\'ll have forgotten everything. Soon everyone will have forgotten you." Those who praise you will soon be dead too, and so will those who remember them.',
+            source: 'Meditations, books 4.19 and 7.21',
+          },
+          camus: {
+            answer: 'B',
+            why:
+              'Camus accepted the Nobel in 1957, embarrassed and unsure he deserved it. In his speech he said the writer "cannot put himself today in the service of those who make history; he is at the service of those who suffer it."',
+            source: 'Nobel Banquet Speech, December 10, 1957',
+          },
+          sartre: {
+            answer: 'A',
+            why:
+              'In 1964 Sartre turned down the Nobel Prize in Literature, the first person ever to do so voluntarily. "A writer should not allow himself to be turned into an institution," he explained, even in the most honorable form.',
+            source: 'Statement on declining the Nobel Prize, October 1964',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 36: three giants of modern philosophy, each of whom hid a dangerous book.
+    panel: [
+      { id: 'descartes', seat: 'left' },
+      { id: 'spinoza', seat: 'back' },
+      { id: 'hume', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Simulation',
+        prompt:
+          'A famous tech billionaire announces there\'s a 99% chance we\'re all living in a computer simulation. Your students are panicking. What do you tell them?',
+        options: [
+          { k: 'A', text: 'Doubt everything you can, until you reach the one thing no simulation could fake: that you are thinking' },
+          { k: 'B', text: 'Go and play backgammon with your friends. In an hour, the worry will seem cold and ridiculous' },
+          { k: 'C', text: 'Simulated or not, all of it is one Nature. Set out to understand it, and that understanding is joy' },
+        ],
+        rulings: {
+          descartes: {
+            answer: 'A',
+            why:
+              'Descartes imagined that an all-powerful evil demon might be deceiving him about everything. Even so, he realized, the demon could never make him doubt that he was doubting: "I think, therefore I am." From that one certainty he set out to rebuild all knowledge.',
+            source: 'Discourse on the Method, part 4 (1637), and Meditations, 1 and 2 (1641)',
+          },
+          spinoza: {
+            answer: 'C',
+            why:
+              'For Spinoza there is only one thing that exists, "God or Nature," and everything is part of it. "The more we understand particular things, the more we understand God," and that understanding brings the greatest joy and peace of mind a person can have.',
+            source: 'Ethics, part 5, propositions 24–27 (1677)',
+          },
+          hume: {
+            answer: 'B',
+            why:
+              'After his skeptical arguments left him in "philosophical melancholy," Hume found that nature cured him: "I dine, I play a game of backgammon, I converse, and am merry with my friends; and when after three or four hours\' amusement, I would return to these speculations, they appear so cold, and strained, and ridiculous."',
+            source: 'A Treatise of Human Nature, book 1, part 4, section 7 (1739)',
+          },
+        },
+      },
+      {
+        title: 'The Dangerous Book',
+        prompt:
+          'You\'ve finished the most important book you\'ll ever write. But the authorities have just condemned a famous thinker for saying something similar, and your book could get you banished or worse.',
+        options: [
+          { k: 'A', text: 'Publish it without your name, under a fake publisher\'s address' },
+          { k: 'B', text: 'Put it in a drawer. Your peace and safety matter more than this one book' },
+          { k: 'C', text: 'Keep revising it for years, and arrange for it to be published after you die' },
+        ],
+        rulings: {
+          descartes: {
+            answer: 'B',
+            why:
+              'In 1633 Descartes was about to publish The World, which said the Earth moves, when he heard that Galileo had been condemned for the same idea. He wrote that he had "almost decided to burn all my papers" and shelved the book. It came out only after his death.',
+            source: 'Letter to Mersenne, November 1633',
+          },
+          spinoza: {
+            answer: 'A',
+            why:
+              'Spinoza published his Theological-Political Treatise anonymously in 1670, with a fake publisher\'s name and a false city, Hamburg, on the title page. His signet ring bore one word: "Caute," be careful. His Ethics appeared only after his death.',
+            source: 'Theological-Political Treatise (1670)',
+          },
+          hume: {
+            answer: 'C',
+            why:
+              'Hume worked on his Dialogues Concerning Natural Religion, which demolished the argument that the world\'s design proves God, for more than 25 years. Friends begged him not to publish. On his deathbed he arranged for it to appear after he died, and it came out in 1779.',
+            source: 'Dialogues Concerning Natural Religion (1779) and his will',
+          },
+        },
+      },
+      {
+        title: 'The Furious Message',
+        prompt:
+          'Your best friend has betrayed a secret of yours to the whole school. You\'ve just written a long, furious message to send to everyone. Your thumb is over the button.',
+        options: [
+          { k: 'A', text: 'Don\'t pretend reason can overrule the feeling. Only a different feeling, like sympathy, can calm it' },
+          { k: 'B', text: 'Understand exactly where the anger comes from, and it will lose its grip on you' },
+          { k: 'C', text: 'Don\'t decide anything until the agitation in your blood has settled' },
+        ],
+        rulings: {
+          descartes: {
+            answer: 'C',
+            why:
+              'Descartes\'s remedy for violent passions: when you feel your blood agitated, remember that the passion makes its reasons seem stronger than they are, and "suspend judgment" until the agitation has passed, turning your mind to other things.',
+            source: 'The Passions of the Soul, article 211 (1649)',
+          },
+          spinoza: {
+            answer: 'B',
+            why:
+              '"An emotion which is a passion ceases to be a passion as soon as we form a clear and distinct idea of it," wrote Spinoza. Once you understand the causes of your anger, you are no longer its slave.',
+            source: 'Ethics, part 5, proposition 3 (1677)',
+          },
+          hume: {
+            answer: 'A',
+            why:
+              '"Reason is, and ought only to be the slave of the passions," Hume wrote. Reason can\'t fight a feeling; "nothing can oppose or retard the impulse of passion, but a contrary impulse." Good conduct comes from calm, sympathetic feelings, not cold logic.',
+            source: 'A Treatise of Human Nature, book 2, part 3, section 3 (1739)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 37: three philosophers who tried to teach the powerful, with very different results.
+    panel: [
+      { id: 'aristotle', seat: 'left' },
+      { id: 'confucius', seat: 'back' },
+      { id: 'seneca', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Cruel Prince',
+        prompt:
+          'You\'ve been hired to tutor the teenage heir to the throne. One day you catch him tormenting a servant for fun. In a few years he\'ll rule an empire.',
+        options: [
+          { k: 'A', text: 'Write him a book about mercy, so he\'ll want to live up to the ruler it describes' },
+          { k: 'B', text: 'Drill good habits into him now. We become just by doing just acts, over and over' },
+          { k: 'C', text: 'Serve him according to the Way. If he refuses to follow it, resign' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'B',
+            why:
+              '"We become just by doing just acts, temperate by doing temperate acts," Aristotle taught, which is why "it makes no small difference whether we form habits of one kind or another from our very youth; it makes a very great difference, or rather all the difference." He tutored the young Alexander the Great.',
+            source: 'Nicomachean Ethics, book II, chapter 1',
+          },
+          confucius: {
+            answer: 'C',
+            why:
+              '"A great minister serves his lord according to the Way," said Confucius, "and when this is no longer possible, he resigns." Confucius himself left office in his home state of Lu when its ruler gave himself over to pleasure, and spent years wandering in search of a better ruler.',
+            source: 'Analects 11.24',
+          },
+          seneca: {
+            answer: 'A',
+            why:
+              'When his former pupil Nero became emperor, Seneca wrote him On Mercy, a portrait of the perfect ruler, as a mirror for the young man to see himself in: "Mercy becomes no one more than a king." Nero later had his own mother murdered.',
+            source: 'On Mercy (c. AD 55–56)',
+          },
+        },
+      },
+      {
+        title: 'The Golden Gift',
+        prompt:
+          'Your pupil, now emperor, offers you a palace, gardens and more gold than you could spend in ten lifetimes. It came from the estates of men he had executed.',
+        options: [
+          { k: 'A', text: 'Refuse. Wealth gained without right is no more to you than a floating cloud' },
+          { k: 'B', text: 'Accept it, but hold it lightly. A wise man may own riches, as long as they don\'t own him' },
+          { k: 'C', text: 'Accept it, and spend it splendidly and generously on things that serve the whole city' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'C',
+            why:
+              'Aristotle praised "magnificence," the virtue of spending great wealth fittingly and generously on great public things like temples, festivals and warships. The magnificent man spends "for the sake of the noble," not for show.',
+            source: 'Nicomachean Ethics, book IV, chapter 2',
+          },
+          confucius: {
+            answer: 'A',
+            why:
+              '"With coarse rice to eat, water to drink and my bent arm for a pillow, there is still joy," said Confucius. "Wealth and rank gained unrighteously are to me as a floating cloud."',
+            source: 'Analects 7.16',
+          },
+          seneca: {
+            answer: 'B',
+            why:
+              'Seneca became enormously rich under Nero. Accused of hypocrisy, he answered that the wise man "does not love riches, but he would rather have them": he keeps them in his house, not in his heart. Years later he tried to hand his fortune back.',
+            source: 'On the Happy Life, chapters 21–22 (c. AD 58), and Tacitus, Annals 14.53–56',
+          },
+        },
+      },
+      {
+        title: 'The Conquest',
+        prompt:
+          'Your former pupil has become the most powerful ruler on Earth. Now he wants to conquer the rest of the known world, and asks for your blessing.',
+        options: [
+          { k: 'A', text: 'Only fight if it leads to peace. War is for the sake of peace, as work is for the sake of rest' },
+          { k: 'B', text: 'Don\'t march. Make your own land so well governed that distant peoples come of their own accord' },
+          { k: 'C', text: 'Call it what it is. We punish a single murder, but praise the slaughter of whole nations as glory' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'A',
+            why:
+              'Aristotle criticized states that are organized for conquest: "war must be for the sake of peace, business for the sake of leisure." A city that is good only at war, like Sparta, falls apart when the fighting stops. His most famous pupil, Alexander, conquered all the way to India.',
+            source: 'Politics, book VII, chapter 14',
+          },
+          confucius: {
+            answer: 'B',
+            why:
+              'When a minister planned an attack on a small neighboring territory, Confucius objected: "If people from far away are not submissive, cultivate virtue to attract them, and once they have come, give them peace."',
+            source: 'Analects 16.1',
+          },
+          seneca: {
+            answer: 'C',
+            why:
+              '"We check manslaughter and isolated murders," Seneca wrote, "but what of war and the much-vaunted crime of slaughtering whole peoples?" Acts that would be punished by death in a private man are praised when done by generals in uniform.',
+            source: 'Letters to Lucilius, letter 95 (c. AD 64)',
           },
         },
       },
