@@ -1115,7 +1115,7 @@ const THINKERS = {
     asks: 'Does this put America first?',
     work: 'His votes, bills and posts (2025– )',
     tags: ['America First', 'Secure border', 'Loyalty'],
-    sprite: { dress: 'coat', coat: '#24304e', hair: '#3a2a22', beard: false },
+    sprite: { dress: 'coat', coat: '#1c2132', hair: '#1e1818', beard: false },
   },
   massie: {
     name: 'Thomas Massie',
@@ -1195,7 +1195,7 @@ const THINKERS = {
     asks: 'Can you prove me wrong?',
     work: 'His campus debates, books and The Charlie Kirk Show (2012–2025)',
     tags: ['Conservatism', 'Campus debate', 'Faith and family'],
-    sprite: { dress: 'coat', coat: '#2a3048', hair: '#4a3428', beard: false },
+    sprite: { dress: 'coat', coat: '#26304e', hair: '#5a3c2a', beard: false },
   },
   oppy: {
     name: 'Graham Oppy',
@@ -1211,7 +1211,7 @@ const THINKERS = {
     asks: 'Which view of the world fits the evidence best?',
     work: 'Arguing about Gods (2006) and The Best Argument against God (2013)',
     tags: ['Naturalism', 'Fair debate', 'Atheism'],
-    sprite: { dress: 'coat', coat: '#5a5a52', hair: '#c8c4bc', beard: true },
+    sprite: { dress: 'coat', coat: '#86a8cc', hair: '#8a7c6e', beard: false },
   },
   chesterton: {
     name: 'G. K. Chesterton',
