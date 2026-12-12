@@ -414,8 +414,24 @@ body.stack .pc-fold { margin: 0 -6px 6px; height: 5px; }
 body.stack .pc-title { display: none; }
 body.stack .home-foot { bottom: auto; flex-direction: column; align-items: center; padding: 0 16px 24px; gap: 18px; }
 body.stack .home-stats { justify-content: center; gap: 12px; }
-body.stack .dialog { width: calc(100% - 20px); bottom: 12px; max-height: 58%; }
+/* On phones the dialog may grow up over the table (the thinkers' heads and name tags stay visible),
+   and its button row sticks to the bottom so "Lock it in", "Reveal" and "Next" never scroll out of sight. */
+body.stack .dialog { width: calc(100% - 20px); bottom: 12px; max-height: max(58%, calc(100% - 50vw - 12px)); padding-bottom: 0; }
+body.stack .dialog .d-foot {
+  position: sticky; bottom: 0; z-index: 1;
+  margin: calc(var(--u) * 2) calc(var(--u) * -5) 0; padding: 10px calc(var(--u) * 5) 12px;
+  background: rgb(29, 24, 40);
+}
 body.stack .opts, body.stack .predict { grid-template-columns: 1fr; }
+/* Predictions: one row per thinker, with thumb-sized A/B/C buttons. */
+body.stack .predict { gap: 14px; }
+body.stack .preds { grid-template-columns: 1fr; gap: 12px; }
+body.stack .pred { flex-direction: row; justify-content: space-between; }
+body.stack .pred-who { flex-direction: row; gap: 10px; }
+body.stack .pred-who .portrait { width: 34px; height: 34px; }
+body.stack .pred-who i { top: -8px; right: auto; left: 22px; }
+body.stack .pred-btns { gap: 10px; }
+body.stack .chip { width: 44px; height: 44px; font-size: 13px; }
 body.stack .modal-card { width: 94%; }
 
 /* pixel arrow inside buttons */

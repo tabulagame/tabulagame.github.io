@@ -112,6 +112,11 @@ const homeEl = $('#home');
 const skipHint = $('#skip-hint');
 const canvas = $('#scene');
 
+// Phones and tablets say "Tap" instead of "Click", and share through the phone's own share sheet.
+const TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+const CLICK = TOUCH ? 'Tap' : 'Click';
+skipHint.textContent = `${CLICK} to skip`;
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const T = (id) => THINKERS[id];
 const portrait = (id, cls = '') => `<img class="pix portrait ${cls}" src="${portraitURL(id, T(id).color)}" alt="${esc(T(id).name)}">`;
@@ -146,7 +151,7 @@ window.addEventListener('resize', layout);
 */
 let typing = null;
 function stopTyping() { if (typing && !typing.done) { typing.done = true; cancelAnimationFrame(typing.raf); } typing = null; }
-function typeIn(root, { voice = 'narrator', speaker = null, cps = 52 } = {}) {
+function typeIn(root, { voice = 'narrator', speaker = null, cps = 70 } = {}) {
   stopTyping();
   const jobs = [];
   root.querySelectorAll('[data-type]').forEach((el) => {
@@ -380,9 +385,9 @@ function renderDialog() {
     html = `
       ${kicker('The table is set')}
       <p class="d-lead" data-type>Tonight ${names[0]}, ${names[1]} and ${names[2]} sit with you.</p>
-      <p data-type>Each of them sees the world differently. <b>Click anyone at the table</b> to read how they think.</p>
+      <p data-type>Each of them sees the world differently. <b>${CLICK} anyone at the table</b> to read how they think.</p>
       <p data-type>For each dilemma, you answer first. Then predict how each thinker would rule.</p>
-      <div class="d-foot pre"><span></span><button class="btn" data-act="start">Take your seat ${arrow}</button></div>`;
+      <div class="d-foot pre"><span></span><button class="btn" data-act="start">Begin ${arrow}</button></div>`;
   }
 
   if (S.phase === 'answer') {
@@ -408,7 +413,7 @@ function renderDialog() {
             <div class="pred-btns">${dil.options.map((o) => `<button class="chip" data-act="pred" data-id="${p.id}" data-k="${o.k}">${o.k}</button>`).join('')}</div>
           </div>`).join('')}</div>
       </div>
-      <div class="d-foot"><span class="hint">Not sure? Click a thinker to read about them.</span>
+      <div class="d-foot"><span class="hint">Not sure? ${CLICK} a thinker to read about them.</span>
         <button class="btn" data-act="reveal" disabled>Reveal ${arrow}</button></div>`;
   }
 
@@ -725,7 +730,7 @@ function openHowTo() {
     <button class="x" data-act="close" aria-label="Close">✕</button>
     <h2 class="howto-h">How to play</h2>
     <ol class="howto">
-      <li class="pre"><b>Every day, three thinkers take their seats.</b> Click any of them to read how they see the world.</li>
+      <li class="pre"><b>Every day, three thinkers take their seats.</b> ${CLICK} any of them to read how they see the world.</li>
       <li class="pre"><b>Answer the dilemma yourself.</b> These are real problems leaders face today. There's no wrong answer for you.</li>
       <li class="pre"><b>Predict each thinker.</b> How would Hobbes rule? What about Confucius?</li>
       <li class="pre"><b>Hear the table.</b> Each thinker explains their ruling, with the source it comes from.</li>
@@ -753,6 +758,11 @@ function share(btn) {
   const text = shareText();
   Sound.play('confirm');
   const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Share'; }, 1600); };
+  // On phones, open the share sheet (Messages, Reddit, etc.). Closing it without sharing is fine.
+  if (TOUCH && navigator.share) {
+    navigator.share({ text }).catch((e) => { if (e && e.name !== 'AbortError') fallbackCopy(text, done); });
+    return;
+  }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
   else fallbackCopy(text, done);
 }
