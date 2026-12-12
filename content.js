@@ -1405,6 +1405,102 @@ const THINKERS = {
     tags: ['Utilitarianism', 'Animal rights', 'Effective giving'],
     sprite: { dress: 'coat', coat: '#7a3a5a', hair: '#e8e4dc', beard: false },
   },
+  vance: {
+    name: 'JD Vance',
+    short: 'Vance',
+    years: 'born 1984',
+    place: 'Ohio, United States',
+    title: 'The Voice of the Rust Belt',
+    color: '#d0705a',
+    idea:
+      'Vance grew up poor in Middletown, Ohio, raised largely by his grandparents while his mother struggled with addiction. After serving as a Marine in Iraq and graduating from Yale Law School, he wrote Hillbilly Elegy (2016), a bestselling memoir about the decline of the white working class, then became a senator and, in 2025, Vice President of the United States. ' +
+      'A Catholic convert who often cites Saint Augustine, he argues that love has a natural order (family first, then neighbors, then fellow citizens, then the rest of the world) and that America should put its own workers, families and borders ahead of global markets. ' +
+      'In a private message in 2016 he called Donald Trump possibly "America\'s Hitler" before becoming his running mate. In 2024 he spread a false rumor that Haitian immigrants in Springfield, Ohio, were eating pets, and said he was willing to "create stories" to get the media\'s attention.',
+    asks: 'Who do you owe first?',
+    work: 'Hillbilly Elegy (2016)',
+    tags: ['Populism', 'Family first', 'The working class'],
+    sprite: { dress: 'coat', coat: '#1e2a44', hair: '#3a2a20', beard: true },
+  },
+  parfit: {
+    name: 'Derek Parfit',
+    short: 'Parfit',
+    years: '1942–2017',
+    place: 'England',
+    title: 'The Philosopher Without a Self',
+    color: '#9ad0e0',
+    idea:
+      'Parfit spent almost his whole career at All Souls College, Oxford, a college with no students, where he was free to think full time. He became one of the most admired moral philosophers of his age. ' +
+      'His book Reasons and Persons (1984) used thought experiments about teleporters, split brains and duplicates to argue that personal identity is not what matters. A person is a chain of connected memories, plans and character traits, he said, and once you see that, your own death matters less and other people matter more. He also asked what we owe to generations not yet born. ' +
+      'He was famously consumed by his work, wearing the same clothes and eating the same meals to save time. His second masterpiece, On What Matters, took decades and three volumes, and many critics remain unconvinced by its claim that the great moral theories are "climbing the same mountain on different sides."',
+    asks: 'Does it matter whether it is really you?',
+    work: 'Reasons and Persons (1984) and On What Matters (2011–2017)',
+    tags: ['Personal identity', 'Thought experiments', 'Future generations'],
+    sprite: { dress: 'coat', coat: '#e8e8e2', hair: '#e8e4dc', beard: false },
+  },
+  zhuangzi: {
+    name: 'Zhuangzi',
+    short: 'Zhuangzi',
+    years: 'c. 369–286 BC',
+    place: 'China',
+    title: 'The Butterfly Dreamer',
+    color: '#a0d8a0',
+    idea:
+      'Zhuangzi, or Master Zhuang, was a minor official in the state of Song who became, after Laozi, the greatest writer of Daoism. ' +
+      'His book is full of jokes, talking animals and impossible creatures. He once dreamed he was a butterfly, and woke unsure whether he was Zhuangzi who had dreamed of being a butterfly, or a butterfly dreaming of being Zhuangzi. He mocked the moralists\' rules, praised the usefulness of being useless, and taught that life and death are only changes in the endless flow of the Dao. ' +
+      'The Confucian philosopher Xunzi complained that Zhuangzi "was blinded by Heaven and did not know man." Critics say his detachment offers little help in building a just society, and scholars think only the first seven chapters of his book are his own.',
+    asks: 'Why struggle against the way things flow?',
+    work: 'The Zhuangzi (4th–3rd century BC)',
+    tags: ['Daoism', 'Spontaneity', 'Freedom from convention'],
+    sprite: { dress: 'robe', coat: '#5e6e52', hair: '#2a2420', beard: true },
+  },
+  rawls: {
+    name: 'John Rawls',
+    short: 'Rawls',
+    years: '1921–2002',
+    place: 'United States',
+    title: 'The Architect of Fairness',
+    color: '#7ab0e8',
+    idea:
+      'Rawls was a shy Harvard professor with a stammer who had fought as an infantryman in the Pacific in World War II. He became the most important political philosopher of the 20th century. ' +
+      'In A Theory of Justice (1971) he asked what rules people would choose for their society from behind a "veil of ignorance," not knowing whether they would be born rich or poor, gifted or not. His answer: equal basic liberties for everyone, fair equality of opportunity, and inequalities only when they benefit the least advantaged. ' +
+      'Critics on the right, like his colleague Robert Nozick, said his theory ignores what people have rightfully earned. Feminists such as Susan Moller Okin faulted him for barely examining injustice inside the family.',
+    asks: 'Would you choose this rule if you did not know who you would be?',
+    work: 'A Theory of Justice (1971) and Political Liberalism (1993)',
+    tags: ['Justice as fairness', 'The veil of ignorance', 'The difference principle'],
+    sprite: { dress: 'coat', coat: '#5a5a62', hair: '#9a9890', beard: false },
+  },
+  nozick: {
+    name: 'Robert Nozick',
+    short: 'Nozick',
+    years: '1938–2002',
+    place: 'United States',
+    title: 'The Libertarian Philosopher',
+    color: '#e0b060',
+    idea:
+      'Nozick, the son of a Russian-Jewish immigrant in Brooklyn, was Rawls\'s colleague at Harvard and a playful, brilliant writer who jumped from politics to knowledge to the meaning of life. ' +
+      'His Anarchy, State, and Utopia (1974) answered Rawls: justice depends on how property was acquired and traded, not on patterns of who has what, and only a minimal state that protects people from force, theft and fraud can be justified. He also invented the "experience machine," asking whether you would plug into a device that gave you any pleasant experiences you wanted for life. ' +
+      'Later he admitted that "the libertarian position I once propounded now seems to me seriously inadequate." Critics also note that almost no real property has the clean history of just acquisition his theory requires.',
+    asks: 'Did everyone involved choose this freely?',
+    work: 'Anarchy, State, and Utopia (1974) and The Examined Life (1989)',
+    tags: ['Libertarianism', 'Free exchange', 'The minimal state'],
+    sprite: { dress: 'coat', coat: '#5a4a3a', hair: '#3a2e28', beard: false },
+  },
+  wilde: {
+    name: 'Oscar Wilde',
+    short: 'Wilde',
+    years: '1854–1900',
+    place: 'Ireland and England',
+    title: 'The Apostle of Art for Art\'s Sake',
+    color: '#a8d870',
+    idea:
+      'Wilde was an Irish poet, novelist and playwright who became the most famous talker in London, known for his long hair, velvet clothes and green carnation, and for comedies like The Importance of Being Earnest. ' +
+      'As the leading voice of the Aesthetic movement, he argued that art owes nothing to morality or usefulness. "All art is quite useless," he wrote, and "Life imitates Art far more than Art imitates Life." Beauty, for Wilde, needed no other excuse. ' +
+      'He launched a reckless libel suit against the father of his lover, Lord Alfred Douglas, which exposed his private life and led to two years of hard labor for "gross indecency" under a law since abolished. His lavish spending and devotion to Douglas also left his wife and two sons in hardship.',
+    asks: 'Is it beautiful?',
+    work: 'The Picture of Dorian Gray (1891), Intentions (1891) and The Importance of Being Earnest (1895)',
+    tags: ['Aestheticism', 'Art for art\'s sake', 'Wit'],
+    sprite: { dress: 'coat', coat: '#3a2a4a', hair: '#5a3a28', beard: false },
+  },
 };
 
 const DAYS = [
@@ -5662,6 +5758,506 @@ const DAYS = [
             why:
               '"No man of ripe years and of sound mind, acting freely, and with his eyes open, ought to be hindered, with a view to his advantage, from making such bargain... as he thinks fit," Bentham argued. Adults are the best judges of their own interests.',
             source: 'Defence of Usury (1787)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 41: a Rust Belt steel town loses its mill. The vice president who grew up there, the free-market economist, and the socialist who ran for president from a prison cell.
+    panel: [
+      { id: 'hayek', seat: 'left' },
+      { id: 'vance', seat: 'back' },
+      { id: 'debs', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Mill Moves South',
+        prompt:
+          'The steel mill that built your Ohio town, open since 1900, announces it is moving to Mexico, where wages are a fraction of yours. Two thousand jobs go with it. What should the country do?',
+        options: [
+          { k: 'A', text: 'Let the workers take the mill over and run it themselves. Why should owners who never touch the tools own them?' },
+          { k: 'B', text: 'Let it go. Guaranteeing people their old jobs only makes everyone else less secure' },
+          { k: 'C', text: 'Put tariffs on foreign steel until it pays to make it here again. Cheap labor is a crutch' },
+        ],
+        rulings: {
+          hayek: {
+            answer: 'B',
+            why:
+              'Hayek warned that guaranteeing particular people their jobs and incomes backfires: "The more we try to provide full security by interfering with the market system, the greater the insecurity becomes." Shielding one group, he argued, pushes the risk onto everyone else and blinds the economy to what it should be making.',
+            source: 'The Road to Serfdom, chapter 9, "Security and Freedom" (1944)',
+          },
+          vance: {
+            answer: 'C',
+            why:
+              'Vance argues that globalization was a mistake. The theory was that rich countries would move up the value chain while poor countries made simpler things, he said, "but I think we got it wrong." Cheap labor "is fundamentally a crutch," he told tech leaders, and he has defended tariffs as the only way to rebuild American manufacturing.',
+            source: 'Speech at the American Dynamism Summit (March 2025)',
+          },
+          debs: {
+            answer: 'A',
+            why:
+              '"Why should the capitalist own the tool that he does not use?" Debs asked a crowd in Iowa. "Why should not the workers own the tool they do use?" He wanted the mills, mines and railroads owned collectively by the people who worked them.',
+            source: 'Speech at Davenport, Iowa (1906)',
+          },
+        },
+      },
+      {
+        title: 'The Disability Check',
+        prompt:
+          'Your neighbor Ray, 38, has collected disability for a bad back for six years. You often see him fixing cars for cash in his driveway. You work double shifts, and your taxes pay his check. What should change?',
+        options: [
+          { k: 'A', text: 'Stop blaming Ray. Blame a system where men who do nothing useful get rich while workers barely get by' },
+          { k: 'B', text: 'Able-bodied adults on aid should have to work, train or volunteer to keep it' },
+          { k: 'C', text: 'Replace the maze of programs with one plain minimum income that nobody falls below, under simple rules for all' },
+        ],
+        rulings: {
+          hayek: {
+            answer: 'C',
+            why:
+              'Surprisingly for a free-market champion, Hayek backed "the assurance of a certain minimum income for everyone, or a sort of floor below which nobody need fall even when he is unable to provide for himself." A uniform floor paid outside the market, he argued, need not threaten freedom. What he opposed was officials managing people\'s lives.',
+            source: 'Law, Legislation and Liberty, volume 3 (1979)',
+          },
+          vance: {
+            answer: 'B',
+            why:
+              'In Hillbilly Elegy, Vance describes a neighbor who was "a lifetime welfare recipient" yet would "blather on about the importance of industriousness" while offering to trade food stamps for cash. As vice president, he cast the tie-breaking Senate vote in July 2025 for a law adding work requirements for able-bodied adults on Medicaid.',
+            source: 'Hillbilly Elegy (2016), and the Senate vote of July 1, 2025',
+          },
+          debs: {
+            answer: 'A',
+            why:
+              '"I am opposed to a social order in which it is possible for one man who does absolutely nothing that is useful to amass a fortune of hundreds of millions of dollars," Debs told a crowd, "while millions of men and women who work all the days of their lives secure barely enough for a wretched existence."',
+            source: 'Speech at Canton, Ohio (1918)',
+          },
+        },
+      },
+      {
+        title: 'The Town Charter',
+        prompt:
+          'With the mill gone, your town is rewriting its charter to win back young families. Three proposals for how the town should vote reach the floor of a packed meeting. Which one do you back?',
+        options: [
+          { k: 'A', text: 'A town senate chosen by citizens once in their lives, at 45, from their own age group, for a single 15-year term' },
+          { k: 'B', text: 'Give every child a vote, cast by their parents until the child turns 18' },
+          { k: 'C', text: 'One person, one vote, for every man and woman, and let the people vote directly on the biggest questions' },
+        ],
+        rulings: {
+          hayek: {
+            answer: 'A',
+            why:
+              'Hayek\'s model constitution has a law-making assembly whose members are elected at 45 by people their own age, each generation voting only once, and who serve one 15-year term with no re-election. Freed from campaigning, he hoped, they would make general rules instead of buying votes with favors.',
+            source: 'Law, Legislation and Liberty, volume 3, chapter 17 (1979)',
+          },
+          vance: {
+            answer: 'B',
+            why:
+              '"Let\'s give votes to all children in this country," Vance said in 2021, "but let\'s give control over those votes to the parents of the children," so that parents would have more say than people without children. When the speech resurfaced in 2024, he called it a thought experiment, not a policy proposal.',
+            source: 'Speech to the Intercollegiate Studies Institute (2021)',
+          },
+          debs: {
+            answer: 'C',
+            why:
+              '"There was never a time in my life when I was opposed to the equal suffrage of the sexes," Debs wrote. In 1912 he ran for president on a Socialist platform that demanded votes for women and the initiative, referendum and recall, so that citizens could make and unmake laws directly.',
+            source: 'Debs on Susan B. Anthony (1909), and the Socialist Party platform of 1912',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 42: a teleporter, a forgotten crime and a frozen brain. Three philosophers ask what makes you the same person over time.
+    panel: [
+      { id: 'locke', seat: 'left' },
+      { id: 'parfit', seat: 'back' },
+      { id: 'descartes', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Teleporter',
+        prompt:
+          'It\'s 2090. A teleporter can get you to Mars in minutes. It scans every cell of your body, destroys the original, and builds an exact copy on Mars from new atoms, with all your memories. Your family is waiting there. Do you step in?',
+        options: [
+          { k: 'A', text: 'Yes. Whether the one on Mars is "really you" is an empty question. Everything that matters survives' },
+          { k: 'B', text: 'No. The copy will think it\'s you, but your mind isn\'t made of atoms and can\'t be sent by radio' },
+          { k: 'C', text: 'Yes. If the one on Mars remembers your life as his own, he is you' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'C',
+            why:
+              'For Locke, a person is whoever can consciously own a past as his: personal identity reaches "as far as this consciousness can be extended backwards to any past action or thought." He imagined a prince\'s soul, with all its memories, waking in a cobbler\'s body. The cobbler would then be the prince.',
+            source: 'An Essay Concerning Human Understanding, book II, chapter 27 (1694 edition)',
+          },
+          parfit: {
+            answer: 'A',
+            why:
+              'Parfit made this very machine, the teletransporter, his central example. He argued that "Will it really be me?" may have no answer, and that the answer doesn\'t matter. What matters is the continuity of memory and character, which the teleporter keeps. Being copied, he concluded, is about as good as ordinary survival.',
+            source: 'Reasons and Persons, Part Three (1984)',
+          },
+          descartes: {
+            answer: 'B',
+            why:
+              'Descartes held that "I am really distinct from my body, and can exist without it." The self is a thinking thing, not an arrangement of matter. On his view, even a perfect copy of the body is a new body, and nothing in it could carry over the mind that was joined to the old one.',
+            source: 'Meditations on First Philosophy, Meditation VI (1641)',
+          },
+        },
+      },
+      {
+        title: 'The Forgotten Crime',
+        prompt:
+          'A 91-year-old man with advanced dementia is found to have killed someone 60 years ago. He remembers nothing of it, or of most of his life. The victim\'s family wants him tried. What should happen?',
+        options: [
+          { k: 'A', text: 'Don\'t punish him. If he can\'t remember it at all, he isn\'t the person who did it' },
+          { k: 'B', text: 'Punish him less. The man in the wheelchair is only faintly connected to the man who killed' },
+          { k: 'C', text: 'Try him and punish him. He is the same mind that did it, whatever he has forgotten' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'A',
+            why:
+              'Locke called "person" a "forensic term," a word for deciding who answers for which deeds. A man can be held responsible only for what his consciousness can own as his. At the final judgment, Locke wrote, no one will be made to "answer for what he knows nothing of."',
+            source: 'An Essay Concerning Human Understanding, book II, chapter 27, sections 22–26',
+          },
+          parfit: {
+            answer: 'B',
+            why:
+              'Parfit argued that identity comes in degrees. Memory, character and intentions link our present selves to our past ones, and the links weaken over the years. When a criminal is only weakly connected to the self who committed the crime, he suggested, he may deserve less punishment.',
+            source: 'Reasons and Persons, Part Three (1984)',
+          },
+          descartes: {
+            answer: 'C',
+            why:
+              '"When I consider the mind," Descartes wrote, "I am unable to distinguish any parts within myself." Losing an arm takes nothing from the mind, and neither does losing a faculty. For him, the forgetful old man is the very same thinking thing that killed, and still answers for it.',
+            source: 'Meditations on First Philosophy, Meditation VI (1641)',
+          },
+        },
+      },
+      {
+        title: 'The Frozen Brain',
+        prompt:
+          'A company offers to freeze your brain when you die, for $200,000, in the hope that by 2200 your memories can be rebuilt in a new body or a computer. You could leave that money to your children instead. Do you sign up?',
+        options: [
+          { k: 'A', text: 'Leave the money to your kids. Your death matters less than you think, and much of what matters goes on without you' },
+          { k: 'B', text: 'Sign up. If the being in 2200 remembers your life from the inside, it will be you' },
+          { k: 'C', text: 'Leave the money to your kids. Your soul doesn\'t wait in a freezer. It outlives the body anyway' },
+        ],
+        rulings: {
+          locke: {
+            answer: 'B',
+            why:
+              'Locke\'s test for survival was consciousness of one\'s past, and he applied it to the resurrection itself: on "the great day" each person will be the one who can own his deeds. A future being who remembers your life from the inside would, on his view, simply be you.',
+            source: 'An Essay Concerning Human Understanding, book II, chapter 27, section 26',
+          },
+          parfit: {
+            answer: 'A',
+            why:
+              'When Parfit stopped believing his survival was a deep further fact, he wrote, "the walls of my glass tunnel disappeared. I now live in the open air." He cared less about his own death and more about other people. After he died, he noted, there would still be memories of his life and thoughts influenced by his.',
+            source: 'Reasons and Persons, section 95 (1984)',
+          },
+          descartes: {
+            answer: 'C',
+            why:
+              'Descartes presented his Meditations as demonstrating "the distinction between the human soul and the body," and explained that "the decay of the body does not imply the destruction of the mind," which gives grounds to hope for an afterlife. A mind that isn\'t made of matter has no need of a freezer.',
+            source: 'Meditations on First Philosophy, title page and Synopsis (1641)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 43: China in the age of the Warring States. The Daoist joker, the Confucian optimist and the Legalist who wrote the rulebook for empire.
+    panel: [
+      { id: 'hanfei', seat: 'left' },
+      { id: 'zhuangzi', seat: 'back' },
+      { id: 'mencius', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The King\'s Offer',
+        prompt:
+          'It is 300 BC, and China is split into warring kingdoms. Two officials find you fishing by the river. They bring gifts from the king of Chu, who wants you to run his whole kingdom. What do you tell them?',
+        options: [
+          { k: 'A', text: 'Go, but only to make him a benevolent king. If he won\'t listen after many warnings, leave' },
+          { k: 'B', text: 'Go home. A sacred tortoise would rather be alive dragging its tail in the mud than dead and honored in a temple' },
+          { k: 'C', text: 'Go. A talented man who won\'t serve the state is useless to it, and a wise king shouldn\'t let him get away with it' },
+        ],
+        rulings: {
+          hanfei: {
+            answer: 'C',
+            why:
+              'Han Fei tells approvingly how the lord Taigong executed two famous hermits who refused to serve. Men who can\'t be moved by reward or punishment, he argued, are no use to a ruler, and letting them be admired teaches everyone else to scorn the state.',
+            source: 'Han Feizi, chapter 34',
+          },
+          zhuangzi: {
+            answer: 'B',
+            why:
+              'This happened to Zhuangzi. Fishing in the Pu River, he was offered office by two officials of Chu. He asked whether the sacred tortoise in the king\'s temple would rather be dead and honored, or alive "dragging its tail in the mud." Alive, they admitted. "Go away!" said Zhuangzi. "I\'ll drag my tail in the mud!"',
+            source: 'Zhuangzi, chapter 17, "Autumn Floods"',
+          },
+          mencius: {
+            answer: 'A',
+            why:
+              'Mencius spent years advising kings, always urging them to rule by benevolence rather than profit. A minister should remonstrate when his ruler goes wrong, he said, and if the ruler "does not listen after this has been done again and again," the minister should leave.',
+            source: 'Mencius 1A1 and 5B9',
+          },
+        },
+      },
+      {
+        title: 'The Mourning',
+        prompt:
+          'Your mother has died at 80. Your neighbors expect the full rites: three years of mourning in coarse clothes, eating plain rice gruel, doing no work. But it\'s harvest time, and the king is raising an army. What do you do?',
+        options: [
+          { k: 'A', text: 'Keep the three years. Seeing your parents off at death is the time to give your utmost' },
+          { k: 'B', text: 'Mourn briefly, then go back to the fields and the army. Rites that cost the state its farmers and soldiers are a luxury' },
+          { k: 'C', text: 'Weep, and then sing. She has gone back where she came from, like the turning of the seasons' },
+        ],
+        rulings: {
+          hanfei: {
+            answer: 'B',
+            why:
+              'Han Fei mocked rulers who praised both the Confucians, whose three-year mourning ruined families, and the Mohists, who mourned for three months, when both can\'t be right. A state grows strong, he insisted, only through farming and war, and whatever keeps men from the fields and the army weakens it.',
+            source: 'Han Feizi, chapters 49 and 50, "The Five Vermin" and "Eminence in Learning"',
+          },
+          zhuangzi: {
+            answer: 'C',
+            why:
+              'When Zhuangzi\'s wife died, his friend found him "sitting with his legs sprawled out, pounding on a tub and singing." He had grieved at first, Zhuangzi explained, but then saw that she had passed through the changes of life and death "like the progression of the four seasons." To go on sobbing would show he didn\'t understand fate.',
+            source: 'Zhuangzi, chapter 18, "Perfect Happiness"',
+          },
+          mencius: {
+            answer: 'A',
+            why:
+              'When the Duke of Teng died, Mencius urged his son to keep the full three years of mourning, in coarse cloth and eating rice gruel, though the court objected. In mourning one\'s parents, he taught, a person should give of his utmost.',
+            source: 'Mencius 3A2',
+          },
+        },
+      },
+      {
+        title: 'The Belt Buckle',
+        prompt:
+          'A village boy is caught stealing a bronze belt buckle at the market. It\'s his third time. His parents have shouted at him, the elders have lectured him, and his teacher has given up. What should be done?',
+        options: [
+          { k: 'A', text: 'Punish him so heavily that nobody dares try it again' },
+          { k: 'B', text: 'Look higher first. Steal a belt buckle and you\'re executed; steal a kingdom and you become a lord' },
+          { k: 'C', text: 'Tend the good that\'s already in him. Every heart has sprouts of goodness, and they grow if they\'re nourished' },
+        ],
+        rulings: {
+          hanfei: {
+            answer: 'A',
+            why:
+              'Han Fei described just such a boy: parents, neighbors and teachers can\'t change him, "but let the district magistrate send out the government soldiers to enforce the law," and he is filled with terror and reforms. People are spoiled by love but obey authority, Han Fei concluded, so punishments must be heavy and certain.',
+            source: 'Han Feizi, chapter 49, "The Five Vermin"',
+          },
+          zhuangzi: {
+            answer: 'B',
+            why:
+              '"He who steals a belt buckle pays with his life," Zhuangzi wrote; "he who steals a state gets to be a feudal lord." The sages\' rules about right and wrong, he argued, end up protecting the biggest thieves of all.',
+            source: 'Zhuangzi, chapter 10, "Rifling Trunks"',
+          },
+          mencius: {
+            answer: 'C',
+            why:
+              'Mencius taught that everyone has the sprouts of goodness: anyone who saw a child about to fall into a well would feel alarm and compassion. A person gone wrong is like Ox Mountain, stripped bare by axes and cattle. "Given the right nourishment there is nothing that will not grow."',
+            source: 'Mencius 2A6 and 6A8',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 44: justice on the playing field. The two Harvard philosophers who argued over the basketball star Wilt Chamberlain, and the Greek who said the best flutes belong to the best players.
+    panel: [
+      { id: 'aristotle', seat: 'left' },
+      { id: 'rawls', seat: 'back' },
+      { id: 'nozick', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Superstar',
+        prompt:
+          'A million fans each happily pay an extra $1 per ticket that goes straight to the league\'s superstar. He ends the season a million dollars richer than everyone else. The city wants to tax most of it to fund youth sports in poor neighborhoods. Should it?',
+        options: [
+          { k: 'A', text: 'Yes. His talent is luck he didn\'t earn, and he should gain from it only in ways that help those with the least' },
+          { k: 'B', text: 'No. Every fan paid freely, and taxing his earnings is like forcing him to work for others' },
+          { k: 'C', text: 'No law is needed, but a great man should fund the city\'s games himself, gladly and in style' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'C',
+            why:
+              'Aristotle praised the virtue of "magnificence": a wealthy man\'s fitting, large-scale spending on public goods, like paying for a festival chorus or equipping a warship, as rich Athenians were expected to do. Done gladly and on a grand scale, not stingily or for show, it was a mark of virtue rather than a tax.',
+            source: 'Nicomachean Ethics, book IV, chapter 2',
+          },
+          rawls: {
+            answer: 'A',
+            why:
+              'Rawls held that no one deserves his natural gifts. His difference principle treats "the distribution of natural talents as a common asset": those favored by nature "may gain from their good fortune only on terms that improve the situation of those who have lost out."',
+            source: 'A Theory of Justice, section 17 (1971)',
+          },
+          nozick: {
+            answer: 'B',
+            why:
+              'Nozick imagined exactly this: a million fans each dropping 25 cents in a box for the basketball star Wilt Chamberlain. If the starting point was fair and every payment voluntary, the result is fair too, because "liberty upsets patterns." And "taxation of earnings from labor is on a par with forced labor."',
+            source: 'Anarchy, State, and Utopia, chapter 7 (1974)',
+          },
+        },
+      },
+      {
+        title: 'The Last Spot',
+        prompt:
+          'Your city\'s top youth academy has one free place left, with the best coach in the state. Two 12-year-olds want it: the most gifted player anyone has seen, whose parents could pay for private coaching anyway, and a talented kid from the poorest family in town. Who should get it?',
+        options: [
+          { k: 'A', text: 'The most gifted player. The best flutes should go to the best flute players' },
+          { k: 'B', text: 'Whoever the academy\'s owner chooses. It\'s his academy, and he can give its places to whomever he likes' },
+          { k: 'C', text: 'The kid from the poor family. Talent shouldn\'t be wasted because of where it was born' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'A',
+            why:
+              '"When a number of flute-players are equal in their art, there is no reason why those of them who are better born should have better flutes," Aristotle wrote. "The superior instrument should be reserved for him who is the superior artist." Goods should go to those who will use them best.',
+            source: 'Politics, book III, chapter 12',
+          },
+          rawls: {
+            answer: 'C',
+            why:
+              'Rawls wanted people with similar talents to have similar chances "regardless of their initial place in the social system." He argued that resources in education should be allocated to improve the long-term prospects of the least favored, even spending more on those who start with less.',
+            source: 'A Theory of Justice, sections 12 and 17 (1971)',
+          },
+          nozick: {
+            answer: 'B',
+            why:
+              'For Nozick, justice depends on how things were acquired, not on who deserves them most. If the owner built or bought his academy fairly, he may give its places as he likes. His slogan: "From each as they choose, to each as they are chosen."',
+            source: 'Anarchy, State, and Utopia, chapter 7 (1974)',
+          },
+        },
+      },
+      {
+        title: 'The New League',
+        prompt:
+          'You\'re helping write the rules for a brand-new national league, before anyone knows which city\'s team they will own or play for. Which rulebook do you sign?',
+        options: [
+          { k: 'A', text: 'A salary cap, shared TV money, and the worst team gets the first draft pick' },
+          { k: 'B', text: 'The best teams move up a division each year, and the worst drop down' },
+          { k: 'C', text: 'No cap and no draft. Any team can sign any player for whatever they agree' },
+        ],
+        rulings: {
+          aristotle: {
+            answer: 'B',
+            why:
+              'Aristotle defined distributive justice as giving "according to merit": equals should receive equal shares, and unequals unequal ones. A league that lifts the excellent and sends the weak down rewards each team for what it has shown on the field.',
+            source: 'Nicomachean Ethics, book V, chapter 3',
+          },
+          rawls: {
+            answer: 'A',
+            why:
+              'Rawls asked people to choose their rules from behind a "veil of ignorance," where "no one knows his place in society" nor "his fortune in the distribution of natural assets and abilities." Not knowing which team you\'ll be, he argued, you would pick rules that protect whoever ends up at the bottom.',
+            source: 'A Theory of Justice, section 24 (1971)',
+          },
+          nozick: {
+            answer: 'C',
+            why:
+              '"The socialist society would have to forbid capitalist acts between consenting adults," Nozick wrote. Any imposed pattern, like a salary cap or a draft, survives only by constantly overriding the deals that free people want to make with each other.',
+            source: 'Anarchy, State, and Utopia, chapter 7 (1974)',
+          },
+        },
+      },
+    ],
+  },
+  {
+    // No. 45: a forged masterpiece, a banned song and a robot painter. The philosopher who would banish the poets, the novelist who condemned his own novels, and the wit who said all art is quite useless.
+    panel: [
+      { id: 'plato', seat: 'left' },
+      { id: 'wilde', seat: 'back' },
+      { id: 'tolstoy', seat: 'right' },
+    ],
+    dilemmas: [
+      {
+        title: 'The Forgery',
+        prompt:
+          'Your city\'s museum discovers that its most beloved painting, a "Vermeer" that crowds have lined up to see for decades, was really painted in 1937 by a forger. Experts still call it beautiful. What should the museum do?',
+        options: [
+          { k: 'A', text: 'Take it down. Real art passes on a feeling the artist truly lived; a forgery only counterfeits one' },
+          { k: 'B', text: 'Keep it on the wall, with its true story. Telling beautiful untrue things is what art is for' },
+          { k: 'C', text: 'Take it down, and the real Vermeers too. Every painting is a copy of a copy, far from the truth' },
+        ],
+        rulings: {
+          plato: {
+            answer: 'C',
+            why:
+              'Plato\'s Socrates argues that a carpenter makes a bed by looking to the true Form of the bed, while a painter merely copies the look of the carpenter\'s bed. The painter is "third from the king and from the truth." A forgery is one more step from reality, and the real paintings aren\'t much closer.',
+            source: 'Republic, book X, 596–597',
+          },
+          wilde: {
+            answer: 'B',
+            why:
+              '"Lying, the telling of beautiful untrue things, is the proper aim of Art," Wilde wrote. He even wrote admiringly of the forger and poisoner Thomas Wainewright, quipping that "the fact of a man being a poisoner is nothing against his prose."',
+            source: '"The Decay of Lying" and "Pen, Pencil and Poison" (1889)',
+          },
+          tolstoy: {
+            answer: 'A',
+            why:
+              'Tolstoy defined art as one person handing on to others feelings he has lived through. The most important mark of real art, he argued, is the artist\'s sincerity. Works made to look like art without any felt experience behind them were, to him, counterfeits of art.',
+            source: 'What Is Art?, chapters 5 and 15 (1897)',
+          },
+        },
+      },
+      {
+        title: 'The Banned Song',
+        prompt:
+          'The number-one song in your town brags about guns, gangs and revenge, and every kid knows the words. Parents ask the school board to ban it from dances, buses and the talent show. How do you vote?',
+        options: [
+          { k: 'A', text: 'Ban it. Songs shape young souls, and only the ones that make them better belong in the city' },
+          { k: 'B', text: 'Don\'t ban it, because force is never the answer. But say plainly it\'s bad art, and play the songs that bring people together' },
+          { k: 'C', text: 'Don\'t ban it. There\'s no such thing as a moral or an immoral song. Songs are well made or badly made' },
+        ],
+        rulings: {
+          plato: {
+            answer: 'A',
+            why:
+              'Plato\'s Socrates says the young absorb whatever stories they hear, so the city must "establish a censorship of the writers of fiction." In the ideal city only "hymns to the gods and praises of famous men" would be allowed. A brilliant poet who imitates anything would be honored, crowned with wool, and sent on to another city.',
+            source: 'Republic, books II, III and X',
+          },
+          wilde: {
+            answer: 'C',
+            why:
+              '"There is no such thing as a moral or an immoral book," Wilde declared. "Books are well written, or badly written. That is all." Art that preaches or obeys morality, he believed, has stopped being art.',
+            source: 'Preface to The Picture of Dorian Gray (1891)',
+          },
+          tolstoy: {
+            answer: 'B',
+            why:
+              'Tolstoy thought most fashionable art was bad, and he even condemned his own great novels. But as a Christian anarchist he rejected all government force. The best art, he argued, is the kind that unites people in a feeling of brotherhood.',
+            source: 'What Is Art? (1897) and The Kingdom of God Is Within You (1894)',
+          },
+        },
+      },
+      {
+        title: 'The Robot Painter',
+        prompt:
+          'At the state fair, first prize for digital art goes to a picture made by typing a few sentences into an AI. The judges loved it before they knew. The other artists are furious. Should it keep the prize?',
+        options: [
+          { k: 'A', text: 'No. Art is a person passing on a feeling they lived through, and nobody lived through anything here' },
+          { k: 'B', text: 'No. It\'s an imitation of imitations, even further from the truth than a painting. Honor the craftsman who makes real things' },
+          { k: 'C', text: 'Yes. Judge a work by its beauty alone, not by who or what made it' },
+        ],
+        rulings: {
+          plato: {
+            answer: 'B',
+            why:
+              'In the Republic, the carpenter who makes a real bed outranks the painter, who makes only an imitation of how a bed looks. A machine that imitates millions of pictures would be a copy of copies of copies, and Plato ranked such imitators far below the people who make things that are useful and real.',
+            source: 'Republic, book X, 596–598',
+          },
+          wilde: {
+            answer: 'C',
+            why:
+              '"Art never expresses anything but itself," Wilde wrote, and "All art is quite useless." A work\'s worth lies in its beauty, not in the life or the feelings of whoever, or whatever, made it.',
+            source: '"The Decay of Lying" (1889) and the Preface to The Picture of Dorian Gray (1891)',
+          },
+          tolstoy: {
+            answer: 'A',
+            why:
+              '"To evoke in oneself a feeling one has once experienced," Tolstoy wrote, and then to pass it on "so that others may experience the same feeling: this is the activity of art." Without someone who has felt something, he would say, there is no art at all, only an imitation of it.',
+            source: 'What Is Art?, chapter 5 (1897)',
           },
         },
       },
