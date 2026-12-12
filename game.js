@@ -479,14 +479,15 @@ dialog.addEventListener('click', (e) => {
   const act = b.dataset.act;
   const dil = day.dilemmas[S.q];
 
-  if (act === 'start') { Sound.play('confirm'); S.phase = 'answer'; S.you = null; S.preds = {}; renderDialog(); }
+  // Step events (seated, q1-answered, q1-predicted, ...) show on GoatCounter where players stop.
+  if (act === 'start') { track('seated'); Sound.play('confirm'); S.phase = 'answer'; S.you = null; S.preds = {}; renderDialog(); }
   if (act === 'pick') {
     S.you = b.dataset.k;
     Sound.play('select');
     dialog.querySelectorAll('.opt').forEach((o) => o.classList.toggle('sel', o.dataset.k === S.you));
     setDisabled('[data-act="lock"]', false);
   }
-  if (act === 'lock') { Sound.play('confirm'); S.phase = 'predict'; renderDialog(); }
+  if (act === 'lock') { track(`q${S.q + 1}-answered`); Sound.play('confirm'); S.phase = 'predict'; renderDialog(); }
   if (act === 'pred') {
     const id = b.dataset.id;
     S.preds[id] = b.dataset.k;
@@ -499,6 +500,7 @@ dialog.addEventListener('click', (e) => {
   }
   if (act === 'about') openAbout(b.dataset.id);
   if (act === 'reveal') {
+    track(`q${S.q + 1}-predicted`);
     S.phase = 'reveal'; S.revealIdx = 0;
     revealOne();
   }
