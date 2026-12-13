@@ -6128,6 +6128,7 @@ function buildHD(id, body, opts) {
   pose.layers.forEach((layer) => {
     const part = look.parts[layer.part];
     if (!part) return;
+    if (opts.shadow && layer.part.indexOf('headHat') === 0) return;
     let rows = part.rows;
     if (layer.rows) rows = rows.slice(0, layer.rows);
     if (layer.mirror) rows = rows.map(mirrorRow);

@@ -788,13 +788,22 @@ class Actor {
     // HD thinkers raise a hand while they speak and breathe while they listen.
     const gesture = hd && talking;
     const breath = hd && !talking && Math.floor((t + this.blinkOffset) * 0.75) % 2 === 1;
-    const s = getSprite(this.id, st.body, st.facing, { blink, talk, glow, gesture, breath });
+    // Mystery Guest: `shadow` 1 = a dark silhouette, 0 = fully seen. In between, the shadow lifts in steps.
+    const sh = this.shadow || 0;
+    let s = getSprite(this.id, st.body, st.facing, { blink, talk, glow, gesture, breath });
+    const dark = sh > 0 ? getSprite(this.id, st.body, st.facing, { glow, gesture, breath, shadow: true }) : null;
+    if (sh >= 1) s = dark;
     const x = st.ax - s.fx;
     this.restTop = st.ay - s.fy + (glow ? 1 : 0);
     let y = st.ay - s.fy - Math.round((this.settle / 0.24) * 3);
     if (talking && Math.floor(t * 9) % 4 === 1) y -= 1;
     if (this.hop > 0) y -= Math.round(Math.sin((1 - this.hop / 0.35) * Math.PI) * 3);
     g.drawImage(s, x, y);
+    if (dark && sh < 1) {
+      g.globalAlpha = Math.ceil(sh * 4) / 4;
+      g.drawImage(dark, st.ax - dark.fx, y + (s.fy - dark.fy));
+      g.globalAlpha = 1;
+    }
     this.box = { x, y, w: s.width, h: st.ay - y };
   }
   hit(px, py) {

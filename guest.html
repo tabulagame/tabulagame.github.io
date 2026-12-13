@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabula · Mystery Guest: who sits in the shadow?</title>
+  <meta name="description" content="A daily guessing game. A great thinker sits across the table in shadow. Ask yes-or-no questions, flip down the suspects, and name them in as few questions as you can.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tabula">
+  <meta property="og:title" content="Tabula · Mystery Guest">
+  <meta property="og:description" content="A great thinker sits across the table in shadow. Ten suspects. Ask yes-or-no questions and name them in as few as you can.">
+  <meta property="og:url" content="https://tabuladaily.com/guest.html">
+  <meta property="og:image" content="https://tabuladaily.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d1828">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="guest.css?v=24">
+</head>
+<body class="guest-page">
+  <div id="app">
+    <div id="stage">
+      <canvas id="scene" width="256" height="144" aria-label="A candlelit room. Someone sits across the table in shadow."></canvas>
+      <div id="tags" aria-hidden="true"></div>
+
+      <section id="home" class="home">
+        <div class="home-shade"></div>
+
+        <nav class="mode-tabs" aria-label="Games">
+          <a class="mode-tab" href="./">The Table</a>
+          <a class="mode-tab on" href="guest.html" aria-current="page">Mystery Guest</a>
+        </nav>
+
+        <header class="home-logo">
+          <div class="logo-rule"><span></span>Mystery Guest · No. <b id="home-no">1</b><span></span></div>
+          <h1 class="logo">TABULA</h1>
+          <p class="tagline" id="tagline">Someone waits in the shadows. Who are they?</p>
+        </header>
+
+        <div class="home-cta" id="home-cta">
+          <button class="btn btn-big" id="begin-btn">Face the guest</button>
+          <div class="home-meta" id="home-meta"></div>
+        </div>
+
+        <div class="home-foot" id="home-foot">
+          <div class="home-stats" id="home-stats"></div>
+          <div class="home-links">
+            <button class="btn btn-ghost btn-small" id="howto-btn">How to play</button>
+            <button class="btn btn-ghost btn-small" id="archive-btn">Archive</button>
+          </div>
+        </div>
+      </section>
+
+      <button class="hud-btn room-corner" id="room-btn" title="Change the room" aria-label="Change the room">
+        <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path class="paint" d="M6 0h3v1H6zM5 1h4v1H5z"/><path d="M4 2h4v1H4zM4 3h3v1H4zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v1H1zM0 7h2v1H0zM0 8h1v1H0z"/></svg>
+      </button>
+      <button class="hud-btn dev-corner" id="dev-btn" title="Dev" aria-label="Dev">Dev</button>
+      <div class="hud" aria-label="Sound and screen">
+        <button class="hud-btn" id="music-btn" title="Music" aria-label="Music">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M3 1h5v1H3zM3 2h1v4H3zM7 2h1v4H7zM1 6h3v2H1zM5 6h3v2H5z"/><path class="slash" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+        </button>
+        <button class="hud-btn" id="sfx-btn" title="Sound effects" aria-label="Sound effects">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM6 2h1v1H6zM7 3h1v3H7zM6 6h1v1H6zM5 4h1v1H5z"/><path class="slash" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z"/></svg>
+        </button>
+        <button class="hud-btn" id="full-btn" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M0 0h3v1H1v2H0zM6 0h3v3H8V1H6zM0 6h1v2h2v1H0zM8 6h1v3H6V8h2z"/></svg>
+        </button>
+      </div>
+
+      <!-- the game board: suspects, question tabs and the accuse button (positioned by guest.js) -->
+      <section id="board" class="board px-panel hidden" aria-label="Mystery Guest board">
+        <div class="b-top">
+          <span class="b-no" id="b-no">Guest No. 1</span>
+          <span class="b-count"><b id="b-count">0</b> <span id="b-count-word">questions</span></span>
+          <span class="b-acc" id="b-acc" title="Accusations left"></span>
+        </div>
+        <div class="b-last" id="b-last" aria-live="polite"></div>
+        <div class="b-sus" id="b-sus"></div>
+        <div class="b-tabs" id="b-tabs" role="tablist"></div>
+        <div class="b-qs" id="b-qs" role="tabpanel"></div>
+        <div class="b-foot" id="b-foot">
+          <span class="hint" id="b-hint"></span>
+          <button class="btn" id="accuse-btn">Accuse</button>
+        </div>
+      </section>
+
+      <div id="modal" class="modal hidden"></div>
+    </div>
+  </div>
+
+  <script src="content.js?v=24"></script>
+  <script src="guests.js?v=24"></script>
+  <script src="audio.js?v=24"></script>
+  <script src="sprites-hd.js?v=24"></script>
+  <script src="sprites.js?v=24"></script>
+  <script src="scene.js?v=24"></script>
+  <script src="rooms.js?v=24"></script>
+  <script src="guest.js?v=24"></script>
+  <!-- Visitor counts: https://tabula.goatcounter.com (does not count localhost) -->
+  <script data-goatcounter="https://tabula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -292,7 +292,7 @@ const spriteCache = new Map();
             gesture/breath only affect HD looks; classic forces the old sprites.js art (for lab.html).
 */
 function getSprite(id, body, facing, opts = {}) {
-  const key = [id, body, facing, opts.blink ? 1 : 0, opts.talk ? 1 : 0, opts.gesture ? 1 : 0, opts.breath ? 1 : 0, opts.classic ? 1 : 0, opts.glow || ''].join('|');
+  const key = [id, body, facing, opts.blink ? 1 : 0, opts.talk ? 1 : 0, opts.gesture ? 1 : 0, opts.breath ? 1 : 0, opts.classic ? 1 : 0, opts.glow || '', opts.shadow ? 1 : 0].join('|');
   if (spriteCache.has(key)) return spriteCache.get(key);
 
   let c;
@@ -316,6 +316,7 @@ function getSprite(id, body, facing, opts = {}) {
     paintGrid(g, head, 1, 0, colors);
     c.fx = SPRITE_W / 2; c.fy = h;
   }
+  if (opts.shadow) c = silhouette(c);
   const fx = c.fx, fy = c.fy;
 
   if (facing === 'left') {
@@ -346,6 +347,35 @@ function getSprite(id, body, facing, opts = {}) {
   }
 
   spriteCache.set(key, c);
+  return c;
+}
+
+// Mystery Guest: the figure as a dark shape, with a faint rim of moonlight from the window behind.
+// Hats and other headwear are left off (buildHD skips headHat parts) so they don't give the guest away.
+const SHADOW = { fill: [13, 9, 20], rim: [58, 62, 104] };
+function silhouette(src) {
+  const c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const g = c.getContext('2d');
+  g.drawImage(src, 0, 0);
+  const img = g.getImageData(0, 0, c.width, c.height), d = img.data, w = c.width, h = c.height;
+  const on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 0;
+  const rim = [];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!on(x, y)) continue;
+      // light catches the top and outer edges of the head and shoulders
+      rim.push(!on(x, y - 1) || ((!on(x - 1, y) || !on(x + 1, y)) && y < h * 0.45));
+    }
+  }
+  let k = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const col = rim[k++] ? SHADOW.rim : SHADOW.fill;
+    d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  c.fx = src.fx; c.fy = src.fy;
   return c;
 }
 

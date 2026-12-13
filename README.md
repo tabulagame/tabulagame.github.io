@@ -30,10 +30,29 @@ There's nothing to build. Fonts load from Google Fonts.
 - `scene.js`: the room, table, chairs, lighting and the walk-in animation
 - `rooms.js`: the other rooms (the Stoa and the Pavilion). Each keeps the library's layout and swaps its palette and pieces; the paintbrush in the top-left corner picks one, saved on the device
 - `game.js`: daily logic, question flow, saving, results and share text
+- `guest.html`, `guest.js`, `guest.css`, `guests.js`: the Mystery Guest game (see below)
 
 Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
 
 Progress is saved in the browser's localStorage. Tables live in `DAYS` in content.js (45 so far).
+
+## Mystery Guest
+
+A second daily game on its own page (`guest.html`, reached by the tabs at the top of each home screen).
+A thinker sits in the back chair as a silhouette, with 10 suspects on the board. The player asks yes/no
+questions in five tabs (The Times, The Life, The Good, The State, The Soul), flips suspects down
+themselves, and accuses when sure.
+
+- Score = questions asked + 2 for each wrong accusation. "I never spoke on that" answers are free. 3 accusations at most.
+- Only one date question (marked with a calendar) per guest.
+- Files: `guests.js` (the question bank and one entry per day: mystery, 10 suspects, an answer and a note
+  for every question), `guest.js` (the game), `guest.css` (the board). The silhouette comes from
+  `getSprite(..., { shadow: true })` in sprites.js, which also leaves off hats (`headHat*` parts).
+- Guest No. 1 is Dec 13, 2026 (`GUEST_LAUNCH` in guest.js). When the written guests run out the chair stays
+  empty ("New guests are on the way") instead of repeating. Past guests are in its Archive (`?no=N`); dev mode plays any with `?guest=N`.
+- Rules for a new guest: the mystery must not sit at that day's main table, most suspects share the mystery's era or school,
+  the mystery's silhouette must not give them away, and every answer's note should name its source. Run `node tools/check_guests.js` after editing.
+- Saves live under `tabula.guest.v1` in localStorage, including games in progress. GoatCounter events: `guest-started`, `guest-asked`, `guest-solved`, `guest-stumped`.
 
 **Special editions:** a table can set `edition` (e.g. `'America'`) and `tagline` in `DAYS`. The home screen then stamps
 an edition tag on the logo, swaps in the tagline, and the share text names the edition. No. 29 is the America edition
