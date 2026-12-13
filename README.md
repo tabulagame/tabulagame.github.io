@@ -38,7 +38,9 @@ Progress is saved in the browser's localStorage. Tables live in `DAYS` in conten
 
 ## Mystery Guest
 
-A second daily game on its own page (`guest.html`, reached by the tabs at the top of each home screen).
+A second daily game on its own page (`guest.html`). For now it is hidden: the only way in from the main
+home screen is a faint keyhole after the Archive button, and "Face the guest" asks for a password
+(only its SHA-256 is in `guest.js`; dev mode also lets you in). Once entered, the unlock is remembered.
 A thinker sits in the back chair as a silhouette, with 10 suspects on the board. The player asks yes/no
 questions in five tabs (The Times, The Life, The Good, The State, The Soul), flips suspects down
 themselves, and accuses when sure.

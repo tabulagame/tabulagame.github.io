@@ -438,6 +438,7 @@ body.stack .modal-card { width: 94%; }
 .arr { display: inline-block; width: 0; height: 0; margin-left: 0.5em; vertical-align: 0.05em;
   border-left: 0.6em solid currentColor; border-top: 0.45em solid transparent; border-bottom: 0.45em solid transparent; }
 .btn { white-space: nowrap; }
+a.btn { text-decoration: none; }
 .d-foot { flex-wrap: wrap; }
 
 /* ---------- typing + pop-in ---------- */
@@ -528,29 +529,10 @@ body.stack .about { flex-direction: column; }
 .arch-status.done { color: #8fd07a; }
 .res-actions { flex-wrap: wrap; justify-content: center; }
 
-/* ---------- game tabs: The Table / Mystery Guest (top of each home screen) ---------- */
-.mode-tabs {
-  position: absolute; left: 50%; top: calc(var(--u) * 3); transform: translateX(-50%); z-index: 2;
-  display: flex; gap: 6px; padding: 4px; background: rgba(11, 8, 16, 0.75);
-  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+/* ---------- the way to Mystery Guest: a faint keyhole under the home buttons ---------- */
+.secret-door {
+  display: block; align-self: center; flex: none; width: 18px; height: 18px; opacity: 0.22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23b3a7c4' d='M3 0h3v1H3zM2 1h1v3H2zM6 1h1v3H6zM3 4h3v1H3zM4 5h1v4H4zM3 7h1v2H3zM5 7h1v2H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  image-rendering: pixelated; transition: opacity 0.3s;
 }
-.mode-tab {
-  position: relative; display: block; white-space: nowrap; text-decoration: none;
-  font-family: var(--head); font-size: max(9px, calc(var(--u) * 1.8)); line-height: 1;
-  padding: 0.95em 1.1em 0.85em; color: var(--muted); background: var(--night-2);
-  box-shadow: inset 0 -3px 0 0 var(--ink);
-}
-.mode-tab:hover { color: var(--parch); background: var(--night-3); }
-.mode-tab.on { color: var(--ink); background: var(--gold); box-shadow: inset 0 -3px 0 0 var(--gold-d), inset 0 3px 0 0 var(--gold-hi); }
-.mode-tab .new {
-  position: absolute; top: -9px; right: -8px; font-size: 7px; padding: 3px 4px 2px;
-  background: var(--no); color: var(--ink); box-shadow: 0 0 0 2px var(--ink);
-  animation: blink 1.2s steps(2) infinite;
-}
-.home.leaving .mode-tabs { transform: translate(-50%, -140vh); transition: transform 0.75s cubic-bezier(0.6, -0.35, 0.75, 0.25); }
-/* wide screens: the logo drops below the tabs */
-body:not(.stack) .home-logo { top: calc(var(--u) * 6 + max(26px, calc(var(--u) * 5))); }
-/* phones: the tabs sit under the corner buttons, and the logo below them */
-body.stack .mode-tabs { top: 58px; }
-body.stack .mode-tab { font-size: 9px; padding: 11px 12px 9px; }
-body.stack .home-logo { top: 112px; }
+.secret-door:hover, .secret-door:focus-visible { opacity: 0.8; }

@@ -14,9 +14,13 @@ const ACCUSATIONS = 3;
 const WRONG_COST = 2;
 const DEV_FLAG = 'tabula.dev';
 const DEV_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841'; // same code as the main game
+// For now Mystery Guest is behind a password. Only its SHA-256 is kept here.
+const GUEST_KEY = 'tabula.guest.key';
+const GUEST_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841';
 
 const params = new URLSearchParams(location.search);
 const devUnlocked = (() => { try { return localStorage.getItem(DEV_FLAG) === '1'; } catch (e) { return false; } })();
+const guestUnlocked = () => { try { return devUnlocked || localStorage.getItem(GUEST_KEY) === '1'; } catch (e) { return devUnlocked; } };
 const devGuest = (() => {
   if (!devUnlocked) return 0;
   const n = parseInt(params.get('guest'), 10);
@@ -199,7 +203,7 @@ function renderHome() {
       ? `${date} · ${S.won ? `solved in <b>${scoreNow()}</b>` : 'not found'}`
       : `${S.won ? `Solved in <b>${scoreNow()}</b>` : 'Not found'} · next guest in <b class="countdown">--:--:--</b>`;
   } else {
-    $('#begin-btn').textContent = S.asked.length || S.accused.length ? 'Return to the guest' : 'Face the guest';
+    $('#begin-btn').textContent = !guestUnlocked() ? '🔒 Face the guest' : S.asked.length || S.accused.length ? 'Return to the guest' : 'Face the guest';
     meta.innerHTML = `${archiveNo ? 'From the archive · ' : ''}${date} · 10 suspects · yes or no`;
   }
   const done = Object.values(save.days).filter((r) => r.done);
@@ -259,6 +263,7 @@ function centreRoom() {
 
 function begin() {
   if (S.phase !== 'home' || !guest) return;
+  if (!guestUnlocked()) { Sound.unlock(); Sound.play('click'); openLock(); return; }
   S.phase = 'entering'; // leaves 'home' at once, so the phone layout stops centring the room
   Sound.unlock();
   Sound.play('begin');
@@ -587,6 +592,7 @@ modal.addEventListener('click', (e) => {
   if (act === 'replay') { delete save.days[saveKey]; writeSave(); location.reload(); }
   if (act === 'room') pickRoom(b.dataset.room);
   if (act === 'dev-unlock') devTryCode();
+  if (act === 'lock-try') lockTry();
   if (act === 'dev-guest') location.search = `?guest=${b.dataset.n}`;
   if (act === 'dev-live') location.search = '';
   if (act === 'dev-lock') { try { localStorage.removeItem(DEV_FLAG); } catch (err) { /* ignore */ } location.search = ''; }
@@ -664,6 +670,44 @@ function pickRoom(id) {
   closeModal();
 }
 
+/* ============ PASSWORD ============ */
+async function sha256(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text.trim().toLowerCase()));
+    return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { return ''; } // crypto.subtle needs https or localhost
+}
+function openLock() {
+  openModal(`
+    <button class="x" data-act="close" aria-label="Close">✕</button>
+    <h2 class="howto-h">The door is locked</h2>
+    <p class="howto-p">The guest only sees visitors who know the password.</p>
+    <form class="dev-form" id="lock-form" autocomplete="off">
+      <input class="dev-input" id="lock-code" type="password" aria-label="Password" spellcheck="false" autocapitalize="off">
+      <button class="btn" type="submit" data-act="lock-try">Enter</button>
+    </form>
+    <p class="dev-msg" id="lock-msg" role="alert"></p>`, 'dev-card');
+  $('#lock-form').addEventListener('submit', (e) => { e.preventDefault(); lockTry(); });
+  setTimeout(() => $('#lock-code').focus(), 50);
+}
+async function lockTry() {
+  const input = $('#lock-code'), msg = $('#lock-msg');
+  if (!input) return;
+  if (await sha256(input.value) === GUEST_HASH) {
+    try { localStorage.setItem(GUEST_KEY, '1'); } catch (e) { /* ignore */ }
+    track('unlocked');
+    closeModal(true);
+    Sound.play('fanfare');
+    renderHome();
+    begin();
+  } else {
+    Sound.play('close');
+    msg.textContent = 'That is not the password.';
+    input.value = '';
+    input.focus();
+  }
+}
+
 /* ============ DEV ============ */
 function openDev() {
   if (!devUnlocked) {
@@ -694,12 +738,7 @@ function openDev() {
 async function devTryCode() {
   const input = $('#dev-code'), msg = $('#dev-msg');
   if (!input) return;
-  let hex = '';
-  try {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value.trim().toLowerCase()));
-    hex = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
-  } catch (e) { /* crypto.subtle needs https or localhost */ }
-  if (hex === DEV_HASH) {
+  if (await sha256(input.value) === DEV_HASH) {
     try { localStorage.setItem(DEV_FLAG, '1'); } catch (e) { /* ignore */ }
     Sound.play('fanfare');
     location.reload();
