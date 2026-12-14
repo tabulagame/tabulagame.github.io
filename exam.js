@@ -175,17 +175,21 @@ function say(text, cls = '') {
   if (!el) return;
   const a = Scene.actors[0];
   let i = 0;
-  el.textContent = '';
+  // The whole line sits in one span from the start, the untyped part hidden, so the bubble is
+  // its final size from the first letter and each letter appears in place. (The bubble is a flex
+  // box: typed text and the hidden rest as separate children would wrap apart and jump around.)
+  const line = document.createElement('span');
+  line.className = 'say-line';
+  const shown = document.createTextNode('');
   const ghost = document.createElement('span');
   ghost.className = 'ghost';
   ghost.textContent = text;
-  el.appendChild(ghost);
+  line.append(shown, ghost);
+  el.replaceChildren(line);
   sayTimer = setInterval(() => {
     i++;
-    el.textContent = text.slice(0, i);
-    const rest = document.createElement('span');
-    rest.className = 'ghost'; rest.textContent = text.slice(i);
-    el.appendChild(rest);
+    shown.data = text.slice(0, i);
+    ghost.textContent = text.slice(i);
     const ch = text[i - 1];
     if (/[A-Za-z]/.test(ch) && i % 2) Sound.voice(exam.examiner, ch);
     if (a) a.talkUntil = Math.max(a.talkUntil, Scene.t + 0.25);
