@@ -31,7 +31,8 @@ const Premium = (() => {
   const PERKS = [
     { name: 'Mystery Guest', text: 'A daily one-on-one. A great mind sits in shadow across the table: find out who in as few questions as you can.', ready: true, href: 'guest.html' },
     { name: 'New rooms', text: 'Hold the debate in the Stoa at sunset or a scholar\'s pavilion at night, plus every room added later.', ready: true },
-    { name: 'More one-on-one games', text: 'Cross-examinations, forged quotes and thought experiments, face to face with one thinker.', ready: false },
+    { name: 'Cross-Examination', text: 'A daily grilling. One thinker from that day\'s table questions you and catches every contradiction. Keep your candles lit.', ready: true, href: 'exam.html' },
+    { name: 'More one-on-one games', text: 'Forged quotes, twisting thought experiments and more, face to face with one thinker.', ready: false },
     { name: 'Your own seat', text: 'Dress the figure in the empty chair.', ready: false },
   ];
 

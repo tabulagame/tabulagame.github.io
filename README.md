@@ -31,6 +31,7 @@ There's nothing to build. Fonts load from Google Fonts.
 - `rooms.js`: the other rooms (the Stoa and the Pavilion). Each keeps the library's layout and swaps its palette and pieces; the paintbrush in the top-left corner picks one, saved on the device
 - `game.js`: daily logic, question flow, saving, results and share text
 - `guest.html`, `guest.js`, `guest.css`, `guests.js`: the Mystery Guest game (see below)
+- `exam.html`, `exam.js`, `exam.css`, `exams.js`: the Cross-Examination game (see below)
 - `premium.js`: Tabula+, the paid extras (honor system, no server). `STAGE` switches it off / teaser / live; `BUY_URL` is the Stripe Payment Link, which sends buyers back to `/?unlock=CODE`; `HASHES` holds the SHA-256 of each valid code; `PLUS_ROOMS` are the rooms it locks when live. Dev mode counts as Tabula+, and the dev panel can test other stages or show the game as a free player
 
 Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
@@ -56,6 +57,26 @@ themselves, and accuses when sure.
 - Rules for a new guest: the mystery must not sit at that day's main table, most suspects share the mystery's era or school,
   the mystery's silhouette must not give them away, and every answer's note should name its source. Run `node tools/check_guests.js` after editing.
 - Saves live under `tabula.guest.v1` in localStorage, including games in progress. GoatCounter events: `guest-started`, `guest-asked`, `guest-solved`, `guest-stumped`.
+
+## Cross-Examination
+
+A second Tabula+ one-on-one on its own page (`exam.html`). It is Tabula+ only: no password opens it, only a Tabula+
+unlock (or dev mode). Everyone else gets the Tabula+ panel when they tap "Take the stand". The Tabula+ panel links to it. One thinker from that day's main table sits in the back chair and asks
+5–6 questions. Each answer goes on "the record". When two answers clash, the examiner catches you: pick the one
+distinction of three that makes both answers true (free), or take an answer back (1 candle). A weak distinction
+costs a candle and you still have to take one back. A "press" is a hard consequence with no contradiction:
+stand by it, or change your mind for free. You start with 5 candles; the examination ends early if they all go out.
+
+- The verdict shows the candles kept, a square for each catch or press, the examiner's closing line, and every
+  question with your answer, the examiner's own and a sourced note.
+- `exams.js` holds one entry per day from `EXAM_LAUNCH` (Dec 15, 2026) in exam.js: No. 1 Rousseau, 2 Kant,
+  3 Gandhi, 4 Mill, 5 Epicurus (tables No. 7–11). The format is described at the top of the file. When they run out the chair
+  stays empty. Archive `?no=N`; dev `?exam=N`.
+- Rules for a new examination: every way of answering springs at least one trap; a distinction that holds must
+  really reconcile both answers (even if the examiner disagrees with it), and each weak one's reply says why it fails.
+  Run `node tools/check_exams.js` after editing.
+- Saves live under `tabula.exam.v1`, including examinations in progress. GoatCounter events: `exam-started`,
+  `exam-answered`, `exam-finished`, `exam-snuffed`.
 
 **Special editions:** a table can set `edition` (e.g. `'America'`) and `tagline` in `DAYS`. The home screen then stamps
 an edition tag on the logo, swaps in the tagline, and the share text names the edition. No. 29 is the America edition
