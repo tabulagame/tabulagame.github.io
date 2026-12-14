@@ -574,19 +574,6 @@ body.stack .side-link { font-size: 8px; }
 .plus-btn[hidden] { display: none; }
 .plus-btn b, .plus-badge b { color: var(--gold); }
 .plus-btn.member { color: var(--gold); }
-/* home screen: Tabula+ ends the footer links, a size bigger than them */
-.home-links { align-items: flex-end; }
-.plus-big {
-  font-size: max(12px, calc(var(--u) * 2.8)); padding: 0.75em 1.3em 0.85em; letter-spacing: 0.04em;
-  background: #2e2540; color: var(--parch);
-  box-shadow: 0 -4px 0 0 var(--gold), 0 4px 0 0 var(--gold), -4px 0 0 0 var(--gold), 4px 0 0 0 var(--gold),
-    inset 0 -4px 0 0 #1f182b, inset 0 3px 0 0 #4a3d60, 0 8px 0 0 rgba(0, 0, 0, 0.4);
-}
-.plus-big b { font-size: 1.25em; line-height: 0; }
-.plus-big:hover:not(:disabled) { background: #3a2f52; color: var(--gold); }
-.plus-big:not(:hover) b { animation: plus-glint 2.4s steps(2) infinite; }
-@keyframes plus-glint { 50% { color: #fff0b0; } }
-body.stack .plus-big { font-size: 13px; }
 /* the coming-soon card */
 .plus-soon { text-align: center; }
 .plus-soon .howto-p { margin-left: auto; margin-right: auto; max-width: 30em; }
