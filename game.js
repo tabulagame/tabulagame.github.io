@@ -152,9 +152,12 @@ const arrow = '<i class="arr"></i>';
 // The room always fills the whole window. It scales by whole numbers so pixels stay square;
 // on screens wider or taller than 16:9 the walls and floor simply continue.
 let scale = 4;
+let booted = false; // set by boot(), once the window has a size
 let homeLift = 0; // phones: how far the room is pushed down on the home screen, in scene pixels
 function layout() {
   const vw = window.innerWidth, vh = window.innerHeight;
+  // Before boot, or while the window has no size (a hidden tab), there is nothing to draw at.
+  if (!booted || !vw || !vh) return;
   const tall = vw / vh < 1.15; // phones and tall windows: room sits near the top, dialog below it
   document.body.classList.toggle('stack', tall);
   let s = tall ? vw / 200 : Math.min(vw / W, vh / H);
@@ -941,10 +944,28 @@ $('#home-panel').addEventListener('focusout', () => hoverSeat(null));
 
 Scene.sound = (name, arg) => Sound.play(name, arg);
 Scene.setRoom(savedRoom);
-Scene.init(canvas);
-Scene.setPanel(panel);
-layout();
-renderHome();
-renderHud();
-// The pixel fonts change the button's height once they load, so pin the home screen again.
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHome);
+// Start once the window has a real size. A page opened in a hidden or background tab, or in an
+// in-app browser that is still sizing itself, can report 0x0 at first, and the room can't be
+// drawn at that size. So wait for a resize (checking every so often too, in case none comes).
+function boot() {
+  booted = true;
+  Scene.init(canvas);
+  Scene.setPanel(panel);
+  layout();
+  renderHome();
+  renderHud();
+  // The pixel fonts change the button's height once they load, so pin the home screen again.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHome);
+}
+const hasSize = () => window.innerWidth > 0 && window.innerHeight > 0;
+if (hasSize()) boot();
+else {
+  const wait = () => {
+    if (booted || !hasSize()) return;
+    window.removeEventListener('resize', wait);
+    clearInterval(poll);
+    boot();
+  };
+  const poll = setInterval(wait, 250);
+  window.addEventListener('resize', wait);
+}
