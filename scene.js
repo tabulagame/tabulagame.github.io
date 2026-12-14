@@ -944,6 +944,7 @@ const Scene = {
     this.seatGlow += Math.max(-dt * 6, Math.min(dt * 6, (this.homeSeat ? 1 : 0) - this.seatGlow));
     if (this.homeSeat) this.lastSeat = this.homeSeat;
     this.actors.forEach((a) => a.update(dt));
+    if (typeof Butler !== 'undefined') Butler.update(dt);
     this.particles = this.particles.filter((p) => (p.life -= dt) > 0);
     this.particles.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; });
     if (this.onAllSeated && this.actors.length && this.actors.every((a) => a.state === 'seated')) {
@@ -969,6 +970,9 @@ const Scene = {
       lamp(g, 98, 22, t, 1); lamp(g, 158, 22, t, 2); drawFlame(g, 35, 105, t, 5);
       if (v.OX > 40) { lamp(g, -44, 22, t, 3); lamp(g, 296, 22, t, 4); }
     }
+
+    // the butler waits in the back-right corner on the home screen (butler.js)
+    if (typeof Butler !== 'undefined') Butler.draw(g, t, 'base');
 
     const walkers = this.actors.filter((a) => a.state === 'walking');
     walkers.filter((a) => a.y < 72).sort((a, b) => a.y - b.y).forEach((a) => a.draw(g, t));
@@ -1051,6 +1055,7 @@ const Scene = {
       }
       g.restore();
     }
+    if (typeof Butler !== 'undefined') Butler.draw(g, t, 'light');
     // vignette toward the screen edges
     const L = -v.OX, T = -v.OY;
     for (let i = 0; i < 4; i++) {

@@ -295,6 +295,7 @@ const Sound = {
     hobbes: { base: 300, wave: 'square', spread: 0.12 },
     mill: { base: 430, wave: 'square', spread: 0.16 },
     confucius: { base: 250, wave: 'square', spread: 0.1 },
+    butler: { base: 210, wave: 'square', spread: 0.07 },
   },
   voice(who, ch) {
     if (!this.ctx || !this.sfxOn) return;

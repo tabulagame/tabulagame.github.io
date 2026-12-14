@@ -343,6 +343,7 @@ function renderHome() {
 const CARD_AT = { left: [66, 80], back: [128, 52], right: [190, 80] };
 function positionHome() {
   if (!homeEl || homeEl.classList.contains('gone')) return;
+  positionButler();
   homeEl.querySelectorAll('.place-card').forEach((el) => {
     const [x, y] = CARD_AT[el.dataset.seat];
     const p = Scene.toScreen(x, y);
@@ -379,6 +380,60 @@ function dropHomeLift() {
   requestAnimationFrame(step);
 }
 
+/* ============ THE BUTLER ============ */
+// He waits in the back-right corner of the home screen (butler.js). Click him for the fun fact
+// of the day, typed into a speech bubble to his left; click again, or anywhere else, to close it.
+const butlerBtn = $('#butler-btn'), butlerBubble = $('#butler-bubble');
+let butlerTyping = null;
+function positionButler() {
+  if (typeof Butler === 'undefined') return;
+  Butler.place();
+  const b = Butler.box();
+  Object.assign(butlerBtn.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
+  if (butlerBubble.hidden) return;
+  // the bubble's right edge sits just left of him, its tail at his head, kept on screen
+  butlerBubble.style.maxWidth = `${Math.max(160, Math.min(360, b.left - 24))}px`;
+  const head = b.top + b.height * 0.28;
+  const h = butlerBubble.offsetHeight;
+  const top = Math.max(10 + h / 2, Math.min(window.innerHeight - 10 - h / 2, head));
+  butlerBubble.style.left = `${Math.round(b.left - 6)}px`;
+  butlerBubble.style.top = `${Math.round(top)}px`;
+  butlerBubble.style.setProperty('--tail', `${Math.round(h / 2 + head - top)}px`);
+}
+function openButler() {
+  if (S.phase !== 'home' || Butler.state !== 'home') return;
+  Sound.unlock();
+  Sound.play('click');
+  if (isTyping()) typing.finish();
+  butlerBubble.innerHTML = `<div class="bb-kicker">Fun fact of the day</div><p data-type>${esc(Butler.fact())}</p>`;
+  butlerBubble.hidden = false;
+  butlerBubble.classList.remove('pop'); void butlerBubble.offsetWidth; butlerBubble.classList.add('pop');
+  Butler.open = true;
+  Butler.markRead();
+  butlerBtn.setAttribute('aria-expanded', 'true');
+  positionButler();
+  butlerTyping = typeIn(butlerBubble, { voice: 'butler', cps: 60 });
+}
+function closeButler() {
+  if (typeof Butler === 'undefined' || !Butler.open) return;
+  if (typing && typing === butlerTyping) stopTyping();
+  butlerTyping = null;
+  Butler.open = false;
+  butlerBubble.hidden = true;
+  butlerBtn.setAttribute('aria-expanded', 'false');
+}
+if (typeof Butler !== 'undefined') {
+  butlerBtn.addEventListener('click', () => { if (Butler.open) closeButler(); else openButler(); });
+  butlerBtn.addEventListener('pointerenter', () => { if (Butler.state === 'home') { Butler.hover = true; Sound.play('hover'); } });
+  butlerBtn.addEventListener('pointerleave', () => { Butler.hover = false; });
+  butlerBubble.addEventListener('click', () => { if (isTyping() && typing === butlerTyping) typing.finish(); else closeButler(); });
+  // a press anywhere else closes the bubble
+  document.addEventListener('pointerdown', (e) => {
+    if (Butler.open && !butlerBtn.contains(e.target) && !butlerBubble.contains(e.target)) closeButler();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeButler(); });
+} else butlerBtn.hidden = true;
+
 // Hovering a place card lights that guest's empty chair.
 function hoverSeat(seat) {
   if (Scene.homeSeat === seat) return;
@@ -395,6 +450,8 @@ function begin() {
   Sound.play('begin');
   Sound.enterRoom();
   homeEl.classList.add('leaving');
+  // the butler snuffs his candle and walks off into the dark
+  if (typeof Butler !== 'undefined') { closeButler(); Butler.leave(); }
   setTimeout(() => Sound.play('whoosh'), 120);
   Scene.homeSeat = null;
   dropHomeLift();
