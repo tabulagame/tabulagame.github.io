@@ -614,6 +614,10 @@ modal.addEventListener('click', (e) => {
   if (act === 'arch-side') location.href = `${location.pathname}?side=${b.dataset.n}`;
   if (act === 'replay') { delete save.days[todayKey]; writeSave(); location.reload(); }
   if (act === 'archive') openArchive();
+  if (act === 'feedback') openFeedback();
+  if (act === 'fb-topic') pickFbTopic(b);
+  if (act === 'fb-mail' && fbMail) fbMail();
+  if (act === 'fb-back') showResults(true);
   if (act === 'arch-close') { if (S.phase === 'results') showResults(true); else closeModal(); }
   if (act === 'arch-table') { const n = +b.dataset.n; location.href = location.pathname + (n === liveNo ? '' : `?no=${n}`); }
   if (act === 'room') pickRoom(b.dataset.room);
@@ -841,6 +845,93 @@ function fallbackCopy(text, done) {
   ta.remove();
 }
 
+/* ============ FEEDBACK ============ */
+// A short form, opened from the home screen and from the verdict. Notes are sent through Web3Forms
+// (web3forms.com), which forwards them to FEEDBACK_EMAIL. Its access key only lets people send to that
+// inbox, so it's fine in public code. With no key, or if sending fails, the note opens in the player's
+// own email app instead. The table, score and screen size go along, so a note about a ruling has its context.
+const FEEDBACK_EMAIL = 'tabuladaily@gmail.com';
+const FEEDBACK_KEY = ''; // the Web3Forms access key
+const FB_TOPICS = ['A ruling', 'A bug', 'An idea', 'Something else'];
+let fbTopic = '';
+let fbMail = null; // sends the note by email instead, if the form can't
+function feedbackContext() {
+  const where = sideNo ? `Side table ${sideNo} (${day.edition})` : `No. ${dayNo}`;
+  const lines = [`Table: ${where}${isArchive ? ' · archive' : ''}${devPlay ? ' · dev' : ''} · ${panel.map((p) => T(p.id).short).join(' / ')}`];
+  if (S.rounds.length) {
+    const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
+    lines.push(`Score: ${score}/${S.rounds.length * panel.length}`);
+    S.rounds.forEach((r, i) => {
+      lines.push(`D${i + 1} ${day.dilemmas[i].title}: you ${r.you} · ${panel.map((p) => `${T(p.id).short} guessed ${r.preds[p.id]}, ruled ${r.rulings[p.id]}`).join(' · ')}`);
+    });
+  } else {
+    lines.push(`Screen: ${S.phase}`);
+  }
+  lines.push(`Device: ${TOUCH ? 'touch' : 'mouse'} · ${window.innerWidth}×${window.innerHeight}`);
+  return lines.join('\n');
+}
+function openFeedback() {
+  Sound.unlock();
+  fbTopic = '';
+  const close = S.phase === 'results' ? 'fb-back' : 'close';
+  openModal(`
+    <button class="x" data-act="${close}" aria-label="Close">✕</button>
+    <h2 class="howto-h">Feedback</h2>
+    <p class="howto-p">A ruling you'd argue with, a bug, an idea for the table: every note is read.</p>
+    <form class="fb-form" id="fb-form" autocomplete="off">
+      <div class="fb-topics" role="group" aria-label="What is it about?">${FB_TOPICS.map((t) => `<button type="button" class="fb-topic" data-act="fb-topic" data-t="${t}" aria-pressed="false">${t}</button>`).join('')}</div>
+      <textarea class="dev-input fb-text" id="fb-text" maxlength="3000" rows="5" aria-label="Your feedback" placeholder="What's on your mind?"></textarea>
+      <input class="dev-input fb-email" id="fb-email" type="email" inputmode="email" maxlength="120" aria-label="Your email (optional)" placeholder="Email, if you'd like a reply (optional)">
+      <input class="fb-hp" id="fb-hp" type="text" name="botcheck" tabindex="-1" aria-hidden="true">
+      <p class="fb-note">${S.rounds.length ? 'Your table and score are sent with it.' : 'The table you\'re on is sent with it.'} Or write to <a href="mailto:${FEEDBACK_EMAIL}">${FEEDBACK_EMAIL}</a>.</p>
+      <p class="dev-msg" id="fb-msg" role="alert"></p>
+      <div class="d-foot"><span></span><button class="btn" type="submit" id="fb-send">Send</button></div>
+    </form>`, 'dev-card fb-card');
+  $('#fb-form').addEventListener('submit', (e) => { e.preventDefault(); sendFeedback(); });
+  if (!TOUCH) setTimeout(() => { const t = $('#fb-text'); if (t) t.focus(); }, 50);
+}
+function pickFbTopic(b) {
+  fbTopic = fbTopic === b.dataset.t ? '' : b.dataset.t;
+  Sound.play('click');
+  modal.querySelectorAll('.fb-topic').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === fbTopic)));
+}
+async function sendFeedback() {
+  const text = $('#fb-text'), msg = $('#fb-msg'), btn = $('#fb-send');
+  const note = text.value.trim();
+  if (note.length < 3) { msg.textContent = 'Write a few words first.'; text.focus(); return; }
+  if ($('#fb-hp').value) return; // a bot filled the hidden field
+  const email = $('#fb-email').value.trim();
+  const subject = `Tabula feedback${fbTopic ? `: ${fbTopic.toLowerCase()}` : ''} · ${sideNo ? `side ${sideNo}` : `No. ${dayNo}`}`;
+  const body = `${note}\n\n---\n${feedbackContext()}`;
+  const viaMail = () => {
+    location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = 'Opening your email app. If nothing opens, write to ' + FEEDBACK_EMAIL + '.';
+  };
+  fbMail = viaMail;
+  if (!FEEDBACK_KEY) { viaMail(); return; }
+  btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: FEEDBACK_KEY, subject, from_name: 'Tabula player', ...(email ? { email } : {}), message: body }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.success) throw new Error(out.message || res.status);
+    track('feedback-sent');
+    Sound.play('fanfare');
+    modal.querySelector('.modal-card').innerHTML = `
+      <button class="x" data-act="${S.phase === 'results' ? 'fb-back' : 'close'}" aria-label="Close">✕</button>
+      <h2 class="howto-h">Thank you</h2>
+      <p class="howto-p">Your note is on its way to the table.${email ? ' If it needs an answer, you\'ll hear back.' : ''}</p>
+      <div class="d-foot"><span></span><button class="btn" data-act="${S.phase === 'results' ? 'fb-back' : 'close'}">Back</button></div>`;
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Send';
+    msg.innerHTML = `That didn't go through. <button type="button" class="link-btn fb-mail" data-act="fb-mail">Send it by email instead</button>`;
+    fbMail = viaMail;
+  }
+}
+
 function showResults(quiet = false) {
   const total = S.rounds.length * panel.length;
   const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
@@ -868,7 +959,10 @@ function showResults(quiet = false) {
         <button class="btn btn-ghost" data-act="archive">Archive</button>
         <button class="btn btn-ghost" data-act="home">${isArchive || sideNo ? 'Today' : 'Home'}</button>
       </div>
-      ${devPlay || isArchive ? '<button class="link-btn" data-act="replay">Play this table again</button>' : ''}
+      <div class="res-links">
+        <button class="link-btn" data-act="feedback">Send feedback</button>
+        ${devPlay || isArchive ? '<button class="link-btn" data-act="replay">Play this table again</button>' : ''}
+      </div>
     </div>`, 'res-card');
   if (quiet) return tickCountdown();
   Sound.play('fanfare');
@@ -932,6 +1026,7 @@ skipHint.addEventListener('click', () => Scene.skipWalkIn());
 $('#begin-btn').addEventListener('click', begin);
 $('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
 $('#archive-btn').addEventListener('click', () => { Sound.play('click'); openArchive(); });
+$('#feedback-btn').addEventListener('click', () => { Sound.play('click'); openFeedback(); });
 // Dev button in the top-left corner: shows which table a dev session is playing.
 if (devPlay) { $('#dev-btn').textContent = devSide ? `Dev · Side ${devSide}` : `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
