@@ -5,6 +5,9 @@
 // they start again from No. 1. Past tables can be played from the Archive.
 const DAILY = true;
 const LAUNCH = new Date(2026, 11, 9); // the date of table No. 1
+// Fridays also get a second, lighter "side table" (SIDES in content.js), each with its own ribbon.
+// Side table No. 1 is on SIDE_LAUNCH, No. 2 the Friday after, and so on; they cycle once they run out.
+const SIDE_LAUNCH = new Date(2026, 11, 18);
 const SAVE_KEY = 'tabula.v1';
 const SEAT_ORDER = ['left', 'back', 'right'];
 
@@ -20,45 +23,68 @@ const devTable = (() => {
   const n = parseInt(new URLSearchParams(location.search).get('table'), 10);
   return n >= 1 && n <= DAYS.length ? n : 0;
 })();
+// ?table=sN plays Friday side table N in dev mode.
+const devSide = (() => {
+  if (!devUnlocked) return 0;
+  const m = /^s(\d+)$/i.exec(new URLSearchParams(location.search).get('table') || '');
+  const n = m ? +m[1] : 0;
+  return n >= 1 && n <= SIDES.length ? n : 0;
+})();
+const devPlay = !!(devTable || devSide); // dev plays are never saved or counted
 
 /* ============ DATE + SAVE ============ */
 const today = new Date();
 const liveNo = DAILY ? Math.max(1, Math.round((startOfDay(today) - LAUNCH) / 864e5) + 1) : 1;
+// The latest side table that has opened (0 before the first Friday), and whether today is a side-table Friday.
+const sinceSide = Math.round((startOfDay(today) - SIDE_LAUNCH) / 864e5);
+const liveSideNo = DAILY && sinceSide >= 0 ? Math.floor(sinceSide / 7) + 1 : 0;
+const sideToday = liveSideNo > 0 && today.getDay() === 5;
+// ?side=N plays side table N once its Friday has come. Played on a later day, it's an archive play.
+const pubSide = (() => {
+  if (devPlay) return 0;
+  const n = parseInt(new URLSearchParams(location.search).get('side'), 10);
+  return n >= 1 && n <= liveSideNo ? n : 0;
+})();
+const sideNo = devSide || pubSide;
+const sideArchive = !!pubSide && !(pubSide === liveSideNo && sideToday);
 // An archive table: ?no=N plays any table before today's. Future tables stay locked (dev mode aside).
 const archiveNo = (() => {
-  if (devTable) return 0;
+  if (devPlay || sideNo) return 0;
   const n = parseInt(new URLSearchParams(location.search).get('no'), 10);
   return n >= 1 && n < liveNo ? n : 0;
 })();
 const dayNo = devTable || archiveNo || liveNo;
 // Every result is saved under its table number, so each table is played once.
-const todayKey = devTable ? `dev-${devTable}` : `table-${dayNo}`;
+const todayKey = devTable ? `dev-${devTable}` : devSide ? `dev-s${devSide}` : sideNo ? `side-${sideNo}` : `table-${dayNo}`;
 const tableFor = (no) => DAYS[(no - 1) % DAYS.length];
+const sideFor = (no) => SIDES[(no - 1) % SIDES.length];
+const isArchive = !!(archiveNo || sideArchive);
 
 // Counts a started or finished table on the GoatCounter dashboard (tabula.goatcounter.com).
 // Dev-mode tables are never counted, and nothing breaks if an ad blocker stops the counter.
 function track(what) {
-  if (devTable) return;
-  const name = (archiveNo ? 'archive-' : '') + what;
+  if (devPlay) return;
+  const name = (isArchive ? 'archive-' : '') + (sideNo ? 'side-' : '') + what;
   try {
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: `Tabula No. ${dayNo}`, event: true });
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: sideNo ? `Tabula side table ${sideNo}` : `Tabula No. ${dayNo}`, event: true });
   } catch (e) { /* ignore */ }
 }
-const day = tableFor(dayNo);
+const day = sideNo ? sideFor(sideNo) : tableFor(dayNo);
 const panel = SEAT_ORDER.map((s) => day.panel.find((p) => p.seat === s)).filter(Boolean);
 
 function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 function tableDate(no) { const d = new Date(LAUNCH); d.setDate(d.getDate() + no - 1); return d; }
+function sideDate(no) { const d = new Date(SIDE_LAUNCH); d.setDate(d.getDate() + 7 * (no - 1)); return d; }
 function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
 function loadSave() {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.days) return s; } catch (e) { /* ignore */ }
   return { days: {} };
 }
-function writeSave() { if (devTable) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
-let save = devTable ? { days: {} } : loadSave();
+function writeSave() { if (devPlay) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
+let save = devPlay ? { days: {} } : loadSave();
 // Early saves were keyed by date and were all table No. 1. Re-key them so they still count.
-if (!devTable) {
+if (!devPlay) {
   Object.keys(save.days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k)).forEach((k) => {
     const rec = save.days[k];
     delete save.days[k];
@@ -254,8 +280,11 @@ function positionTags() {
 /* ============ HOME ============ */
 // The home screen is the room itself: the table glows, a place card stands at each empty
 // chair, and the big button sits over your own chair.
+// A tiny pixel star (the same one as the edition ribbon) for side-table links; the pixel font has no ★.
+const PX_STAR = '<i class="px-star"><svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M3 0h1v2H3zM0 2h7v1H0zM1 3h5v1H1zM2 4h3v1H2zM1 5h2v1H1zM4 5h2v1H4zM0 6h2v1H0zM5 6h2v1H5z"/></svg></i>';
 function renderHome() {
-  $('#home-no').textContent = dayNo;
+  $('#home-kind').textContent = sideNo ? 'Friday side table' : 'No.';
+  $('#home-no').textContent = sideNo || dayNo;
   // Special editions (e.g. No. 29, America) stamp a tag on the logo and bring their own tagline.
   const tag = $('#edition-tag');
   tag.hidden = !day.edition;
@@ -264,7 +293,7 @@ function renderHome() {
     tag.innerHTML = `<i class="et-star"><svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M3 0h1v2H3zM0 2h7v1H0zM1 3h5v1H1zM2 4h3v1H2zM1 5h2v1H1zM4 5h2v1H4zM0 6h2v1H0zM5 6h2v1H5z"/></svg></i>${esc(day.edition)}`;
   }
   if (day.tagline) $('#tagline').textContent = day.tagline;
-  const date = (archiveNo ? tableDate(dayNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  const date = (archiveNo ? tableDate(dayNo) : sideArchive ? sideDate(sideNo) : today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#home-panel').innerHTML = panel.map((p, i) => `
     <button class="place-card" data-about="${p.id}" data-seat="${p.seat}" style="--c:${T(p.id).color};--i:${i}" title="About ${esc(T(p.id).name)}">
       <span class="pc-fold"></span>
@@ -276,12 +305,21 @@ function renderHome() {
   const rec = save.days[todayKey];
   const meta = $('#home-meta');
   if (rec) {
-    meta.innerHTML = archiveNo || devTable
+    meta.innerHTML = isArchive || devPlay
       ? `${date} · you predicted <b>${scoreOf(rec)}</b>`
       : `You predicted <b>${scoreOf(rec)}</b> · next table in <b class="countdown">--:--:--</b>`;
   } else {
-    meta.innerHTML = `${archiveNo ? 'From the archive · ' : ''}${date} · 3 dilemmas · about 4 min`;
+    meta.innerHTML = `${isArchive ? 'From the archive · ' : ''}${date} · 3 dilemmas · about 4 min`;
   }
+  // Fridays: a link from the main table to the side table, and back again.
+  const sideLink = $('#home-side');
+  if (sideNo && !devPlay) {
+    sideLink.innerHTML = `<a class="side-link" href="${location.pathname}">Back to today's main table</a>`;
+  } else if (sideToday && !sideNo && !archiveNo && !devPlay) {
+    const done = save.days[`side-${liveSideNo}`];
+    sideLink.innerHTML = `<a class="side-link side-new" href="?side=${liveSideNo}">${PX_STAR}Friday side table: ${esc(sideFor(liveSideNo).edition)}${done ? ' · played' : ''}</a>`;
+  } else sideLink.innerHTML = '';
+  sideLink.hidden = !sideLink.innerHTML;
   $('#begin-btn').textContent = rec ? 'Return to the table' : 'Take your seat';
 
   const played = Object.keys(save.days).length;
@@ -524,8 +562,8 @@ dialog.addEventListener('click', (e) => {
       S.q++; S.phase = 'answer'; S.you = null; S.preds = {};
       renderDialog();
     } else {
-      save.days[todayKey] = { no: dayNo, date: dateKey(today), rounds: S.rounds };
-      if (archiveNo) save.days[todayKey].archive = true;
+      save.days[todayKey] = sideNo ? { side: sideNo, date: dateKey(today), rounds: S.rounds } : { no: dayNo, date: dateKey(today), rounds: S.rounds };
+      if (isArchive) save.days[todayKey].archive = true;
       writeSave();
       track('finished');
       S.phase = 'results';
@@ -568,7 +606,9 @@ modal.addEventListener('click', (e) => {
   const act = b.dataset.act;
   if (act === 'close') closeModal();
   if (act === 'share') share(b);
-  if (act === 'home') { if (devTable) location.reload(); else location.href = location.pathname; }
+  if (act === 'home') { if (devPlay) location.reload(); else location.href = location.pathname; }
+  if (act === 'side') location.href = `${location.pathname}?side=${liveSideNo}`;
+  if (act === 'arch-side') location.href = `${location.pathname}?side=${b.dataset.n}`;
   if (act === 'replay') { delete save.days[todayKey]; writeSave(); location.reload(); }
   if (act === 'archive') openArchive();
   if (act === 'arch-close') { if (S.phase === 'results') showResults(true); else closeModal(); }
@@ -590,6 +630,8 @@ function openArchive() {
   Sound.unlock();
   const nos = [];
   for (let n = liveNo; n >= 1; n--) nos.push(n);
+  const sides = [];
+  for (let n = liveSideNo; n >= 1; n--) sides.push(n);
   const close = S.phase === 'results' ? 'arch-close' : 'close';
   openModal(`
     <button class="x" data-act="${close}" aria-label="Close">✕</button>
@@ -599,14 +641,28 @@ function openArchive() {
       const rec = save.days[`table-${n}`];
       const names = SEAT_ORDER.map((seat) => tableFor(n).panel.find((p) => p.seat === seat)).filter(Boolean).map((p) => esc(T(p.id).short)).join(' · ');
       return `
-      <button class="dev-table arch-table ${n === dayNo && !devTable ? 'on' : ''}" data-act="arch-table" data-n="${n}">
+      <button class="dev-table arch-table ${n === dayNo && !devPlay && !sideNo ? 'on' : ''}" data-act="arch-table" data-n="${n}">
         <b>No. ${n}${n === liveNo ? ' · Today' : ''}</b>
         <span class="arch-date">${tableDate(n).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
         <span>${names}</span>
         <span class="arch-status ${rec ? 'done' : ''}">${rec ? `Played · ${scoreOf(rec)}` : 'Not played yet'}</span>
       </button>`;
     }).join('')}
-    </div>`, 'dev-card arch-card');
+    </div>
+    ${liveSideNo ? `<h3 class="arch-h">${PX_STAR}Friday side tables</h3>
+    <div class="dev-tables arch-tables">${sides.map((n) => {
+      const rec = save.days[`side-${n}`];
+      const d = sideFor(n);
+      const names = SEAT_ORDER.map((seat) => d.panel.find((p) => p.seat === seat)).filter(Boolean).map((p) => esc(T(p.id).short)).join(' · ');
+      return `
+      <button class="dev-table arch-table ${n === sideNo && !devPlay ? 'on' : ''}" data-act="arch-side" data-n="${n}">
+        <b>${esc(d.edition)}${n === liveSideNo && sideToday ? ' · Today' : ''}</b>
+        <span class="arch-date">${sideDate(n).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+        <span>${names}</span>
+        <span class="arch-status ${rec ? 'done' : ''}">${rec ? `Played · ${scoreOf(rec)}` : 'Not played yet'}</span>
+      </button>`;
+    }).join('')}
+    </div>` : ''}`, 'dev-card arch-card');
 }
 
 /* ============ ROOM PICKER ============ */
@@ -661,8 +717,14 @@ function openDev() {
     <h2 class="howto-h">Dev · choose a table</h2>
     <p class="howto-p">Plays here are not saved.${DAILY ? '' : ' Players see table No. 1 until daily tables are switched on (DAILY in game.js).'}</p>
     <div class="dev-tables">${DAYS.map((d, i) => `
-      <button class="dev-table ${i + 1 === dayNo ? 'on' : ''}" data-act="dev-table" data-n="${i + 1}">
+      <button class="dev-table ${i + 1 === dayNo && !sideNo ? 'on' : ''}" data-act="dev-table" data-n="${i + 1}">
         <b>No. ${i + 1}</b><span>${d.panel.map((p) => esc(T(p.id).short)).join(' · ')}</span>
+      </button>`).join('')}
+    </div>
+    <h3 class="arch-h">${PX_STAR}Friday side tables</h3>
+    <div class="dev-tables">${SIDES.map((d, i) => `
+      <button class="dev-table ${i + 1 === sideNo ? 'on' : ''}" data-act="dev-table" data-n="s${i + 1}">
+        <b>Side ${i + 1} · ${esc(d.edition)}</b><span>${sideDate(i + 1).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${d.panel.map((p) => esc(T(p.id).short)).join(' · ')}</span>
       </button>`).join('')}
     </div>
     <div class="d-foot"><button class="link-btn" data-act="dev-lock">Lock dev mode</button><button class="btn btn-ghost" data-act="dev-live">Back to the live table</button></div>`, 'dev-card');
@@ -737,13 +799,14 @@ function openHowTo() {
       <li class="pre"><b>Predict each thinker.</b> How would Hobbes rule? What about Confucius?</li>
       <li class="pre"><b>Hear the table.</b> Each thinker explains their ruling, with the source it comes from.</li>
     </ol>
-    <p class="howto-p" data-type>Three dilemmas a night. Over time, Tabula finds your philosophical twin: the thinker you agree with most.</p>
+    <p class="howto-p" data-type>Three dilemmas a night, plus a lighter side table every Friday. Over time, Tabula finds your philosophical twin: the thinker you agree with most.</p>
     <div class="d-foot"><span></span><button class="btn" data-act="close">Got it</button></div>`);
   typeIn(modal);
 }
 
 function shareText() {
-  const lines = [`🏛️ TABULA No. ${dayNo}${day.edition === 'America' ? ' · 🇺🇸 America' : day.edition ? ` · ${day.edition}` : ''}`];
+  const ed = day.edition === 'America' ? ' · 🇺🇸 America' : day.edition ? ` · ★ ${day.edition}` : '';
+  const lines = [sideNo ? `🏛️ TABULA · Friday side table${ed}` : `🏛️ TABULA No. ${dayNo}${ed}`];
   panel.forEach((p) => {
     const row = S.rounds.map((r) => (r.preds[p.id] === r.rulings[p.id] ? '🟩' : '🟥')).join('');
     lines.push(`${row} ${T(p.id).short}`);
@@ -783,7 +846,7 @@ function showResults(quiet = false) {
   const tonight = panel.map((p) => ({ id: p.id, n: S.rounds.filter((r) => r.rulings[p.id] === r.you).length }));
   openModal(`
     <div class="res">
-      <div class="d-kicker">Tabula No. ${dayNo} · Tonight's verdict</div>
+      <div class="d-kicker">${sideNo ? `Tabula · ${esc(day.edition)} side table` : `Tabula No. ${dayNo}`} · Tonight's verdict</div>
       <div class="res-score pre"><b>${score}</b><span>/ ${total}</span></div>
       <div class="res-rank" data-type>${rank}</div>
       <div class="res-grid">
@@ -792,15 +855,17 @@ function showResults(quiet = false) {
           <span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${S.rounds.length}</span></div>`).join('')}
       </div>
       ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
-      ${devTable ? '<div class="res-next pre">Dev mode: this result is not saved</div>'
-        : archiveNo ? `<div class="res-next pre">From the archive · today's table is No. ${liveNo}</div>`
+      ${devPlay ? '<div class="res-next pre">Dev mode: this result is not saved</div>'
+        : isArchive ? `<div class="res-next pre">From the archive · today's table is No. ${liveNo}</div>`
         : '<div class="res-next pre">Next table in <b class="countdown">--:--:--</b></div>'}
+      ${sideToday && !sideNo && !archiveNo && !devPlay && !save.days[`side-${liveSideNo}`]
+        ? `<button class="btn btn-ghost res-side pre" data-act="side">${PX_STAR}It's Friday: try the ${esc(sideFor(liveSideNo).edition)} side table</button>` : ''}
       <div class="res-actions pre">
         <button class="btn" data-act="share">Share</button>
         <button class="btn btn-ghost" data-act="archive">Archive</button>
-        <button class="btn btn-ghost" data-act="home">${archiveNo ? 'Today' : 'Home'}</button>
+        <button class="btn btn-ghost" data-act="home">${isArchive || sideNo ? 'Today' : 'Home'}</button>
       </div>
-      ${devTable || archiveNo ? '<button class="link-btn" data-act="replay">Play this table again</button>' : ''}
+      ${devPlay || isArchive ? '<button class="link-btn" data-act="replay">Play this table again</button>' : ''}
     </div>`, 'res-card');
   if (quiet) return tickCountdown();
   Sound.play('fanfare');
@@ -865,7 +930,7 @@ $('#begin-btn').addEventListener('click', begin);
 $('#howto-btn').addEventListener('click', () => { Sound.unlock(); openHowTo(); });
 $('#archive-btn').addEventListener('click', () => { Sound.play('click'); openArchive(); });
 // Dev button in the top-left corner: shows which table a dev session is playing.
-if (devTable) { $('#dev-btn').textContent = `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
+if (devPlay) { $('#dev-btn').textContent = devSide ? `Dev · Side ${devSide}` : `Dev · No. ${devTable}`; $('#dev-btn').classList.add('on'); }
 $('#dev-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openDev(); });
 $('#room-btn').addEventListener('click', () => { Sound.unlock(); Sound.play('click'); openRooms(); });
 $('#home-panel').addEventListener('click', (e) => { const b = e.target.closest('[data-about]'); if (b) { Sound.unlock(); openAbout(b.dataset.about); } });

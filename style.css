@@ -536,3 +536,23 @@ body.stack .about { flex-direction: column; }
   image-rendering: pixelated; transition: opacity 0.3s;
 }
 .secret-door:hover, .secret-door:focus-visible { opacity: 0.8; }
+
+/* ---------- Friday side tables ---------- */
+.logo-rule em { font-style: normal; }
+.home-side[hidden] { display: none; }
+.side-link {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--head); font-size: max(8px, calc(var(--u) * 1.7)); letter-spacing: 0.04em;
+  color: var(--parch); text-decoration: none; text-shadow: 0 2px 0 var(--ink);
+  padding: 0.75em 1em 0.85em; background: rgba(11, 8, 16, 0.55);
+  box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
+  transition: transform 0.12s steps(2);
+}
+.side-link:hover, .side-link:focus-visible { transform: translateY(-2px); color: var(--gold); outline: none; }
+.px-star { display: inline-grid; place-items: center; vertical-align: middle; width: 1.5em; height: 1.5em; margin-right: 0.6em; background: #c8323c; box-shadow: inset 0 -2px 0 0 #96222c; }
+.px-star svg { width: 0.9em; height: 0.9em; fill: #fbf6ec; display: block; }
+.side-link .px-star { margin-right: 0; }
+.side-new { background: rgba(200, 50, 60, 0.28); }
+.res-side { margin: 1.1em auto 0; display: block; }
+.arch-h { font-family: var(--head); font-weight: 400; font-size: 0.8em; color: var(--parch); margin: 1.4em 0 0.6em; }
+body.stack .side-link { font-size: 8px; }

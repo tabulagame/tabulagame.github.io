@@ -3,11 +3,11 @@
 const fs = require('fs');
 const path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'content.js'), 'utf8');
-const { THINKERS, DAYS } = new Function(src + '; return { THINKERS, DAYS };')();
+const { THINKERS, DAYS, SIDES } = new Function(src + '; return { THINKERS, DAYS, SIDES };')();
 let bad = 0;
 const fail = (...m) => { console.log('PROBLEM', ...m); bad++; };
-DAYS.forEach((d, i) => {
-  const no = i + 1;
+[...DAYS.map((d, i) => [d, i + 1]), ...SIDES.map((d, i) => [d, `Side ${i + 1}`])].forEach(([d, no]) => {
+  if (typeof no === 'string' && !d.edition) fail(no, 'side table needs an edition');
   const ids = d.panel.map((p) => p.id);
   if (d.panel.map((p) => p.seat).sort().join() !== 'back,left,right') fail(no, 'seats');
   ids.forEach((id) => { if (!THINKERS[id]) fail(no, 'unknown thinker', id); });
