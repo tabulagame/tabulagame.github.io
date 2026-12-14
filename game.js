@@ -381,7 +381,7 @@ function dropHomeLift() {
 }
 
 /* ============ THE BUTLER ============ */
-// He waits in the back-right corner of the home screen (butler.js). Click him for the fun fact
+// A hidden easter egg: he lurks in the dark back-right corner of the home screen (butler.js). Click him for the fun fact
 // of the day, typed into a speech bubble to his left; click again, or anywhere else, to close it.
 const butlerBtn = $('#butler-btn'), butlerBubble = $('#butler-bubble');
 let butlerTyping = null;
@@ -409,7 +409,6 @@ function openButler() {
   butlerBubble.hidden = false;
   butlerBubble.classList.remove('pop'); void butlerBubble.offsetWidth; butlerBubble.classList.add('pop');
   Butler.open = true;
-  Butler.markRead();
   butlerBtn.setAttribute('aria-expanded', 'true');
   positionButler();
   butlerTyping = typeIn(butlerBubble, { voice: 'butler', cps: 60 });
@@ -424,8 +423,6 @@ function closeButler() {
 }
 if (typeof Butler !== 'undefined') {
   butlerBtn.addEventListener('click', () => { if (Butler.open) closeButler(); else openButler(); });
-  butlerBtn.addEventListener('pointerenter', () => { if (Butler.state === 'home') { Butler.hover = true; Sound.play('hover'); } });
-  butlerBtn.addEventListener('pointerleave', () => { Butler.hover = false; });
   butlerBubble.addEventListener('click', () => { if (isTyping() && typing === butlerTyping) typing.finish(); else closeButler(); });
   // a press anywhere else closes the bubble
   document.addEventListener('pointerdown', (e) => {
@@ -450,7 +447,7 @@ function begin() {
   Sound.play('begin');
   Sound.enterRoom();
   homeEl.classList.add('leaving');
-  // the butler snuffs his candle and walks off into the dark
+  // the butler walks off into the dark
   if (typeof Butler !== 'undefined') { closeButler(); Butler.leave(); }
   setTimeout(() => Sound.play('whoosh'), 120);
   Scene.homeSeat = null;

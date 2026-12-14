@@ -971,8 +971,8 @@ const Scene = {
       if (v.OX > 40) { lamp(g, -44, 22, t, 3); lamp(g, 296, 22, t, 4); }
     }
 
-    // the butler waits in the back-right corner on the home screen (butler.js)
-    if (typeof Butler !== 'undefined') Butler.draw(g, t, 'base');
+    // the butler lurks in the dark back-right corner on the home screen (butler.js)
+    if (typeof Butler !== 'undefined') Butler.draw(g, t);
 
     const walkers = this.actors.filter((a) => a.state === 'walking');
     walkers.filter((a) => a.y < 72).sort((a, b) => a.y - b.y).forEach((a) => a.draw(g, t));
@@ -1055,7 +1055,6 @@ const Scene = {
       }
       g.restore();
     }
-    if (typeof Butler !== 'undefined') Butler.draw(g, t, 'light');
     // vignette toward the screen edges
     const L = -v.OX, T = -v.OY;
     for (let i = 0; i < 4; i++) {

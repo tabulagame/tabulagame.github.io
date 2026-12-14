@@ -1,9 +1,9 @@
 'use strict';
 
 /*
-  The butler. On the home screen he waits in the back-right corner of the room, holding a candle.
-  Click him and he shares the fun fact of the day in a speech bubble (a new fact every day).
-  When the player takes their seat he snuffs his candle and walks off into the dark.
+  The butler: a hidden easter egg. On the home screen he lurks in the dark back-right corner,
+  past the bust. Click him and he shares the fun fact of the day in a speech bubble (a new fact
+  every day). When the player takes their seat he walks off into the dark.
 
   scene.js calls Butler.update/draw if this file is loaded; game.js wires up the click and calls
   Butler.leave() from begin().
@@ -73,24 +73,51 @@ HD.butler = resolveHD({
       '......|....oW|Wo....|......',
       '......|.....o|KKo...|......',
     ] },
-    // the coat front with a white shirt-front and white gloves
+    // a slim coat front with a white shirt-front and white gloves
     coatFront: { rows: [
-      '......|...oTT|TTo...|......',
-      '......|.ooTWW|WWToo.|......',
-      '....oo|qRTWWW|WWWTRr|oo....',
-      '...oqq|RRTTWW|WWTTRR|rro...',
-      '..oqqR|RRRTTW|WTTRRR|Rrro..',
-      '..oqRR|oRRRTW|WTRRRo|RRro..',
-      '..oqRR|oqRRTW|WTRRro|RRro..',
-      '..oqRR|oqRRRT|TRRRro|RRro..',
-      '..oqRR|oqRRRU|URRRro|RRro..',
-      '..oqRR|oqRRRR|RRRRro|RRro..',
-      '..oqRR|oqRRRU|URRRro|Rrro..',
-      '..oWWW|oqRRRR|RRRRro|WWWo..',
-      '..oYYY|oqRRRR|RRRrro|YYyo..',
-      '..oYYy|oqRRRv|RRRrro|Yyyo..',
-      '...ooo|oqRRrv|vRrrro|ooo...',
-      '......|ovvvvv|vvvvvo|......',
+      '.........oTTTTo.........',
+      '.......ooTWWWWToo.......',
+      '.....oqRTWWWWWWTRro.....',
+      '....oqRRTTWWWWTTRRro....',
+      '....oqRoRRTWWTRRoRro....',
+      '....oqRoRRTWWTRRoRro....',
+      '....oqRoRRRTTRRRoRro....',
+      '....oqRoqRRUURRroRro....',
+      '....oqRoqRRRRRRroRro....',
+      '....oqRoqRRUURRroRro....',
+      '....oqRoqRRRRRRroRro....',
+      '....oWWoqRRRRRRroWWo....',
+      '....oYYoqRRRRRrroYyo....',
+      '....oYyoqRRvvRrroyyo....',
+      '....ooooqRrvvrrroooo....',
+      '.......ovvvvvvvvo.......',
+    ] },
+    // long thin legs (two rows longer than the thinkers')
+    legsStand: { rows: [
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '.......ofFFooFFFo.......',
+      '.......oooooooooo.......',
+    ] },
+    legsWalk: { rows: [
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNooLNo........',
+      '........oLNoofFo........',
+      '........oLNooooo........',
+      '.......ofFFo............',
+      '.......ooooo............',
     ] },
     sideCoat: { rows: [
       '......|....oT|To....|......',
@@ -103,12 +130,52 @@ HD.butler = resolveHD({
       '.....o|qRrqqr|RRRo..|......',
       '.....o|qRrqqr|RRUo..|......',
       '.....o|qRrqqr|RRRo..|......',
-      '....oq|qRrWWr|RRUo..|......',
-      '...oqR|qRoYYo|RRRo..|......',
-      '..oqRR|qRoyyo|RRRo..|......',
-      '..oqRr|RRRooR|RRRo..|......',
-      '...oqr|RRRRRR|RRro..|......',
-      '....ov|vvvvvv|vvvo..|......',
+      '.....o|qRrWWr|RRUo..|......',
+      '.....o|qRoYYo|RRRo..|......',
+      '.....o|qRoyyo|RRRo..|......',
+      '.....o|qRRooR|RRRo..|......',
+      '.....o|qRRRRR|RRro..|......',
+      '.....o|vvvvvv|vvvo..|......',
+    ] },
+    sideLegsStand: { rows: [
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|Fo....|......',
+      '......|..ofFF|FFo...|......',
+      '......|..oooo|ooo...|......',
+    ] },
+    sideLegsWalk: { rows: [
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|..oLLN|o.....|......',
+      '......|.oLLNo|LNo...|......',
+      '......|oLLNo.|oLNo..|......',
+      '.....o|LLNo..|.oLNo.|......',
+      '.....o|LNo...|..oLNo|......',
+      '....oL|No....|..oLLN|o.....',
+      '....oL|No....|..oLLN|Fo....',
+      '...ofF|Fo....|..ofFF|FFo...',
+      '...ooo|oo....|..oooo|ooo...',
+    ] },
+  },
+  poses: {
+    frontStand: { size: [24, 40], foot: [12, 39], layers: [
+      { part: 'coatFront', at: [0, 13] }, { part: 'legsStand', at: [0, 29] },
+      { part: 'collarFront', at: [0, 0] }, { part: 'headFront', at: [2, 0] },
+    ] },
+    sideStand: { size: [24, 40], foot: [12, 39], layers: [
+      { part: 'sideCoat', at: [0, 13] }, { part: 'sideLegsStand', at: [0, 29] },
+      { part: 'collarSide', at: [0, 0] }, { part: 'headSide', at: [2, 0] },
+    ] },
+    sideWalk: { size: [24, 40], foot: [12, 39], layers: [
+      { part: 'sideCoat', at: [0, 13] }, { part: 'sideLegsWalk', at: [0, 29] },
+      { part: 'collarSide', at: [0, 0] }, { part: 'headSide', at: [2, 0] },
     ] },
   },
 });
@@ -181,130 +248,81 @@ const BUTLER_FACTS = [
 ];
 
 const Butler = (() => {
-  const FOOT_Y = 63;                 // he stands on the floor just in front of the back wall
+  const FOOT_Y = 62;                 // he stands on the floor just in front of the back wall
   const EPOCH = new Date(2026, 11, 9);
   const dayNum = (d) => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
   const factNo = () => ((dayNum(new Date()) % BUTLER_FACTS.length) + BUTLER_FACTS.length) % BUTLER_FACTS.length;
-  const READ_KEY = 'tabula.butler';
-  const store = { get: () => { try { return localStorage.getItem(READ_KEY); } catch (e) { return null; } },
-    set: (v) => { try { localStorage.setItem(READ_KEY, v); } catch (e) { /* private mode */ } } };
 
   const B = {
     state: 'home',     // home -> leaving -> gone
-    x: 216,
-    hover: false,
+    x: 250,
     open: false,
-    candle: 1,         // 1 = lit, falls to 0 when he snuffs it
     leaveT: 0,
     walkX: 0,
-    read: store.get() === String(dayNum(new Date())),
 
     fact() { return BUTLER_FACTS[factNo()]; },
-    markRead() { this.read = true; store.set(String(dayNum(new Date()))); },
 
-    // Stay in the visible back-right corner: on phones the room's right edge is cropped.
+    // Tucked into the dark corner past the bust. Phones crop the room's right edge, so there
+    // he peeks in from the very edge of the screen.
     place() {
       const v = Scene.view;
-      this.x = Math.min(216, v.VW - v.OX - 16);
+      this.x = Math.min(250, v.VW - v.OX - 3);
     },
 
     leave() {
       if (this.state !== 'home') return;
       this.state = 'leaving';
       this.leaveT = 0;
-      this.hover = false;
-      // a puff of smoke as the candle goes out
-      const fx = this.x - 8, fy = FOOT_Y - 22;
-      for (let i = 0; i < 6; i++) Scene.particles.push({ x: fx + Math.random() * 2 - 1, y: fy - Math.random() * 2, vx: Math.random() * 6 - 3, vy: -6 - Math.random() * 8, life: 0.6 + Math.random() * 0.4 });
     },
 
     update(dt) {
       if (this.state === 'leaving') {
         this.leaveT += dt;
-        this.candle = Math.max(0, this.candle - dt * 6);
-        if (this.leaveT > 0.35) this.walkX += 30 * dt;
-        if (this.leaveT > 2.2) this.state = 'gone';
+        if (this.leaveT > 0.2) this.walkX += 30 * dt;
+        if (this.leaveT > 1.8) this.state = 'gone';
       }
     },
 
-    // How far into the dark he has gone: 0 = in his candlelight, 1 = vanished.
-    dark() { return this.state === 'leaving' ? Math.min(1, Math.max(0, (this.leaveT - 0.35) / 1.6)) : 0; },
+    // How far into the dark he has gone: 0 = standing, 1 = vanished.
+    dark() { return this.state === 'leaving' ? Math.min(1, Math.max(0, (this.leaveT - 0.2) / 1.4)) : 0; },
 
-    sprite(t, glow) {
+    sprite(t) {
       const blink = (t % 4.1) < 0.13;
-      if (this.state === 'leaving' && this.leaveT > 0.35) {
-        const f = Math.floor((this.leaveT - 0.35) / 0.14) % 4;
+      if (this.state === 'leaving' && this.leaveT > 0.2) {
+        const f = Math.floor((this.leaveT - 0.2) / 0.14) % 4;
         const body = f % 2 ? 'sideStand' : 'sideWalk';
         return { s: getSprite('butler', body, 'right', { blink }), body, facing: 'right', bob: f % 2 ? -1 : 0 };
       }
       const talk = this.open && typeof isTyping === 'function' && isTyping() && Math.floor(t * 9) % 2 === 0;
       const breath = Math.floor(t * 0.75) % 2 === 1;
-      return { s: getSprite('butler', 'frontStand', 'front', { blink, talk, breath, glow }), body: 'frontStand', facing: 'front', bob: 0 };
+      return { s: getSprite('butler', 'frontStand', 'front', { blink, talk, breath }), body: 'frontStand', facing: 'front', bob: 0 };
     },
 
-    // pass 'base': drawn with the room, before the lighting dims it.
-    // pass 'light': drawn over the dimmed room, where his own candle lights him up.
-    draw(g, t, pass) {
+    // Drawn with the room, before the lighting, so the home screen's darkness hides him.
+    // Walking off, he turns to a silhouette in steps, then fades out.
+    draw(g, t) {
       if (this.state === 'gone') return;
-      const glow = this.hover && this.state === 'home' ? '#f6efe0' : '';
-      const { s, body, facing, bob } = this.sprite(t, glow);
+      const { s, body, facing, bob } = this.sprite(t);
       const x = Math.round(this.x + this.walkX) - s.fx, y = FOOT_Y - s.fy + bob;
       const d = this.dark();
-      // walking off, he turns to a silhouette in steps, then fades out
       const fade = d < 0.6 ? 1 : 1 - Math.ceil(((d - 0.6) / 0.4) * 4) / 4;
       if (fade <= 0) return;
-      const shadow = Math.ceil(Math.min(1, d * 2) * 4) / 4;
-      if (pass === 'base') {
-        ellipse(g, Math.round(this.x + this.walkX), FOOT_Y, 7, 1, 'rgba(0,0,0,0.35)');
-        g.globalAlpha = fade;
-        g.drawImage(s, x, y);
-        if (shadow > 0) {
-          g.globalAlpha = fade * shadow;
-          g.drawImage(getSprite('butler', body, facing, { shadow: true }), x, y);
-        }
-        g.globalAlpha = 1;
-        return;
+      // half in shadow even while he waits, so he's easy to miss
+      const shadow = Math.max(0.5, Math.ceil(Math.min(1, d * 2) * 4) / 4);
+      ellipse(g, Math.round(this.x + this.walkX), FOOT_Y, 5, 1, 'rgba(0,0,0,0.35)');
+      g.globalAlpha = fade;
+      g.drawImage(s, x, y);
+      if (shadow > 0) {
+        g.globalAlpha = fade * shadow;
+        g.drawImage(getSprite('butler', body, facing, { shadow: true }), x, y);
       }
-      // the candle's light on him and on the wall behind
-      const lit = Math.ceil(this.candle * 4) / 4;
-      const room = Scene.light; // once the room's candles are lit he no longer needs his own glow
-      const k = lit * (1 - room);
-      if (k > 0.01) {
-        g.globalAlpha = 0.75 * k;
-        g.drawImage(s, x, y);
-        g.globalAlpha = 1;
-      }
-      if (this.state === 'home') {
-        // a brass chamberstick in his gloved hand
-        const hx = this.x - 9, hy = FOOT_Y - 12;
-        rect(g, hx - 2, hy, 5, 1, PX.goldDark); rect(g, hx - 2, hy - 1, 5, 1, PX.gold);
-        rect(g, hx - 1, hy - 6, 3, 5, PX.wax); rect(g, hx - 1, hy - 6, 1, 5, '#fff8e6');
-      }
-      if (lit > 0) {
-        const hx = this.x - 9, hy = FOOT_Y - 18;
-        const flick = Math.floor(t * 7) % 3;
-        g.save();
-        g.globalCompositeOperation = 'lighter';
-        [[18, 20], [12, 14], [7, 8]].forEach(([rx, ry], i) => ellipse(g, hx, hy, rx + (flick === i ? 1 : 0), ry, `rgba(255,150,60,${(0.05 * lit).toFixed(3)})`));
-        g.restore();
-        if (this.candle > 0.5) drawFlame(g, hx, hy, t, 3);
-      }
-      // until today's fact has been heard, a little "..." bubble bobs over his head
-      if (this.state === 'home' && !this.read && !this.open) {
-        const bx = this.x + 5, by = FOOT_Y - 44 + (Math.floor(t * 1.6) % 2 ? -1 : 0);
-        rect(g, bx - 1, by - 1, 11, 7, INK);
-        rect(g, bx, by, 9, 5, PX.parchment);
-        rect(g, bx, by + 4, 9, 1, PX.parchmentShade);
-        rect(g, bx - 1, by + 6, 3, 1, INK); rect(g, bx, by + 5, 1, 1, PX.parchment);
-        const dot = Math.floor(t * 2.5) % 4;
-        [0, 1, 2].forEach((i) => rect(g, bx + 2 + i * 2, by + 2 - (dot === i ? 1 : 0), 1, 1, INK));
-      }
+      g.globalAlpha = 1;
     },
 
     // Screen box of the butler, for the click target and the bubble.
     box() {
-      const a = Scene.toScreen(this.x - 9, FOOT_Y - 39);
-      const b = Scene.toScreen(this.x + 9, FOOT_Y + 1);
+      const a = Scene.toScreen(this.x - 8, FOOT_Y - 41);
+      const b = Scene.toScreen(this.x + 8, FOOT_Y + 1);
       return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y };
     },
   };
