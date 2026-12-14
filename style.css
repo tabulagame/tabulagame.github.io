@@ -577,3 +577,45 @@ body.stack .side-link { font-size: 8px; }
 .fb-form .dev-msg { margin: 0; min-height: 0; }
 .fb-form .d-foot { margin-top: 2px; }
 .fb-mail { margin: 0; font-size: 1em; color: var(--parch); }
+
+/* ---------- Tabula+ (premium.js) ---------- */
+.plus-btn[hidden] { display: none; }
+.plus-btn b, .plus-badge b { color: var(--gold); }
+.plus-btn.member { color: var(--gold); }
+.plus-card { max-width: 560px; }
+.plus-badge {
+  display: inline-block; font-family: var(--head); font-size: 10px; letter-spacing: 0.08em; color: var(--parch);
+  background: #2e2540; padding: 6px 8px 5px; margin-bottom: 12px; box-shadow: 0 0 0 3px var(--ink, #1a1420);
+}
+.plus-perks { list-style: none; padding: 0; margin: 14px 0 6px; display: grid; gap: 10px; }
+.plus-perk {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  background: #2e2540; padding: 10px 12px; box-shadow: 0 0 0 3px var(--ink, #1a1420);
+}
+.plus-perk b { color: #e8c060; }
+.plus-perk span { flex-basis: 100%; font-size: 0.85em; opacity: 0.85; }
+.plus-perk em {
+  font-style: normal; font-family: var(--head); font-size: 7px; letter-spacing: 0.06em; color: var(--ink);
+  background: var(--muted); padding: 3px 4px 2px;
+}
+.plus-perk.soon b { color: var(--parch); }
+.plus-go { margin-left: auto; color: var(--gold); font-size: 0.85em; }
+.plus-card .link-btn { margin-top: 0; }
+.plus-msg:empty { display: none; }
+.plus-msg { color: var(--gold-hi); }
+.plus-card .fb-note { margin-top: 10px; }
+.plus-code { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 0; }
+.plus-code span { color: var(--muted); }
+.plus-code code {
+  font-family: var(--head); font-size: 14px; letter-spacing: 0.1em; color: var(--gold-hi);
+  background: #1f182b; padding: 8px 10px 7px; box-shadow: 0 0 0 3px var(--ink, #1a1420), 0 0 0 5px #5a4a6a; user-select: all;
+}
+.plus-dev { display: flex; gap: 12px; flex-wrap: wrap; }
+.room-opt { position: relative; }
+.room-opt.locked img { filter: grayscale(0.7) brightness(0.6); }
+.room-lock {
+  position: absolute; top: 14px; right: 14px; font-style: normal; font-family: var(--head); font-size: 8px;
+  color: var(--ink); background: var(--gold); padding: 4px 5px 3px; box-shadow: 0 0 0 2px var(--ink, #1a1420);
+}
+body.stack .home-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+.nowrap { white-space: nowrap; }

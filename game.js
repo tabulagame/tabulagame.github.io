@@ -675,7 +675,7 @@ function openArchive() {
 /* ============ ROOM PICKER ============ */
 // The paintbrush in the top-left corner repaints the room. The choice is kept on this device.
 const ROOM_KEY = 'tabula.room';
-const savedRoom = (() => { try { const r = localStorage.getItem(ROOM_KEY); return ROOMS[r] ? r : 'library'; } catch (e) { return 'library'; } })();
+const savedRoom = (() => { try { const r = localStorage.getItem(ROOM_KEY); return ROOMS[r] && !Premium.roomLocked(r) ? r : 'library'; } catch (e) { return 'library'; } })();
 let roomNow = savedRoom;
 const roomPics = {};
 function openRooms() {
@@ -686,16 +686,19 @@ function openRooms() {
     <div class="rooms">${Object.keys(ROOMS).map((id) => {
       if (!roomPics[id]) roomPics[id] = Scene.preview(id).toDataURL();
       const r = ROOMS[id];
+      const locked = Premium.roomLocked(id);
       return `
-      <button class="room-opt ${id === roomNow ? 'on' : ''}" data-act="room" data-room="${id}" aria-pressed="${id === roomNow}">
+      <button class="room-opt ${id === roomNow ? 'on' : ''} ${locked ? 'locked' : ''}" data-act="room" data-room="${id}" aria-pressed="${id === roomNow}">
         <img src="${roomPics[id]}" alt="">
         <b>${esc(r.name)}</b><span>${esc(r.blurb)}</span>
+        ${locked ? `<i class="room-lock">${Premium.NAME}</i>` : ''}
       </button>`;
     }).join('')}
     </div>`, 'dev-card room-card');
 }
 function pickRoom(id) {
   if (!ROOMS[id]) return;
+  if (Premium.roomLocked(id)) { Premium.open('main', 'room'); return; }
   roomNow = id;
   try { localStorage.setItem(ROOM_KEY, id); } catch (e) { /* ignore */ }
   Scene.setRoom(id);
@@ -734,6 +737,7 @@ function openDev() {
         <b>Side ${i + 1} · ${esc(d.edition)}</b><span>${sideDate(i + 1).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${d.panel.map((p) => esc(T(p.id).short)).join(' · ')}</span>
       </button>`).join('')}
     </div>
+    ${Premium.devRow()}
     <div class="d-foot"><button class="link-btn" data-act="dev-lock">Lock dev mode</button><button class="btn btn-ghost" data-act="dev-live">Back to the live table</button></div>`, 'dev-card');
 }
 
@@ -1049,6 +1053,7 @@ function boot() {
   layout();
   renderHome();
   renderHud();
+  Premium.init();
   // The pixel fonts change the button's height once they load, so pin the home screen again.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHome);
 }

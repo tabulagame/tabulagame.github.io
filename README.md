@@ -31,6 +31,7 @@ There's nothing to build. Fonts load from Google Fonts.
 - `rooms.js`: the other rooms (the Stoa and the Pavilion). Each keeps the library's layout and swaps its palette and pieces; the paintbrush in the top-left corner picks one, saved on the device
 - `game.js`: daily logic, question flow, saving, results and share text
 - `guest.html`, `guest.js`, `guest.css`, `guests.js`: the Mystery Guest game (see below)
+- `premium.js`: Tabula+, the paid extras (honor system, no server). `STAGE` switches it off / teaser / live; `BUY_URL` is the Stripe Payment Link, which sends buyers back to `/?unlock=CODE`; `HASHES` holds the SHA-256 of each valid code; `PLUS_ROOMS` are the rooms it locks when live. Dev mode counts as Tabula+, and the dev panel can test other stages or show the game as a free player
 
 Visitor counts are on GoatCounter (tabula.goatcounter.com): page views, plus `started` and `finished` events for each table (`archive-started`/`archive-finished` for archive plays). Dev-mode tables and localhost are never counted.
 

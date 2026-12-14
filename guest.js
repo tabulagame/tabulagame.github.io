@@ -14,13 +14,14 @@ const ACCUSATIONS = 3;
 const WRONG_COST = 2;
 const DEV_FLAG = 'tabula.dev';
 const DEV_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841'; // same code as the main game
-// For now Mystery Guest is behind a password. Only its SHA-256 is kept here.
+// Mystery Guest is part of Tabula+ (premium.js). Until Tabula+ opens it is behind a password as well;
+// only its SHA-256 is kept here.
 const GUEST_KEY = 'tabula.guest.key';
 const GUEST_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841';
 
 const params = new URLSearchParams(location.search);
 const devUnlocked = (() => { try { return localStorage.getItem(DEV_FLAG) === '1'; } catch (e) { return false; } })();
-const guestUnlocked = () => { try { return devUnlocked || localStorage.getItem(GUEST_KEY) === '1'; } catch (e) { return devUnlocked; } };
+const guestUnlocked = () => { if (Premium.has()) return true; try { return localStorage.getItem(GUEST_KEY) === '1'; } catch (e) { return false; } };
 const devGuest = (() => {
   if (!devUnlocked) return 0;
   const n = parseInt(params.get('guest'), 10);
@@ -263,7 +264,7 @@ function centreRoom() {
 
 function begin() {
   if (S.phase !== 'home' || !guest) return;
-  if (!guestUnlocked()) { Sound.unlock(); Sound.play('click'); openLock(); return; }
+  if (!guestUnlocked()) { Sound.unlock(); Sound.play('click'); if (Premium.stage === 'off') openLock(); else Premium.open('main', 'guest'); return; }
   S.phase = 'entering'; // leaves 'home' at once, so the phone layout stops centring the room
   Sound.unlock();
   Sound.play('begin');
@@ -643,7 +644,7 @@ function openArchive() {
 
 /* ============ ROOM PICKER ============ */
 const ROOM_KEY = 'tabula.room';
-const savedRoom = (() => { try { const r = localStorage.getItem(ROOM_KEY); return ROOMS[r] ? r : 'library'; } catch (e) { return 'library'; } })();
+const savedRoom = (() => { try { const r = localStorage.getItem(ROOM_KEY); return ROOMS[r] && !Premium.roomLocked(r) ? r : 'library'; } catch (e) { return 'library'; } })();
 let roomNow = savedRoom;
 const roomPics = {};
 function openRooms() {
@@ -654,16 +655,19 @@ function openRooms() {
     <div class="rooms">${Object.keys(ROOMS).map((id) => {
       if (!roomPics[id]) roomPics[id] = Scene.preview(id).toDataURL();
       const r = ROOMS[id];
+      const locked = Premium.roomLocked(id);
       return `
-      <button class="room-opt ${id === roomNow ? 'on' : ''}" data-act="room" data-room="${id}" aria-pressed="${id === roomNow}">
+      <button class="room-opt ${id === roomNow ? 'on' : ''} ${locked ? 'locked' : ''}" data-act="room" data-room="${id}" aria-pressed="${id === roomNow}">
         <img src="${roomPics[id]}" alt="">
         <b>${esc(r.name)}</b><span>${esc(r.blurb)}</span>
+        ${locked ? `<i class="room-lock">${Premium.NAME}</i>` : ''}
       </button>`;
     }).join('')}
     </div>`, 'dev-card room-card');
 }
 function pickRoom(id) {
   if (!ROOMS[id]) return;
+  if (Premium.roomLocked(id)) { Premium.open('main', 'room'); return; }
   roomNow = id;
   try { localStorage.setItem(ROOM_KEY, id); } catch (e) { /* ignore */ }
   Scene.setRoom(id);
@@ -693,8 +697,9 @@ function openLock() {
 async function lockTry() {
   const input = $('#lock-code'), msg = $('#lock-msg');
   if (!input) return;
-  if (await sha256(input.value) === GUEST_HASH) {
-    try { localStorage.setItem(GUEST_KEY, '1'); } catch (e) { /* ignore */ }
+  const plus = await Premium.tryCode(input.value); // a Tabula+ code opens the door too
+  if (plus || await sha256(input.value) === GUEST_HASH) {
+    if (!plus) try { localStorage.setItem(GUEST_KEY, '1'); } catch (e) { /* ignore */ }
     track('unlocked');
     closeModal(true);
     Sound.play('fanfare');
@@ -733,6 +738,7 @@ function openDev() {
         <b>No. ${i + 1}</b><span>${esc(T(g.mystery).name)}</span><span class="arch-date">${guestDate(i + 1).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
       </button>`).join('')}
     </div>
+    ${Premium.devRow()}
     <div class="d-foot"><button class="link-btn" data-act="dev-lock">Lock dev mode</button><button class="btn btn-ghost" data-act="dev-live">Back to today's guest</button></div>`, 'dev-card');
 }
 async function devTryCode() {
@@ -808,4 +814,5 @@ if (guest) {
 layout();
 renderHome();
 renderHud();
+Premium.init({ onChange: () => { if (S.phase === 'home') renderHome(); } });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHome);
