@@ -530,14 +530,6 @@ body.stack .about { flex-direction: column; }
 .arch-status.done { color: #8fd07a; }
 .res-actions { flex-wrap: wrap; justify-content: center; }
 
-/* ---------- the way to Mystery Guest: a faint keyhole under the home buttons ---------- */
-.secret-door {
-  display: block; align-self: center; flex: none; width: 18px; height: 18px; opacity: 0.22;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23b3a7c4' d='M3 0h3v1H3zM2 1h1v3H2zM6 1h1v3H6zM3 4h3v1H3zM4 5h1v4H4zM3 7h1v2H3zM5 7h1v2H5z'/%3E%3C/svg%3E") center / contain no-repeat;
-  image-rendering: pixelated; transition: opacity 0.3s;
-}
-.secret-door:hover, .secret-door:focus-visible { opacity: 0.8; }
-
 /* ---------- Friday side tables ---------- */
 .logo-rule em { font-style: normal; }
 .home-side[hidden] { display: none; }
@@ -582,6 +574,27 @@ body.stack .side-link { font-size: 8px; }
 .plus-btn[hidden] { display: none; }
 .plus-btn b, .plus-badge b { color: var(--gold); }
 .plus-btn.member { color: var(--gold); }
+/* home screen: Tabula+ stands alone in the middle of the footer, bigger than the links beside it */
+.home-foot.plus-mid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
+.home-foot.plus-mid .home-links { justify-self: end; }
+.home-foot.plus-mid .plus-btn[hidden] { display: block; visibility: hidden; }
+.plus-big {
+  font-size: max(12px, calc(var(--u) * 2.8)); padding: 0.75em 1.3em 0.85em; letter-spacing: 0.04em;
+  background: #2e2540; color: var(--parch);
+  box-shadow: 0 -4px 0 0 var(--gold), 0 4px 0 0 var(--gold), -4px 0 0 0 var(--gold), 4px 0 0 0 var(--gold),
+    inset 0 -4px 0 0 #1f182b, inset 0 3px 0 0 #4a3d60, 0 8px 0 0 rgba(0, 0, 0, 0.4);
+}
+.plus-big b { font-size: 1.25em; line-height: 0; }
+.plus-big:hover:not(:disabled) { background: #3a2f52; color: var(--gold); }
+.plus-big:not(:hover) b { animation: plus-glint 2.4s steps(2) infinite; }
+@keyframes plus-glint { 50% { color: #fff0b0; } }
+body.stack .home-foot.plus-mid { display: flex; }
+body.stack .plus-big { font-size: 13px; }
+/* the coming-soon card */
+.plus-soon { text-align: center; }
+.plus-soon .howto-p { margin-left: auto; margin-right: auto; max-width: 30em; }
+.plus-soon .d-foot { justify-content: center; }
+.plus-soon .plus-have { display: block; margin: 14px auto 0; }
 .plus-card { max-width: 560px; }
 .plus-badge {
   display: inline-block; font-family: var(--head); font-size: 10px; letter-spacing: 0.08em; color: var(--parch);

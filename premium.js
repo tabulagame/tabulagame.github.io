@@ -11,7 +11,8 @@
 
   STAGE says what players see:
     'off'    nothing. Dev mode still sees everything, to test it.
-    'teaser' the Tabula+ button and panel; the buy button says "Coming soon" and counts the tap.
+    'teaser' the Tabula+ button; tapping it shows a short "coming soon" card (and counts the tap).
+             Players who already hold a code see the full panel.
     'live'   the buy button opens BUY_URL, and PLUS_ROOMS are locked for players without Tabula+.
   Dev mode counts as Tabula+. The dev panel can pretend another stage, or show the game as a free player.
 
@@ -21,7 +22,7 @@ const Premium = (() => {
   /* ============ CONFIG ============ */
   const NAME = 'Tabula+';
   const PRICE = '$1';
-  const STAGE = 'off';
+  const STAGE = 'teaser';
   const BUY_URL = ''; // the Stripe Payment Link
   const HASHES = [
     '02683742867e484f324e253ae52e89934ba76b7c458274bd69ecf7c7e8804112',
@@ -106,7 +107,10 @@ const Premium = (() => {
   function open(view = 'main', why = '') {
     from = why || from;
     if (view === 'main') count(`open${why ? `-${why}` : ''}`);
-    const page = view === 'code' ? codeView() : mainView(view === 'thanks');
+    // Until Tabula+ goes live, anyone without a code gets the coming-soon card (dev too; it links to the full panel).
+    if (view === 'main' && stage !== 'live' && !get(KEY)) view = 'soon';
+    if (view === 'full') view = 'main';
+    const page = view === 'code' ? codeView() : view === 'soon' ? soonView() : mainView(view === 'thanks');
     openModal(`<button class="x" data-act="close" aria-label="Close">✕</button>${page}`, 'dev-card plus-card');
     if (view === 'code') {
       const input = document.getElementById('plus-input');
@@ -152,6 +156,19 @@ const Premium = (() => {
       <p class="howto-p">${lead}</p>
       <ul class="plus-perks">${perks}</ul>
       ${foot}`;
+  }
+
+  function soonView() {
+    return `
+      <div class="plus-soon">
+        <div class="plus-badge" aria-hidden="true">TABULA<b>+</b></div>
+        <h2 class="howto-h">Coming soon</h2>
+        <p class="howto-p">${NAME} is almost ready: one-on-one games with the great thinkers, new rooms to meet in, and more.</p>
+        <p class="howto-p">The daily table is free and always will be. ${NAME} will be a small extra around it.</p>
+        <div class="d-foot"><button class="btn" data-act="close">Can't wait</button></div>
+        <button class="link-btn plus-have" data-act="plus-code">Have a code?</button>
+        ${dev ? '<button class="link-btn plus-have" data-act="plus-full">Dev: open the full panel</button>' : ''}
+      </div>`;
   }
 
   function codeView() {
@@ -217,6 +234,7 @@ const Premium = (() => {
     if (act === 'plus-buy') buy();
     if (act === 'plus-code') open('code');
     if (act === 'plus-back') open('main');
+    if (act === 'plus-full') open('full');
     if (act === 'plus-copy') copy(b);
     if (act === 'plus-dev-stage') {
       const next = STAGES[(STAGES.indexOf(stage) + 1) % STAGES.length];
