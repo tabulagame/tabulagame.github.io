@@ -574,10 +574,8 @@ body.stack .side-link { font-size: 8px; }
 .plus-btn[hidden] { display: none; }
 .plus-btn b, .plus-badge b { color: var(--gold); }
 .plus-btn.member { color: var(--gold); }
-/* home screen: Tabula+ stands alone in the middle of the footer, bigger than the links beside it */
-.home-foot.plus-mid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
-.home-foot.plus-mid .home-links { justify-self: end; }
-.home-foot.plus-mid .plus-btn[hidden] { display: block; visibility: hidden; }
+/* home screen: Tabula+ ends the footer links, a size bigger than them */
+.home-links { align-items: flex-end; }
 .plus-big {
   font-size: max(12px, calc(var(--u) * 2.8)); padding: 0.75em 1.3em 0.85em; letter-spacing: 0.04em;
   background: #2e2540; color: var(--parch);
@@ -588,7 +586,6 @@ body.stack .side-link { font-size: 8px; }
 .plus-big:hover:not(:disabled) { background: #3a2f52; color: var(--gold); }
 .plus-big:not(:hover) b { animation: plus-glint 2.4s steps(2) infinite; }
 @keyframes plus-glint { 50% { color: #fff0b0; } }
-body.stack .home-foot.plus-mid { display: flex; }
 body.stack .plus-big { font-size: 13px; }
 /* the coming-soon card */
 .plus-soon { text-align: center; }
