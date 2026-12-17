@@ -13,7 +13,7 @@ const SEAT_ORDER = ['left', 'back', 'right'];
 
 /* ============ DEV MODE ============ */
 // Unlocked from the Dev button on the home screen. Lets you play any table with ?table=N.
-// Dev plays are never saved, so they don't touch your real streak or twin.
+// Dev plays are never saved, so they don't touch your real streak.
 // This is a convenience lock, not security: anyone can read the game's code.
 const DEV_FLAG = 'tabula.dev';
 const DEV_HASH = '787600ebe6d6c75b6bc0b2db0bfd6aeec78897b67d3192e2208bc8b714237841'; // SHA-256 of the code
@@ -101,21 +101,6 @@ function streak() {
   if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
   while (days.has(dateKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
-}
-
-// How often your own answer matched each thinker's, across every table you've sat at.
-function twinStats() {
-  const agg = {};
-  Object.values(save.days).forEach((rec) => rec.rounds.forEach((r) => {
-    Object.entries(r.rulings).forEach(([id, ans]) => {
-      agg[id] = agg[id] || { agree: 0, total: 0 };
-      agg[id].total++;
-      if (ans === r.you) agg[id].agree++;
-    });
-  }));
-  const list = Object.entries(agg).map(([id, v]) => ({ id, pct: Math.round((v.agree / v.total) * 100), agree: v.agree, total: v.total }));
-  list.sort((a, b) => b.pct - a.pct || b.total - a.total);
-  return list;
 }
 
 /* ============ STATE ============ */
@@ -326,11 +311,9 @@ function renderHome() {
   $('#begin-btn').textContent = rec ? 'Return to the table' : 'Take your seat';
 
   const played = Object.keys(save.days).length;
-  const twin = twinStats()[0];
   $('#home-stats').innerHTML = `
     <div class="stat px-panel" title="Days in a row at the table"><i class="ico ico-flame"></i><b>${streak()}</b><span>Streak</span></div>
-    <div class="stat px-panel" title="Tables you have sat at"><i class="ico ico-scroll"></i><b>${played}</b><span>Tables</span></div>
-    <div class="stat px-panel stat-twin" title="The thinker you agree with most">${twin ? `${portrait(twin.id, 'mini')}<b>${esc(T(twin.id).short)}</b><span>Twin · ${twin.pct}%</span>` : `<i class="ico ico-q"></i><b>?</b><span>Your twin</span>`}</div>`;
+    <div class="stat px-panel" title="Tables you have sat at"><i class="ico ico-scroll"></i><b>${played}</b><span>Tables</span></div>`;
 
   positionHome();
   tickCountdown();
@@ -494,7 +477,8 @@ function renderDialog() {
           <span class="opt-k">${o.k}</span><span class="opt-t">${esc(o.text)}</span>
         </button>`).join('')}</div>
       <div class="d-foot pre"><span class="hint">Your view comes first. Only the thinkers can be "right" tonight.</span>
-        <button class="btn" data-act="lock" disabled>Lock it in ${arrow}</button></div>`;
+        <span class="d-btns"><button class="btn btn-ghost" data-act="skip" title="Go straight to predicting">Skip</button>
+        <button class="btn" data-act="lock" disabled>Lock it in ${arrow}</button></span></div>`;
   }
 
   if (S.phase === 'predict') {
@@ -549,7 +533,7 @@ function renderDialog() {
             <span class="sr-cell">ruled <b>${a}</b></span><span class="sr-cell ${g === a ? 'ok' : 'no'}">you guessed ${g} ${g === a ? '✓' : '✗'}</span></div>`;
         }).join('')}</div>
       </div>
-      <p class="sum-you" data-type>You chose <b>${S.you}</b>. ${allies.length ? `You sided with <b>${allies.join(' and ')}</b>.` : 'Nobody at the table sided with you tonight.'}</p>
+      <p class="sum-you" data-type>${!S.you ? 'You skipped your own answer on this one.' : `You chose <b>${S.you}</b>. ${allies.length ? `You sided with <b>${allies.join(' and ')}</b>.` : 'Nobody at the table sided with you tonight.'}`}</p>
       <div class="d-foot pre"><span></span><button class="btn" data-act="next-q">${last ? 'Final verdict' : 'Next dilemma'} ${arrow}</button></div>`;
   }
 
@@ -582,6 +566,7 @@ dialog.addEventListener('click', (e) => {
     dialog.querySelectorAll('.opt').forEach((o) => o.classList.toggle('sel', o.dataset.k === S.you));
     setDisabled('[data-act="lock"]', false);
   }
+  if (act === 'skip') { track(`q${S.q + 1}-skipped`); Sound.play('click'); S.you = null; S.phase = 'predict'; renderDialog(); }
   if (act === 'lock') { track(`q${S.q + 1}-answered`); Sound.play('confirm'); S.phase = 'predict'; renderDialog(); }
   if (act === 'pred') {
     const id = b.dataset.id;
@@ -864,7 +849,7 @@ function openHowTo() {
       <li class="pre"><b>Predict each thinker.</b> How would Hobbes rule? What about Confucius?</li>
       <li class="pre"><b>Hear the table.</b> Each thinker explains their ruling, with the source it comes from.</li>
     </ol>
-    <p class="howto-p" data-type>Three dilemmas a night, plus a lighter side table every Friday. Over time, Tabula finds your philosophical twin: the thinker you agree with most.</p>
+    <p class="howto-p" data-type>Three dilemmas a night, plus a lighter side table every Friday.</p>
     <div class="d-foot"><span></span><button class="btn" data-act="close">Got it</button></div>`);
   typeIn(modal);
 }
@@ -877,8 +862,7 @@ function shareText() {
     lines.push(`${row} ${T(p.id).short}`);
   });
   const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
-  const twin = twinStats()[0];
-  lines.push(`${score}/${S.rounds.length * panel.length}${twin ? ` · My twin: ${T(twin.id).short}` : ''}`);
+  lines.push(`${score}/${S.rounds.length * panel.length}`);
   // The link back to the game, so anyone who sees a shared result can play (no ?table / ?no).
   lines.push(location.origin + location.pathname);
   return lines.join('\n');
@@ -920,7 +904,7 @@ function feedbackContext() {
     const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
     lines.push(`Score: ${score}/${S.rounds.length * panel.length}`);
     S.rounds.forEach((r, i) => {
-      lines.push(`D${i + 1} ${day.dilemmas[i].title}: you ${r.you} · ${panel.map((p) => `${T(p.id).short} guessed ${r.preds[p.id]}, ruled ${r.rulings[p.id]}`).join(' · ')}`);
+      lines.push(`D${i + 1} ${day.dilemmas[i].title}: you ${r.you || 'skipped'} · ${panel.map((p) => `${T(p.id).short} guessed ${r.preds[p.id]}, ruled ${r.rulings[p.id]}`).join(' · ')}`);
     });
   } else {
     lines.push(`Screen: ${S.phase}`);
@@ -994,8 +978,9 @@ function showResults(quiet = false) {
   const total = S.rounds.length * panel.length;
   const score = S.rounds.reduce((n, r) => n + panel.filter((p) => r.preds[p.id] === r.rulings[p.id]).length, 0);
   const rank = score === total ? 'Mind reader' : score >= total * 0.7 ? 'Sharp student' : score >= total * 0.4 ? 'Keen listener' : 'Fresh mind';
-  const twins = twinStats();
-  const tonight = panel.map((p) => ({ id: p.id, n: S.rounds.filter((r) => r.rulings[p.id] === r.you).length }));
+  // Agreement counts only the dilemmas you answered (skipped ones have no answer of yours).
+  const answered = S.rounds.filter((r) => r.you);
+  const tonight = panel.map((p) => ({ id: p.id, n: answered.filter((r) => r.rulings[p.id] === r.you).length }));
   openModal(`
     <div class="res">
       <div class="d-kicker">${sideNo ? `Tabula · ${esc(day.edition)} side table` : `Tabula No. ${dayNo}`} · Tonight's verdict</div>
@@ -1004,9 +989,8 @@ function showResults(quiet = false) {
       <div class="res-grid">
         ${panel.map((p) => `<div class="rg-row pre">${portrait(p.id, 'mini')}<span class="rg-name">${esc(T(p.id).short)}</span>
           ${S.rounds.map((r) => `<span class="sq ${r.preds[p.id] === r.rulings[p.id] ? 'ok' : 'no'}"></span>`).join('')}
-          <span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${S.rounds.length}</span></div>`).join('')}
+          ${answered.length ? `<span class="rg-agree">agreed with you ${tonight.find((x) => x.id === p.id).n}/${answered.length}</span>` : ''}</div>`).join('')}
       </div>
-      ${twins.length ? `<div class="res-twin pre">${portrait(twins[0].id, 'mini')}<div>Your philosophical twin so far is <b style="color:${T(twins[0].id).color}">${esc(T(twins[0].id).name)}</b>. You agree <b>${twins[0].pct}%</b> of the time.</div></div>` : ''}
       ${devPlay ? '<div class="res-next pre">Dev mode: this result is not saved</div>'
         : isArchive ? `<div class="res-next pre">From the archive · today's table is No. ${liveNo}</div>`
         : '<div class="res-next pre">Next table in <b class="countdown">--:--:--</b></div>'}
